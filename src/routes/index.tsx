@@ -174,13 +174,19 @@ function Index() {
         <div className="text-center"><Pill dark>E na vida real?</Pill></div>
         <div className="mt-4"><H2>O material do jeito que você vai usar</H2></div>
         <p className="mt-3 text-center text-sm text-muted-foreground">Na rotina de quem trabalha, faz faculdade, cuida da família e estuda no tempo que sobra.</p>
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {[[life1.url, "No tablet, durante o intervalo"], [life2.url, "No celular, a caminho do trabalho"], [life3.url, "Impresso, depois do expediente"], [life3.url, "Com marca-texto, na mesa de casa"], [life1.url, "No notebook, durante o fim de semana"]].map(([src, t]) => (
-            <figure key={t} className="relative overflow-hidden rounded-xl">
-              <img src={src} alt={t} loading="lazy" className="aspect-[4/5] w-full object-cover" width={640} height={800} />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy/90 to-transparent p-3 text-xs font-semibold text-navy-foreground">{t}</figcaption>
-            </figure>
-          ))}
+        <div className="mt-8 overflow-hidden" role="region" aria-label="Carrossel de formas de estudar">
+          <div className="maps-carousel-track flex w-max">
+            {[0, 1].map((copy) => (
+              <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pr-3">
+                {[[life1.url, "No tablet, durante o intervalo"], [life2.url, "No celular, a caminho do trabalho"], [life3.url, "Impresso, depois do expediente"], [life3.url, "Com marca-texto, na mesa de casa"], [life1.url, "No notebook, durante o fim de semana"]].map(([src, t]) => (
+                  <figure key={t} className="relative w-[min(72vw,280px)] shrink-0 overflow-hidden rounded-xl">
+                    <img src={src} alt={t} loading="lazy" className="aspect-[4/5] w-full object-cover" width={640} height={800} />
+                    <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy/90 to-transparent p-3 text-xs font-semibold text-navy-foreground">{t}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
         <p className="mt-6 text-center text-sm font-semibold">Estude onde estiver. Revise quando puder. Aproveite melhor cada hora disponível.</p>
         <p className="mt-1 text-center text-[11px] text-muted-foreground">Cenas ilustrativas.</p>
