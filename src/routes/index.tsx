@@ -132,13 +132,19 @@ function Index() {
       <Section tone="bg-secondary">
         <H2>Veja alguns dos 160 mapas mentais que você vai receber</H2>
         <p className="mt-3 text-center text-sm text-muted-foreground">Conteúdos organizados para facilitar a compreensão, a memorização e a revisão.</p>
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
-          {maps.map((m) => (
-            <figure key={m.t} className="overflow-hidden rounded-xl bg-card shadow-(--shadow-card)">
-              <img src={m.img} alt={`Mapa mental: ${m.t}`} loading="lazy" className="aspect-[3/4] w-full object-cover" width={600} height={800} />
-              <figcaption className="p-3"><p className="text-[11px] font-bold uppercase text-primary">{m.d}</p><p className="text-xs font-semibold">{m.t}</p></figcaption>
-            </figure>
-          ))}
+        <div className="mt-8 overflow-hidden" role="region" aria-label="Carrossel de mapas mentais">
+          <div className="maps-carousel-track flex w-max">
+            {[0, 1].map((copy) => (
+              <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
+                {maps.map((m) => (
+                  <figure key={`${copy}-${m.t}`} className="w-[min(72vw,240px)] shrink-0 overflow-hidden rounded-xl bg-card shadow-(--shadow-card)">
+                    <img src={m.img} alt={`Mapa mental: ${m.t}`} loading="lazy" className="aspect-[3/4] w-full object-cover" width={600} height={800} />
+                    <figcaption className="p-3"><p className="text-[11px] font-bold uppercase text-primary">{m.d}</p><p className="text-xs font-semibold">{m.t}</p></figcaption>
+                  </figure>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
         <div className="mx-auto mt-8 max-w-xl rounded-xl bg-card p-5">
           <p className="text-sm font-bold">Outros temas que estarão presentes:</p>

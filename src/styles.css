@@ -161,3 +161,23 @@
     color: var(--color-foreground);
   }
 }
+
+@keyframes maps-carousel-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.maps-carousel-track {
+  animation: maps-carousel-scroll 34s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .maps-carousel-track {
+    animation: none;
+  }
+}
