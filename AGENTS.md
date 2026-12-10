@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Landing page lives in src/routes/index.tsx as one sales page; CTAs point to #oferta until a real checkout link exists. Why: single-page funnel.

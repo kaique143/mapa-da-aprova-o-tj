@@ -1,23 +1,369 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Check, X, ChevronDown, ShieldCheck, Lock, Zap, Scale, Mail } from "lucide-react";
+import type { ReactNode } from "react";
+import hero from "@/assets/hero.jpg.asset.json";
+import map1 from "@/assets/map1.jpg.asset.json";
+import map2 from "@/assets/map2.jpg.asset.json";
+import map3 from "@/assets/map3.jpg.asset.json";
+import life1 from "@/assets/life1.jpg.asset.json";
+import life2 from "@/assets/life2.jpg.asset.json";
+import life3 from "@/assets/life3.jpg.asset.json";
+import bonus from "@/assets/bonus.jpg.asset.json";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Mapa da Aprovação TJ 2027 — 160 mapas mentais" },
+      { name: "description", content: "160 mapas mentais + 4 bônus para concursos de Tribunais de Justiça. Pagamento único de R$ 47,00." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+function Cta({ children }: { children: ReactNode }) {
+  return (
+    <a href="#oferta" className="mx-auto block w-full max-w-md rounded-xl bg-primary px-6 py-4 text-center text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02]">
+      {children}
+    </a>
+  );
+}
+function Pill({ children, dark }: { children: ReactNode; dark?: boolean }) {
+  return (
+    <span className={`inline-block rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider ${dark ? "bg-navy text-accent" : "bg-primary text-primary-foreground"}`}>{children}</span>
+  );
+}
+function Section({ children, tone = "bg-background", id }: { children: ReactNode; tone?: string; id?: string }) {
+  return (
+    <section id={id} className={`${tone} px-5 py-16`}>
+      <div className="mx-auto max-w-3xl">{children}</div>
+    </section>
+  );
+}
+function H2({ children }: { children: ReactNode }) {
+  return <h2 className="text-balance text-center text-2xl font-bold leading-tight text-foreground sm:text-3xl">{children}</h2>;
+}
+function CheckItem({ children }: { children: ReactNode }) {
+  return (
+    <li className="flex gap-3 text-left text-sm">
+      <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="size-3" strokeWidth={3} /></span>
+      <span className="min-w-0">{children}</span>
+    </li>
+  );
+}
+
+const maps = [
+  { d: "Português", t: "Emprego da crase", img: map1.url },
+  { d: "Raciocínio Lógico", t: "Proposições e conectivos", img: map2.url },
+  { d: "Direito Constitucional", t: "Direitos e garantias fundamentais", img: map2.url },
+  { d: "Direito Administrativo", t: "Atos administrativos", img: map3.url },
+  { d: "Processo Civil", t: "Prazos processuais", img: map3.url },
+  { d: "Direito Penal", t: "Crimes contra a Administração Pública", img: map1.url },
+];
+const modules = [
+  { n: "01", c: 30, t: "Língua Portuguesa", s: ["Emprego da crase", "Concordância verbal e nominal", "Regência", "Pontuação", "Interpretação de texto"] },
+  { n: "02", c: 26, t: "Raciocínio Lógico e Informática", s: ["Proposições e conectivos", "Equivalências lógicas", "Segurança da informação", "Pacote Office"] },
+  { n: "03", c: 36, t: "Direito Constitucional e Administrativo", s: ["Direitos e garantias fundamentais", "Organização do Poder Judiciário", "Atos administrativos", "Poderes administrativos"] },
+  { n: "04", c: 28, t: "Direito Civil e Processo Civil", s: ["Prescrição e decadência", "Prazos processuais", "Recursos"] },
+  { n: "05", c: 26, t: "Direito Penal e Processo Penal", s: ["Crimes contra a Administração Pública", "Ação penal", "Inquérito policial"] },
+  { n: "06", c: 14, t: "Acessibilidade e Ética no Serviço Público", s: ["Estatuto da Pessoa com Deficiência", "Código de ética do servidor"] },
+];
+const bonuses = [
+  { n: "01", t: "Caderno de Treino TJ 2027", d: "Cada mapa acompanhado de uma questão autoral para testar o que você aprendeu. São 160 questões com a mesma numeração dos mapas.", h: "Errou a questão 074? Abra o mapa 074." },
+  { n: "02", t: "Simulado Tribunais 2027", d: "80 questões autorais de múltipla escolha para testar seus conhecimentos, praticar o controle do tempo e identificar os assuntos que precisam de reforço.", h: "Descubra seus pontos fracos antes da prova." },
+  { n: "03", t: "Gabarito Comentado TJ 2027", d: "As 240 questões corrigidas, com explicações das alternativas e indicação dos mapas que você precisa revisar.", h: "Transforme cada erro em uma oportunidade de aprendizado." },
+  { n: "04", t: "Roteiro de Revisão em 14 Dias", d: "Uma rotina organizada com 12 sessões de revisão de 60 minutos, um simulado no dia 13 e a correção no dia 14.", h: "Sente para estudar sabendo exatamente o que abrir." },
+];
+const faqs: [string, string][] = [
+  ["Como recebo o material?", "Logo após a confirmação do pagamento, você recebe o acesso no seu e-mail."],
+  ["O material é físico ou digital?", "Digital, em formato A4. Você pode estudar na tela ou imprimir."],
+  ["Serve para quais tribunais?", "O conteúdo cobre as matérias de base cobradas nos concursos de Tribunais de Justiça. Consulte sempre o edital do concurso pretendido."],
+  ["Serve para técnico e analista judiciário?", "Sim. Os mapas trazem os conteúdos de base para os dois cargos."],
+  ["Preciso esperar sair o edital para começar?", "Não. Estudar antes do edital ajuda a construir sua base com mais tranquilidade."],
+  ["Já faço cursinho. Serve para mim?", "Sim. Os mapas funcionam como revisão rápida e complementam as aulas do seu curso."],
+  ["As questões são de provas anteriores?", "Não. As 240 questões são autorais, inspiradas no estilo das bancas."],
+  ["Mapa mental pronto funciona? Não é melhor fazer o meu?", "Montar resumos consome horas. Com os mapas prontos, você usa esse tempo para revisar e praticar."],
+  ["Os bônus estão inclusos?", "Sim. Os 4 bônus estão incluídos no pacote completo, sem custo adicional."],
+  ["Quais são as formas de pagamento?", "Pix ou cartão."],
+  ["O pagamento é único?", "Sim. Pagamento único, sem mensalidade, com acesso vitalício."],
+  ["O material substitui todo o conteúdo do edital?", "Não. O material é complementar à sua preparação."],
+];
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="bg-background font-sans text-foreground">
+      <div className="bg-navy px-4 py-2 text-center text-xs font-semibold tracking-wide text-navy-foreground">⚡ CONDIÇÃO ESPECIAL DE LANÇAMENTO</div>
+
+      {/* 01 */}
+      <Section tone="bg-linear-to-b from-background to-card">
+        <div className="text-center">
+          <Pill>Mapa da Aprovação TJ 2027</Pill>
+          <h1 className="mt-5 text-balance text-3xl font-extrabold leading-tight sm:text-4xl">
+            Domine as principais matérias dos concursos de <span className="text-primary">Tribunais de Justiça</span> e conquiste a estabilidade que você sempre sonhou.
+          </h1>
+          <img src={hero.url} alt="Mapa da Aprovação TJ 2027: mapas impressos, tablet e celular" className="mx-auto mt-8 aspect-[4/3] w-full max-w-lg rounded-2xl object-cover" width={1024} height={768} />
+          <p className="mx-auto mt-8 max-w-xl text-sm text-muted-foreground"><strong className="text-foreground">160 mapas mentais</strong> para estudar de forma inteligente, em poucas horas por dia, sem se perder em centenas de páginas de apostilas.</p>
+          <ul className="mx-auto mt-6 max-w-xl space-y-3">
+            <CheckItem><strong>Estude em uma hora por dia:</strong> o roteiro diz qual mapa revisar e qual questão resolver.</CheckItem>
+            <CheckItem><strong>Fixe o detalhe que decide a questão:</strong> cada mapa traz o conceito, a regra, a exceção e a pegadinha da banca.</CheckItem>
+            <CheckItem><strong>Corrija onde você perde pontos:</strong> cada questão errada indica o mapa exato que você precisa rever.</CheckItem>
+          </ul>
+          <div className="mt-8"><Cta>Quero o Mapa da Aprovação →</Cta></div>
+          <p className="mt-4 text-xs text-muted-foreground">Das matérias básicas aos conhecimentos jurídicos dos concursos de tribunais.</p>
+        </div>
+      </Section>
+
+      {/* 02 */}
+      <Section tone="bg-card">
+        <H2>Você estuda, lê a lei seca… e na hora da prova as regras se misturam.</H2>
+        <p className="mt-3 text-center text-sm text-muted-foreground">São várias disciplinas, e o tempo nunca dá para estudar tudo.</p>
+        <ul className="mx-auto mt-8 max-w-xl space-y-3">
+          {["Você lê apostilas enormes e, dias depois, não lembra do que estudou.", "Na questão aparecem duas regras parecidas, e você acaba marcando a errada.", "Você trabalha o dia inteiro e chega em casa sem energia para estudar.", "Acumula PDFs e videoaulas, mas não consegue avançar na revisão.", "Perde pontos em assuntos que já estudou e vê sua classificação ficar mais distante."].map((t) => (
+            <li key={t} className="flex gap-3 border-l-4 border-destructive bg-background px-4 py-3 text-sm">
+              <X className="mt-0.5 size-4 shrink-0 text-destructive" strokeWidth={3} /><span className="min-w-0">{t}</span>
+            </li>
+          ))}
+        </ul>
+        <p className="mx-auto mt-8 max-w-xl text-center text-sm font-semibold">Enquanto você tenta organizar o que estudar, o próximo concurso se aproxima.</p>
+        <p className="mx-auto mt-3 max-w-xl text-center text-sm text-muted-foreground">Por isso, cada tema virou uma página só: o conceito, a regra, a pegadinha da banca e a fundamentação, lado a lado.</p>
+      </Section>
+
+      {/* 03 */}
+      <Section tone="bg-secondary">
+        <H2>Veja alguns dos 160 mapas mentais que você vai receber</H2>
+        <p className="mt-3 text-center text-sm text-muted-foreground">Conteúdos organizados para facilitar a compreensão, a memorização e a revisão.</p>
+        <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3">
+          {maps.map((m) => (
+            <figure key={m.t} className="overflow-hidden rounded-xl bg-card shadow-(--shadow-card)">
+              <img src={m.img} alt={`Mapa mental: ${m.t}`} loading="lazy" className="aspect-[3/4] w-full object-cover" width={600} height={800} />
+              <figcaption className="p-3"><p className="text-[11px] font-bold uppercase text-primary">{m.d}</p><p className="text-xs font-semibold">{m.t}</p></figcaption>
+            </figure>
+          ))}
+        </div>
+        <div className="mx-auto mt-8 max-w-xl rounded-xl bg-card p-5">
+          <p className="text-sm font-bold">Outros temas que estarão presentes:</p>
+          <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+            {["Informática — Segurança da informação", "Direito Constitucional — Organização do Poder Judiciário", "Direito Administrativo — Poderes administrativos", "Direito Civil — Prescrição e decadência", "Processo Penal — Ação penal", "Processo Civil — Recursos"].map((t) => <CheckItem key={t}>{t}</CheckItem>)}
+          </ul>
+        </div>
+        <p className="mt-4 text-center text-[11px] text-muted-foreground">Referências visuais ilustrativas.</p>
+      </Section>
+
+      {/* 04 */}
+      <Section tone="bg-card">
+        <H2>Um mapa mental para cada tema. Uma revisão sem complicação.</H2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {[["💡", "Conceito-chave e ideia central", "O assunto organizado em blocos, cores e setas, facilitando a visualização das informações mais importantes sem precisar reler capítulos inteiros."], ["📝", "Questão aplicada", "Um exemplo prático, inspirado no estilo das provas de concursos, para você entender como aquele conteúdo pode ser cobrado."], ["⚠️", "Pegadinha da banca e exceção", "A regra que parece correta, mas pode fazer você perder um ponto, destacada para chamar sua atenção durante a revisão."], ["🧠", "Passo mental + teste de fixação", "Uma sequência de raciocínio para interpretar a questão, identificar a regra aplicável e chegar à resposta."]].map(([i, t, d]) => (
+            <div key={t} className="rounded-xl border bg-background p-5">
+              <div className="flex size-10 items-center justify-center rounded-full bg-accent text-lg">{i}</div>
+              <h3 className="mt-3 font-bold">{t}</h3>
+              <p className="mt-2 text-sm text-muted-foreground">{d}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-8 text-center text-sm font-semibold">Você não precisa perder horas montando seus próprios resumos.</p>
+        <p className="mt-1 text-center text-sm text-muted-foreground">Abra o tema de hoje, revise e pratique.</p>
+        <div className="mt-6"><Cta>Quero o Mapa da Aprovação →</Cta></div>
+      </Section>
+
+      {/* 05 */}
+      <Section>
+        <div className="text-center"><Pill dark>E na vida real?</Pill></div>
+        <div className="mt-4"><H2>O material do jeito que você vai usar</H2></div>
+        <p className="mt-3 text-center text-sm text-muted-foreground">Na rotina de quem trabalha, faz faculdade, cuida da família e estuda no tempo que sobra.</p>
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {[[life1.url, "No tablet, durante o intervalo"], [life2.url, "No celular, a caminho do trabalho"], [life3.url, "Impresso, depois do expediente"], [life3.url, "Com marca-texto, na mesa de casa"], [life1.url, "No notebook, durante o fim de semana"]].map(([src, t]) => (
+            <figure key={t} className="relative overflow-hidden rounded-xl">
+              <img src={src} alt={t} loading="lazy" className="aspect-[4/5] w-full object-cover" width={640} height={800} />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy/90 to-transparent p-3 text-xs font-semibold text-navy-foreground">{t}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p className="mt-6 text-center text-sm font-semibold">Estude onde estiver. Revise quando puder. Aproveite melhor cada hora disponível.</p>
+        <p className="mt-1 text-center text-[11px] text-muted-foreground">Cenas ilustrativas.</p>
+        <div className="mt-6"><Cta>Quero o pacote completo →</Cta></div>
+      </Section>
+
+      {/* 06 */}
+      <Section tone="bg-card">
+        <img src={bonus.url} alt="Materiais do Mapa da Aprovação TJ 2027" loading="lazy" className="mx-auto aspect-[4/3] w-full max-w-md rounded-2xl object-cover" width={1024} height={768} />
+        <div className="mt-8"><H2>Em um concurso concorrido, cada questão pode fazer a diferença.</H2></div>
+        <div className="mx-auto mt-4 max-w-xl space-y-3 text-center text-sm text-muted-foreground">
+          <p>Não adianta conhecer superficialmente dezenas de assuntos e continuar errando as regras que as bancas cobram.</p>
+          <p>Você precisa compreender o conteúdo, identificar as pegadinhas e corrigir seus pontos fracos.</p>
+          <p>O <strong className="text-foreground">Mapa da Aprovação TJ</strong> reúne as principais disciplinas em um sistema de estudo visual, organizado para transformar a revisão em uma preparação mais objetiva.</p>
+        </div>
+        <div className="mt-6"><Cta>Quero melhorar minha preparação →</Cta></div>
+      </Section>
+
+      {/* 07 */}
+      <Section>
+        <div className="text-center"><Pill dark>O que tem dentro do mapa?</Pill></div>
+        <div className="mt-4"><H2>As principais matérias dos Tribunais de Justiça, organizadas tema por tema.</H2></div>
+        <div className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-3 text-center">
+          {[["6", "Módulos"], ["10", "Disciplinas"], ["160", "Mapas mentais"]].map(([n, l]) => (
+            <div key={l}><p className="text-3xl font-extrabold text-primary">{n}</p><p className="text-xs text-muted-foreground">{l}</p></div>
+          ))}
+        </div>
+        <p className="mt-6 text-center text-xs text-muted-foreground">Toque em um módulo para conhecer alguns dos temas.</p>
+        <div className="mt-4 space-y-3">
+          {modules.map((m) => (
+            <details key={m.n} className="group rounded-xl border bg-card">
+              <summary className="grid cursor-pointer list-none grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 p-4">
+                <span className="flex size-10 items-center justify-center rounded-lg bg-navy text-sm font-bold text-accent">{m.n}</span>
+                <span className="min-w-0"><span className="block text-[11px] font-semibold text-primary">Módulo {Number(m.n)} · {m.c} mapas</span><span className="block text-sm font-bold">{m.t}</span></span>
+                <ChevronDown className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
+              </summary>
+              <ul className="space-y-2 px-4 pb-4">{m.s.map((s) => <CheckItem key={s}>{s}</CheckItem>)}</ul>
+            </details>
+          ))}
+        </div>
+      </Section>
+
+      {/* 08 */}
+      <Section tone="bg-card">
+        <H2>Esse material é para você que…</H2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {[["Trabalha o dia inteiro e estuda à noite", "Um mapa por vez, em uma página. Cabe na hora que sobra."], ["Sonha em conquistar um cargo no Poder Judiciário", "Comece a construir sua preparação para os próximos concursos de tribunais."], ["Já prestou concurso, mas ficou longe da classificação", "O gabarito indica o mapa relacionado a cada erro para você revisar os assuntos em que mais perde pontos."], ["Pagou cursinho e se afogou nos PDFs", "Revise os principais conceitos em páginas organizadas visualmente, sem precisar reler todo o material."], ["Fica entre duas alternativas e marca a errada", "Entenda a diferença entre regras semelhantes e as pegadinhas que aparecem nas questões."], ["Está começando a estudar para tribunais", "As principais disciplinas organizadas em seis módulos para facilitar seus primeiros passos."], ["Quer aproveitar o tempo antes da publicação do edital", "Construa sua base de conhecimentos sem esperar o próximo concurso ser anunciado."]].map(([t, d]) => (
+            <div key={t} className="rounded-xl border-l-4 border-primary bg-background p-4">
+              <p className="flex gap-2 text-sm font-bold"><Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={3} />{t}</p>
+              <p className="mt-1 pl-6 text-xs text-muted-foreground">{d}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* 09 */}
+      <Section>
+        <H2>Sua preparação para os concursos de tribunais em um único acesso.</H2>
+        <div className="mt-8 overflow-hidden rounded-2xl bg-card shadow-(--shadow-card)">
+          <img src={hero.url} alt="Pacote Mapa da Aprovação TJ 2027" loading="lazy" className="aspect-[4/3] w-full object-cover" width={1024} height={768} />
+          <div className="p-6 text-center">
+            <Pill dark>✦ 160 mapas mentais + 4 bônus</Pill>
+            <h3 className="mt-3 text-2xl font-extrabold">Mapa da Aprovação TJ 2027</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Você não precisa montar nada. Abra o tema de hoje e comece a estudar.</p>
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+              {[["Foco nos concursos de Tribunais de Justiça:", "conteúdos de base para técnico e analista judiciário."], ["Aprendizado visual:", "conceitos organizados para facilitar a compreensão e a revisão."], ["10 disciplinas em 6 módulos:", "encontre rapidamente o assunto que deseja estudar."], ["Pegadinhas destacadas:", "atenção especial às regras e exceções que podem confundir o candidato."], ["Fundamentação dos conteúdos jurídicos:", "referências legais nos mapas correspondentes."], ["240 questões autorais:", "pratique os assuntos estudados e identifique suas dificuldades."], ["Formato digital e imprimível:", "abra no celular, tablet ou computador."], ["4 bônus de preparação:", "treino, simulado, gabarito comentado e roteiro de revisão."]].map(([b, t]) => <CheckItem key={b}><strong>{b}</strong> {t}</CheckItem>)}
+            </ul>
+            <p className="mt-6 text-sm font-semibold">Menos tempo organizando materiais. Mais tempo estudando.</p>
+          </div>
+        </div>
+      </Section>
+
+      {/* 10 */}
+      <Section tone="bg-card">
+        <div className="text-center"><Pill>E você ainda leva todos estes bônus</Pill></div>
+        <div className="mt-4"><H2>4 bônus exclusivos para acelerar sua preparação</H2></div>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          {bonuses.map((b) => (
+            <div key={b.n} className="overflow-hidden rounded-2xl border bg-background">
+              <img src={bonus.url} alt={b.t} loading="lazy" className="aspect-[16/10] w-full object-cover" width={1024} height={640} />
+              <div className="p-5">
+                <span className="text-xs font-bold text-primary">BÔNUS {b.n}</span>
+                <h3 className="mt-1 font-bold">{b.t}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{b.d}</p>
+                <p className="mt-2 text-sm font-semibold">{b.h}</p>
+                <span className="mt-4 inline-block rounded-md bg-primary/10 px-3 py-1 text-xs font-bold text-primary">INCLUSO GRÁTIS</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </Section>
+
+      {/* 11 */}
+      <Section id="oferta">
+        <div className="text-center"><span className="inline-block rounded-full bg-destructive px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-destructive-foreground">⚡ Oferta especial de lançamento</span></div>
+        <div className="mt-4"><H2>Tudo o que será liberado para você</H2></div>
+        <div className="mx-auto mt-8 max-w-md overflow-hidden rounded-2xl border-4 border-primary bg-card shadow-(--shadow-card)">
+          <div className="bg-primary px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground">160 mapas + 4 bônus · acesso vitalício</div>
+          <img src={hero.url} alt="Pacote completo" loading="lazy" className="aspect-[4/3] w-full object-cover" width={1024} height={768} />
+          <div className="p-6">
+            <p className="text-center text-xs font-bold text-primary">PACOTE COMPLETO</p>
+            <ul className="mt-4 space-y-2.5">
+              {["Mapa da Aprovação TJ 2027 — 160 mapas mentais", "10 disciplinas organizadas em 6 módulos", "Preparação para concursos de Tribunais de Justiça", "Acesso pelo celular, tablet e computador", "Formato A4 para imprimir e anotar", "Acesso vitalício", "Bônus 01 — Caderno de Treino (160 questões)", "Bônus 02 — Simulado Tribunais (80 questões)", "Bônus 03 — Gabarito Comentado (240 questões)", "Bônus 04 — Roteiro de Revisão em 14 Dias"].map((t) => <CheckItem key={t}>{t}</CheckItem>)}
+            </ul>
+            <div className="mt-6 rounded-xl bg-secondary p-4 text-center">
+              <p className="text-xs text-muted-foreground">Preço especial de lançamento</p>
+              <p className="text-4xl font-extrabold text-primary">R$ 47,00</p>
+              <p className="text-xs text-muted-foreground">Pagamento único, sem mensalidade.</p>
+            </div>
+            <div className="mt-5"><Cta>Quero o pacote completo →</Cta></div>
+            <p className="mt-3 text-center text-xs text-muted-foreground">⚡ Acesso imediato · 💳 Pix ou cartão</p>
+            <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px] font-semibold">
+              <span className="flex flex-col items-center gap-1"><Lock className="size-4 text-primary" />Compra segura</span>
+              <span className="flex flex-col items-center gap-1"><ShieldCheck className="size-4 text-primary" />Garantia de 7 dias</span>
+              <span className="flex flex-col items-center gap-1"><Zap className="size-4 text-primary" />Acesso imediato</span>
+            </div>
+            <p className="mt-4 text-center text-xs text-muted-foreground">Você recebe o acesso diretamente no seu e-mail.</p>
+          </div>
+        </div>
+      </Section>
+
+      {/* 12 */}
+      <Section tone="bg-card">
+        <div className="flex flex-col items-center gap-5 rounded-2xl border bg-background p-6 text-center sm:flex-row sm:text-left">
+          <div className="flex size-24 shrink-0 flex-col items-center justify-center rounded-full border-4 border-accent bg-navy text-accent"><span className="text-3xl font-extrabold leading-none">7</span><span className="text-[10px] font-bold">DIAS</span></div>
+          <div className="min-w-0">
+            <h2 className="text-xl font-bold">Garantia incondicional de 7 dias</h2>
+            <p className="mt-1 text-sm font-semibold">Experimente o material sem medo.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Acesse os 160 mapas mentais, conheça os bônus e experimente nossa metodologia de estudo por sete dias. Se perceber que o material não é para você, solicite a devolução de 100% do valor investido dentro do prazo de garantia.</p>
+          </div>
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="flex gap-3 rounded-xl border bg-background p-4"><Lock className="size-5 shrink-0 text-primary" /><div><p className="text-sm font-bold">Pagamento seguro</p><p className="text-xs text-muted-foreground">Pagamento processado em ambiente protegido.</p></div></div>
+          <div className="flex gap-3 rounded-xl border bg-background p-4"><Scale className="size-5 shrink-0 text-primary" /><div><p className="text-sm font-bold">Material com fundamentação</p><p className="text-xs text-muted-foreground">Os mapas de conteúdo jurídico apresentam as referências legais correspondentes para facilitar a consulta.</p></div></div>
+        </div>
+      </Section>
+
+      {/* 13 */}
+      <Section>
+        <H2>Três passos para começar a estudar</H2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-3">
+          {[["Garanta seu acesso", "Realize um pagamento único por Pix ou cartão."], ["Receba no seu e-mail", "Receba o acesso aos mapas mentais e aos quatro bônus digitais."], ["Abra e comece a estudar", "No celular, no computador ou com os mapas impressos. Siga o roteiro ou revise as disciplinas em que tem mais dificuldade."]].map(([t, d], i) => (
+            <div key={t} className="rounded-xl bg-card p-5 text-center shadow-(--shadow-card)">
+              <span className="mx-auto flex size-10 items-center justify-center rounded-full bg-accent font-extrabold">{i + 1}</span>
+              <h3 className="mt-3 font-bold">{t}</h3><p className="mt-1 text-sm text-muted-foreground">{d}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-8"><Cta>Quero começar minha preparação →</Cta></div>
+      </Section>
+
+      {/* 14 */}
+      <Section tone="bg-card">
+        <H2>Perguntas frequentes</H2>
+        <div className="mt-8 space-y-2">
+          {faqs.map(([q, a]) => (
+            <details key={q} className="group rounded-lg border bg-background">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-semibold">{q}<ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" /></summary>
+              <p className="px-4 pb-4 text-sm text-muted-foreground">{a}</p>
+            </details>
+          ))}
+        </div>
+      </Section>
+
+      {/* 15 */}
+      <section className="bg-navy px-5 py-16 text-center text-navy-foreground">
+        <div className="mx-auto max-w-2xl">
+          <h2 className="text-balance text-2xl font-bold sm:text-3xl">O próximo edital pode chegar. <span className="text-accent">Sua preparação pode começar hoje.</span></h2>
+          <p className="mt-4 text-sm opacity-80">As horas passam. O conteúdo se acumula. E continuar adiando os estudos não aproxima você da vaga que deseja.</p>
+          <p className="mt-2 text-sm opacity-80">Comece a construir sua preparação com um material organizado, visual e direto ao ponto.</p>
+          <p className="mt-4 text-sm font-semibold">Seu objetivo é conquistar uma vaga no Judiciário. Seu próximo passo é começar.</p>
+          <div className="mt-6"><Cta>Quero minha aprovação →</Cta></div>
+          <p className="mt-3 text-xs opacity-70">Acesso imediato · Pagamento único · Garantia de 7 dias</p>
+        </div>
+      </section>
+
+      {/* 16 */}
+      <footer className="border-t border-navy-foreground/10 bg-navy px-5 py-10 text-center text-[11px] text-navy-foreground/70">
+        <div className="mx-auto max-w-2xl space-y-3">
+          <p className="flex items-center justify-center gap-2 text-sm text-navy-foreground"><Mail className="size-4" />suporte@inovedigitalmarketing.com.br</p>
+          <p>O Mapa da Aprovação TJ 2027 é um material educacional independente, sem vínculo, patrocínio ou endosso dos Tribunais de Justiça, do Conselho Nacional de Justiça ou de bancas organizadoras de concursos públicos.</p>
+          <p>O material é complementar à preparação do candidato. Nenhum material de estudo garante aprovação ou nomeação em concursos públicos. Consulte sempre o edital oficial do concurso pretendido.</p>
+          <p>Este site não é afiliado ao Facebook™, Instagram™ ou Google™.</p>
+          <p>© 2026 · EDITORA INOVE DIGITAL LTDA · Todos os direitos reservados.</p>
+          <p>Termos de uso · Política de privacidade</p>
+        </div>
+      </footer>
+    </main>
   );
 }
