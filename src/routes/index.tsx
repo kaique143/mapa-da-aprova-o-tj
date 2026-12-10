@@ -137,9 +137,15 @@ function Index() {
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
                 {maps.map((m) => (
-                  <figure key={`${copy}-${m.t}`} className="w-[min(72vw,240px)] shrink-0 overflow-hidden rounded-xl bg-card shadow-(--shadow-card)">
-                    <img src={m.img} alt={`Mapa mental: ${m.t}`} loading="lazy" className="aspect-[3/4] w-full object-cover" width={600} height={800} />
-                    <figcaption className="p-3"><p className="text-[11px] font-bold uppercase text-primary">{m.d}</p><p className="text-xs font-semibold">{m.t}</p></figcaption>
+                  <figure key={`${copy}-${m.t}`} className="group w-[min(76vw,280px)] shrink-0 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-(--shadow-card) transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+                    <div className="relative overflow-hidden bg-secondary">
+                      <img src={m.img} alt={`Mapa mental: ${m.t}`} loading="lazy" className="aspect-[3/4] w-full object-cover transition-transform duration-500 group-hover:scale-105" width={600} height={800} />
+                      <span className="absolute left-3 top-3 rounded-full border border-border/60 bg-background/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary shadow-sm backdrop-blur-sm">Mapa mental</span>
+                    </div>
+                    <figcaption className="border-t border-border/70 bg-card p-4">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-primary">{m.d}</p>
+                      <p className="mt-1 text-sm font-semibold leading-snug">{m.t}</p>
+                    </figcaption>
                   </figure>
                 ))}
               </div>
