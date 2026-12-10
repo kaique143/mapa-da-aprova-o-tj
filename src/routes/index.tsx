@@ -10,9 +10,12 @@ import crimesMap from "@/assets/uploads/38456.png";
 import prescriptionMap from "@/assets/uploads/38457.png";
 import securityMap from "@/assets/uploads/38458.png";
 import remediesMap from "@/assets/uploads/38459.png";
-import life1 from "@/assets/life1.jpg.asset.json";
-import life2 from "@/assets/life2.jpg.asset.json";
-import life3 from "@/assets/life3.jpg.asset.json";
+import officeStudy from "@/assets/uploads/38472.png";
+import printedReview from "@/assets/uploads/38473.png";
+import mobileStudy from "@/assets/uploads/38474.png";
+import libraryStudy from "@/assets/uploads/38475.png";
+import notebookStudy from "@/assets/uploads/38476.png";
+import nightReview from "@/assets/uploads/38477.png";
 import bonus from "@/assets/bonus.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -178,10 +181,17 @@ function Index() {
           <div className="maps-carousel-track flex w-max">
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pr-3">
-                {[[life1.url, "No tablet, durante o intervalo"], [life2.url, "No celular, a caminho do trabalho"], [life3.url, "Impresso, depois do expediente"], [life3.url, "Com marca-texto, na mesa de casa"], [life1.url, "No notebook, durante o fim de semana"]].map(([src, t]) => (
-                  <figure key={t} className="relative w-[min(72vw,280px)] shrink-0 overflow-hidden rounded-xl">
-                    <img src={src} alt={t} loading="lazy" className="aspect-[4/5] w-full object-cover" width={640} height={800} />
-                    <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-navy/90 to-transparent p-3 text-xs font-semibold text-navy-foreground">{t}</figcaption>
+                {[
+                  [officeStudy, "Revisão pelo tablet no escritório", "Estudante revisando mapas mentais no tablet"],
+                  [printedReview, "Mapa impresso com marca-texto", "Estudante destacando informações em um mapa impresso"],
+                  [mobileStudy, "Estudo pelo celular no trajeto", "Estudante consultando um mapa mental no celular"],
+                  [libraryStudy, "Estudo e prática na biblioteca", "Estudante resolvendo questões em uma biblioteca"],
+                  [notebookStudy, "Revisão no notebook em casa", "Estudante estudando pelo notebook"],
+                  [nightReview, "Mapa impresso para revisar à noite", "Estudante revisando um mapa mental impresso à noite"],
+                ].map(([src, caption, alt]) => (
+                  <figure key={caption} className="w-[min(72vw,280px)] shrink-0 overflow-hidden rounded-xl border border-border/70 bg-card shadow-(--shadow-card)">
+                    <img src={src} alt={alt} loading="lazy" className="aspect-[4/5] w-full object-cover" width={640} height={800} />
+                    <figcaption className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground">{caption}</figcaption>
                   </figure>
                 ))}
               </div>
