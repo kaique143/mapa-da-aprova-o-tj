@@ -3,9 +3,12 @@ import { Check, X, ChevronDown, ShieldCheck, Lock, Zap, Scale, Mail } from "luci
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
-import map1 from "@/assets/map1.jpg.asset.json";
-import map2 from "@/assets/map2.jpg.asset.json";
-import map3 from "@/assets/map3.jpg.asset.json";
+import penalMap from "@/assets/uploads/38434.png";
+import securityMap from "@/assets/uploads/38435.png";
+import logicMap from "@/assets/uploads/38436.png";
+import craseMap from "@/assets/uploads/38437.png";
+import deadlinesMap from "@/assets/uploads/38438.png";
+import craseReviewMap from "@/assets/uploads/38439.png";
 import life1 from "@/assets/life1.jpg.asset.json";
 import life2 from "@/assets/life2.jpg.asset.json";
 import life3 from "@/assets/life3.jpg.asset.json";
@@ -53,12 +56,12 @@ function CheckItem({ children }: { children: ReactNode }) {
 }
 
 const maps = [
-  { d: "Português", t: "Emprego da crase", img: map1.url },
-  { d: "Raciocínio Lógico", t: "Proposições e conectivos", img: map2.url },
-  { d: "Direito Constitucional", t: "Direitos e garantias fundamentais", img: map2.url },
-  { d: "Direito Administrativo", t: "Atos administrativos", img: map3.url },
-  { d: "Processo Civil", t: "Prazos processuais", img: map3.url },
-  { d: "Direito Penal", t: "Crimes contra a Administração Pública", img: map1.url },
+  { d: "Direito Penal", t: "Crimes contra a Administração Pública", img: penalMap },
+  { d: "Informática", t: "Segurança da informação", img: securityMap },
+  { d: "Raciocínio Lógico", t: "Negação de proposições", img: logicMap },
+  { d: "Língua Portuguesa", t: "Crase", img: craseMap },
+  { d: "Processo Civil", t: "Prazos processuais", img: deadlinesMap },
+  { d: "Língua Portuguesa", t: "Crase", img: craseReviewMap },
 ];
 const modules = [
   { n: "01", c: 30, t: "Língua Portuguesa", s: ["Emprego da crase", "Concordância verbal e nominal", "Regência", "Pontuação", "Interpretação de texto"] },
