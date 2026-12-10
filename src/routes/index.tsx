@@ -4,9 +4,12 @@ import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
 import heroProduct from "@/assets/uploads/38442.png";
-import craseMap from "@/assets/uploads/38444.png";
-import securityMap from "@/assets/uploads/38445.png";
-import securityMapDetail from "@/assets/uploads/38446.png";
+import craseMap from "@/assets/uploads/38454.png";
+import deadlinesMap from "@/assets/uploads/38455.png";
+import crimesMap from "@/assets/uploads/38456.png";
+import prescriptionMap from "@/assets/uploads/38457.png";
+import securityMap from "@/assets/uploads/38458.png";
+import remediesMap from "@/assets/uploads/38459.png";
 import life1 from "@/assets/life1.jpg.asset.json";
 import life2 from "@/assets/life2.jpg.asset.json";
 import life3 from "@/assets/life3.jpg.asset.json";
@@ -55,8 +58,11 @@ function CheckItem({ children }: { children: ReactNode }) {
 
 const maps = [
   { t: "Crase", img: craseMap },
+  { t: "Prazos processuais", img: deadlinesMap },
+  { t: "Crimes contra a Administração Pública", img: crimesMap },
+  { t: "Prescrição e decadência", img: prescriptionMap },
   { t: "Segurança da informação", img: securityMap },
-  { t: "Segurança da informação", img: securityMapDetail },
+  { t: "Remédios constitucionais", img: remediesMap },
 ];
 const modules = [
   { n: "01", c: 30, t: "Língua Portuguesa", s: ["Emprego da crase", "Concordância verbal e nominal", "Regência", "Pontuação", "Interpretação de texto"] },
