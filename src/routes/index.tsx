@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, X, ChevronDown, ShieldCheck, Lock, Zap, Scale, Mail } from "lucide-react";
+import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
 import map1 from "@/assets/map1.jpg.asset.json";
@@ -270,33 +271,83 @@ function Index() {
       </Section>
 
       {/* 11 */}
-      <Section id="oferta">
-        <div className="text-center"><span className="inline-block rounded-full bg-destructive px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-destructive-foreground">⚡ Oferta especial de lançamento</span></div>
-        <div className="mt-4"><H2>Tudo o que será liberado para você</H2></div>
-        <div className="mx-auto mt-8 max-w-md overflow-hidden rounded-2xl border-4 border-primary bg-card shadow-(--shadow-card)">
-          <div className="bg-primary px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground">160 mapas + 4 bônus · acesso vitalício</div>
-          <img src={hero.url} alt="Pacote completo" loading="lazy" className="aspect-[4/3] w-full object-cover" width={1024} height={768} />
-          <div className="p-6">
-            <p className="text-center text-xs font-bold text-primary">PACOTE COMPLETO</p>
-            <ul className="mt-4 space-y-2.5">
-              {["Mapa da Aprovação TJ 2027 — 160 mapas mentais", "10 disciplinas organizadas em 6 módulos", "Preparação para concursos de Tribunais de Justiça", "Acesso pelo celular, tablet e computador", "Formato A4 para imprimir e anotar", "Acesso vitalício", "Bônus 01 — Caderno de Treino (160 questões)", "Bônus 02 — Simulado Tribunais (80 questões)", "Bônus 03 — Gabarito Comentado (240 questões)", "Bônus 04 — Roteiro de Revisão em 14 Dias"].map((t) => <CheckItem key={t}>{t}</CheckItem>)}
-            </ul>
-            <div className="mt-6 rounded-xl bg-secondary p-4 text-center">
-              <p className="text-xs text-muted-foreground">Preço especial de lançamento</p>
-              <p className="text-4xl font-extrabold text-primary">R$ 47,00</p>
-              <p className="text-xs text-muted-foreground">Pagamento único, sem mensalidade.</p>
-            </div>
-            <div className="mt-5"><Cta>Quero o pacote completo →</Cta></div>
-            <p className="mt-3 text-center text-xs text-muted-foreground">⚡ Acesso imediato · 💳 Pix ou cartão</p>
-            <div className="mt-4 grid grid-cols-3 gap-2 text-center text-[11px] font-semibold">
-              <span className="flex flex-col items-center gap-1"><Lock className="size-4 text-primary" />Compra segura</span>
-              <span className="flex flex-col items-center gap-1"><ShieldCheck className="size-4 text-primary" />Garantia de 7 dias</span>
-              <span className="flex flex-col items-center gap-1"><Zap className="size-4 text-primary" />Acesso imediato</span>
-            </div>
-            <p className="mt-4 text-center text-xs text-muted-foreground">Você recebe o acesso diretamente no seu e-mail.</p>
+      <section id="oferta" className="bg-background px-5 py-16">
+        <div className="mx-auto max-w-5xl">
+          <div className="text-center"><span className="inline-block rounded-full bg-destructive px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-destructive-foreground">⚡ Oferta especial de lançamento</span></div>
+          <div className="mt-4"><H2>Escolha seu plano e comece sua preparação para os Tribunais de Justiça</H2></div>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">Estude no seu ritmo ou tenha acesso ao método completo de estudo, treino e revisão por apenas R$ 20 a mais.</p>
+
+          <img src={hero.url} alt="Materiais do Mapa da Aprovação TJ 2027" loading="lazy" className="mx-auto mt-6 aspect-[4/3] w-full max-w-md rounded-2xl object-cover" width={1024} height={768} />
+
+          <div className="mt-8 grid items-stretch gap-5 md:grid-cols-2">
+            <article className="flex flex-col rounded-2xl border bg-card p-5 shadow-(--shadow-card) sm:p-6">
+              <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">Plano Básico</p>
+              <h3 className="mt-2 text-center text-xl font-extrabold">Mapa Essencial TJ</h3>
+              <p className="mt-2 min-h-10 text-center text-sm text-muted-foreground">Para quem deseja estudar e revisar de forma inteligente.</p>
+              <div className="mt-5 rounded-xl bg-secondary p-4 text-center">
+                <p className="text-4xl font-extrabold text-primary">R$ 27,00</p>
+                <p className="mt-1 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
+              </div>
+              <ul className="mt-5 space-y-2.5">
+                {["160 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício"].map((item) => (
+                  <li key={item} className="flex gap-3 text-sm">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={3} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-5 border-t pt-4">
+                <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Não inclusos</p>
+                <ul className="mt-3 space-y-2.5">
+                  {["Caderno de treino de 160 questões", "Simulado de 80 questões", "Gabarito comentado de 240 questões", "Roteiro de revisão em 14 dias"].map((item) => (
+                    <li key={item} className="flex gap-3 text-sm text-muted-foreground">
+                      <X className="mt-0.5 size-4 shrink-0" strokeWidth={3} />
+                      <span className="line-through">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mt-auto pt-6">
+                <a href={CHECKOUT_BASICO} className="block w-full rounded-xl border-2 border-primary bg-background px-5 py-4 text-center text-sm font-bold uppercase tracking-wide text-primary transition-colors hover:bg-secondary">Quero o plano básico</a>
+                <p className="mt-3 text-center text-xs text-muted-foreground">Garantia incondicional de 7 dias.</p>
+              </div>
+            </article>
+
+            <article className="flex flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-5 shadow-(--shadow-card) sm:p-6">
+              <div class="-mx-5 -mt-5 mb-5 bg-primary px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground sm:-mx-6 sm:-mt-6">★ Melhor custo-benefício</div>
+              <p className="text-center text-xs font-bold uppercase tracking-wider text-primary">Plano Premium</p>
+              <h3 className="mt-2 text-center text-xl font-extrabold">Mapa Completo TJ</h3>
+              <p className="mt-2 min-h-10 text-center text-sm text-muted-foreground">Para quem deseja estudar, praticar e corrigir seus erros.</p>
+              <div className="mt-5 rounded-xl bg-secondary p-4 text-center">
+                <p className="text-4xl font-extrabold text-primary">R$ 47,00</p>
+                <p className="mt-1 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
+              </div>
+              <ul className="mt-5 space-y-2.5">
+                {["160 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício", "Bônus 01 — Caderno de treino com 160 questões", "Bônus 02 — Simulado com 80 questões", "Bônus 03 — Gabarito comentado com 240 questões", "Bônus 04 — Roteiro de revisão em 14 dias"].map((item) => (
+                  <li key={item} className="flex gap-3 text-sm">
+                    <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={3} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-auto pt-6">
+                <div className="mb-4 rounded-xl bg-secondary p-3 text-center text-sm font-semibold">Por apenas R$ 20 a mais, leve os 4 bônus exclusivos e tenha acesso ao método completo de estudo, treino e revisão.</div>
+                <a href={CHECKOUT_PREMIUM} className="block w-full rounded-xl bg-primary px-5 py-4 text-center text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02]">Quero o pacote completo →</a>
+                <p className="mt-3 text-center text-xs text-muted-foreground">Garantia incondicional de 7 dias.</p>
+              </div>
+            </article>
+          </div>
+
+          <p className="mt-8 text-center text-sm font-semibold">⚡ Acesso imediato · 💳 Pix ou cartão · 🔒 Compra segura</p>
+          <p className="mt-2 text-center text-sm font-bold">Pagamento único. Sem mensalidade e sem assinatura.</p>
+          <p className="mt-2 text-center text-xs text-muted-foreground">Você recebe o acesso diretamente no seu e-mail.</p>
+          <div className="mx-auto mt-5 grid max-w-md grid-cols-3 gap-2 text-center text-[11px] font-semibold">
+            <span className="flex flex-col items-center gap-1"><Lock className="size-4 text-primary" />Compra segura</span>
+            <span className="flex flex-col items-center gap-1"><ShieldCheck className="size-4 text-primary" />Garantia de 7 dias</span>
+            <span className="flex flex-col items-center gap-1"><Zap className="size-4 text-primary" />Acesso imediato</span>
           </div>
         </div>
-      </Section>
+      </section>
 
       {/* 12 */}
       <Section tone="bg-card">
