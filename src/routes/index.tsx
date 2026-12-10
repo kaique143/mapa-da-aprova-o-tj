@@ -4,7 +4,9 @@ import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
 import heroProduct from "@/assets/uploads/38442.png";
-import securityMap from "@/assets/uploads/38441.png";
+import craseMap from "@/assets/uploads/38444.png";
+import securityMap from "@/assets/uploads/38445.png";
+import securityMapDetail from "@/assets/uploads/38446.png";
 import life1 from "@/assets/life1.jpg.asset.json";
 import life2 from "@/assets/life2.jpg.asset.json";
 import life3 from "@/assets/life3.jpg.asset.json";
@@ -52,7 +54,9 @@ function CheckItem({ children }: { children: ReactNode }) {
 }
 
 const maps = [
-  { d: "Informática", t: "Segurança da informação", img: securityMap },
+  { t: "Crase", img: craseMap },
+  { t: "Segurança da informação", img: securityMap },
+  { t: "Segurança da informação", img: securityMapDetail },
 ];
 const modules = [
   { n: "01", c: 30, t: "Língua Portuguesa", s: ["Emprego da crase", "Concordância verbal e nominal", "Regência", "Pontuação", "Interpretação de texto"] },
@@ -130,25 +134,16 @@ function Index() {
           <div className="maps-carousel-track flex w-max">
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
-                {maps.map((m) => (
-                  <figure key={`${copy}-${m.t}`} className="group w-[min(82vw,340px)] shrink-0 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-(--shadow-card) transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-                    <div className="relative overflow-hidden bg-secondary">
-                      <img src={m.img} alt={`Mapa mental: ${m.t}`} loading="lazy" className="aspect-[3/5] w-full object-contain transition-transform duration-500 group-hover:scale-105" width={600} height={1000} />
-                      <span className="absolute left-3 top-3 rounded-full border border-border/60 bg-background/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary shadow-sm backdrop-blur-sm">Mapa mental</span>
-                    </div>
+                {maps.map((m, index) => (
+                  <figure key={`${copy}-${index}`} className="w-[min(82vw,340px)] shrink-0 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-(--shadow-card) transition-shadow duration-300 hover:shadow-xl">
+                    <img src={m.img} alt={`Mapa mental: ${m.t}`} loading="lazy" className="block h-auto w-full object-contain" />
                   </figure>
                 ))}
               </div>
             ))}
           </div>
         </div>
-        <div className="mx-auto mt-8 max-w-xl rounded-xl bg-card p-5">
-          <p className="text-sm font-bold">Outros temas que estarão presentes:</p>
-          <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
-            {["Informática — Segurança da informação", "Direito Constitucional — Organização do Poder Judiciário", "Direito Administrativo — Poderes administrativos", "Direito Civil — Prescrição e decadência", "Processo Penal — Ação penal", "Processo Civil — Recursos"].map((t) => <CheckItem key={t}>{t}</CheckItem>)}
-          </ul>
-        </div>
-        <p className="mt-4 text-center text-[11px] text-muted-foreground">Referências visuais ilustrativas.</p>
+
       </Section>
 
       {/* 04 */}
