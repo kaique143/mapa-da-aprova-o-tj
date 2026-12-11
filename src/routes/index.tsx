@@ -259,7 +259,7 @@ function Index() {
       <Section>
         <H2>Sua preparação para os concursos de tribunais em um único acesso.</H2>
         <div className="mt-8 overflow-hidden rounded-2xl bg-card shadow-(--shadow-card)">
-          <img src={preparationBundle} alt="Mapa da Aprovação TJ 2027 com +120 mapas mentais em livros, tablet e celular" loading="lazy" className="aspect-[4/3] w-full object-cover" width={1024} height={768} />
+          <img src={preparationBundle} alt="Mapa da Aprovação TJ 2027 com +120 mapas mentais em livros, tablet e celular" loading="lazy" className="block h-auto w-full object-contain" width={1024} height={768} />
           <div className="p-6 text-center">
             <Pill dark>✦ +120 mapas mentais + 4 bônus</Pill>
             <h3 className="mt-3 text-2xl font-extrabold">Mapa da Aprovação TJ 2027</h3>
