@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, X, Gift, ChevronDown, ShieldCheck, Lock, Zap, Scale, Mail } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, Gift, Lock, Mail, Pause, Play, Scale, ShieldCheck, X, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
+import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
 import heroProduct from "@/assets/uploads/38743.png";
@@ -104,6 +106,26 @@ const faqs: [string, string][] = [
 ];
 
 function Index() {
+  const [studyCarouselPaused, setStudyCarouselPaused] = useState(false);
+  const studyCarouselViewportRef = useRef<HTMLDivElement>(null);
+  const studyCarouselTrackRef = useRef<HTMLDivElement>(null);
+
+  function moveStudyCarousel(direction: number) {
+    const animation = studyCarouselTrackRef.current?.getAnimations()[0];
+
+    if (animation?.effect) {
+      const duration = Number(animation.effect.getComputedTiming().duration);
+      if (Number.isFinite(duration) && duration > 0) {
+        const step = duration / 6;
+        const currentTime = Number(animation.currentTime ?? 0);
+        animation.currentTime = ((currentTime + direction * step) % duration + duration) % duration;
+        return;
+      }
+    }
+
+    studyCarouselViewportRef.current?.scrollBy({ left: direction * 260, behavior: "smooth" });
+  }
+
   return (
     <main className="bg-background font-sans text-foreground">
       <div className="bg-navy px-4 py-2 text-center text-xs font-semibold tracking-wide text-navy-foreground">⚡ CONDIÇÃO ESPECIAL DE LANÇAMENTO</div>
@@ -184,8 +206,8 @@ function Index() {
         <div className="text-center"><Pill dark>E na vida real?</Pill></div>
         <div className="mt-4"><H2>O material do jeito que você vai usar</H2></div>
         <p className="mt-3 text-center text-sm text-muted-foreground">Na rotina de quem trabalha, faz faculdade, cuida da família e estuda no tempo que sobra.</p>
-        <div className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de formas de estudar">
-          <div className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max">
+        <div ref={studyCarouselViewportRef} className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de formas de estudar">
+          <div ref={studyCarouselTrackRef} className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max" style={{ animationPlayState: studyCarouselPaused ? "paused" : "running" }}>
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pr-3">
                 {[
@@ -204,6 +226,17 @@ function Index() {
               </div>
             ))}
           </div>
+        </div>
+        <div className="mt-5 flex items-center justify-center gap-5">
+          <Button type="button" variant="ghost" size="icon" aria-label="Voltar um card" onClick={() => moveStudyCarousel(-1)} className="size-10 rounded-full bg-background text-primary shadow-md hover:bg-card">
+            <ArrowLeft className="size-4" />
+          </Button>
+          <Button type="button" variant="ghost" aria-pressed={studyCarouselPaused} onClick={() => setStudyCarouselPaused((paused) => !paused)} className="min-w-16 text-sm font-semibold text-primary hover:bg-transparent">
+            {studyCarouselPaused ? <><Play className="mr-1.5 size-4" />Continuar</> : <><Pause className="mr-1.5 size-4" />Pausar</>}
+          </Button>
+          <Button type="button" variant="ghost" size="icon" aria-label="Avançar um card" onClick={() => moveStudyCarousel(1)} className="size-10 rounded-full bg-background text-primary shadow-md hover:bg-card">
+            <ArrowRight className="size-4" />
+          </Button>
         </div>
         <p className="mt-6 text-center text-sm font-semibold">Estude onde estiver. Revise quando puder. Aproveite melhor cada hora disponível.</p>
         <p className="mt-1 text-center text-[11px] text-muted-foreground">Cenas ilustrativas.</p>
