@@ -283,7 +283,7 @@ function Index() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {bonuses.map((b) => (
             <div key={b.n} className="overflow-hidden rounded-2xl border bg-background">
-              <img src={b.n === "01" ? trainingBonusImage : b.n === "02" ? simulationBonusImage : b.n === "03" ? gabaritoBonusImage : reviewPlanBonusImage} alt={b.t} loading="lazy" className="aspect-[16/10] w-full object-cover" width={1024} height={640} />
+              <img src={b.n === "01" ? trainingBonusImage : b.n === "02" ? simulationBonusImage : b.n === "03" ? gabaritoBonusImage : reviewPlanBonusImage} alt={b.t} loading="lazy" className="aspect-[16/10] w-full bg-card object-contain" width={1024} height={640} />
               <div className="p-5">
                 <span className="text-xs font-bold text-primary">BÔNUS {b.n}</span>
                 <h3 className="mt-1 font-bold">{b.t}</h3>
