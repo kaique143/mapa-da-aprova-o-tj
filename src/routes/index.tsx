@@ -422,17 +422,45 @@ function Index() {
 
       {/* 02 */}
       <Section tone="bg-card">
-        <H2>Você estuda, lê a lei seca… e na hora da prova as regras se misturam.</H2>
-        <p className="mt-3 text-center text-sm text-muted-foreground">São várias disciplinas, e o tempo nunca dá para estudar tudo.</p>
-        <ul className="mx-auto mt-8 max-w-xl space-y-3">
-          {["Você lê apostilas enormes e, dias depois, não lembra do que estudou.", "Na questão aparecem duas regras parecidas, e você acaba marcando a errada.", "Você trabalha o dia inteiro e chega em casa sem energia para estudar.", "Acumula PDFs e videoaulas, mas não consegue avançar na revisão.", "Perde pontos em assuntos que já estudou e vê sua classificação ficar mais distante."].map((t) => (
-            <li key={t} className="flex gap-3 border-l-4 border-destructive bg-background px-4 py-3 text-sm">
-              <X className="mt-0.5 size-4 shrink-0 text-destructive" strokeWidth={3} /><span className="min-w-0">{t}</span>
-            </li>
-          ))}
-        </ul>
-        <p className="mx-auto mt-8 max-w-xl text-center text-sm font-semibold">Enquanto você tenta organizar o que estudar, o próximo concurso se aproxima.</p>
-        <p className="mx-auto mt-3 max-w-xl text-center text-sm text-muted-foreground">Por isso, cada tema virou uma página só: o conceito, a regra, a pegadinha da banca e a fundamentação, lado a lado.</p>
+        <div className="mx-auto max-w-[740px]">
+          <h2 className="mx-auto max-w-2xl text-balance text-center text-[24px] font-bold leading-tight text-navy sm:text-3xl">
+            Você quer conquistar sua vaga no TJ, mas nem sempre tem o tempo que gostaria para estudar.
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+            Entre o trabalho, as contas e as responsabilidades de casa, cada hora de estudo precisa valer a pena.
+          </p>
+
+          <div className="mt-6 overflow-hidden rounded-xl border border-destructive/20 bg-background">
+            {[
+              { icon: Clock, text: "Centenas de páginas para ler." },
+              { icon: Brain, text: "Regras e exceções para memorizar." },
+              { icon: ClipboardX, text: "Matérias que você já estudou, mas continua errando." },
+            ].map(({ icon: Icon, text }) => (
+              <div key={text} className="flex items-center gap-3 border-b border-border/70 px-4 py-4 last:border-b-0 sm:px-5">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive/80">
+                  <Icon className="size-5" />
+                </span>
+                <span className="min-w-0 text-left text-[15px] leading-relaxed text-foreground sm:text-base">{text}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-5 text-center">
+            <h3 className="text-lg font-bold leading-snug text-primary sm:text-xl">
+              E se você pudesse ir direto ao conteúdo que precisa revisar?
+            </h3>
+            <p className="mt-2 text-[15px] leading-relaxed text-foreground sm:text-base">
+              Com <strong>+120 mapas mentais prontos</strong>, você aproveita melhor seu tempo e revisa as principais matérias de forma visual e objetiva.
+            </p>
+          </div>
+
+          <p className="mt-5 text-center text-base font-bold leading-relaxed text-navy sm:text-lg">
+            Seu sonho merece um material que respeite o seu tempo.
+          </p>
+          <div className="mt-5">
+            <Cta><span className="whitespace-nowrap text-xs sm:text-sm">QUERO CHEGAR MAIS PREPARADO À PROVA →</span></Cta>
+          </div>
+        </div>
       </Section>
 
       {/* 03 */}
@@ -514,48 +542,7 @@ function Index() {
         <div className="mt-6"><Cta>Quero o pacote completo →</Cta></div>
       </Section>
 
-      {/* 06 */}
-      <Section tone="bg-card">
-        <div className="mx-auto max-w-[740px]">
-          <h2 className="mx-auto max-w-2xl text-balance text-center text-[24px] font-bold leading-tight text-navy sm:text-3xl">
-            Você quer conquistar sua vaga no TJ, mas nem sempre tem o tempo que gostaria para estudar.
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            Entre o trabalho, as contas e as responsabilidades de casa, cada hora de estudo precisa valer a pena.
-          </p>
 
-          <div className="mt-6 overflow-hidden rounded-xl border border-destructive/20 bg-background">
-            {[
-              { icon: Clock, text: "Centenas de páginas para ler." },
-              { icon: Brain, text: "Regras e exceções para memorizar." },
-              { icon: ClipboardX, text: "Matérias que você já estudou, mas continua errando." },
-            ].map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-3 border-b border-border/70 px-4 py-4 last:border-b-0 sm:px-5">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive/80">
-                  <Icon className="size-5" />
-                </span>
-                <span className="min-w-0 text-left text-[15px] leading-relaxed text-foreground sm:text-base">{text}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-5 text-center">
-            <h3 className="text-lg font-bold leading-snug text-primary sm:text-xl">
-              E se você pudesse ir direto ao conteúdo que precisa revisar?
-            </h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-foreground sm:text-base">
-              Com <strong>+120 mapas mentais prontos</strong>, você aproveita melhor seu tempo e revisa as principais matérias de forma visual e objetiva.
-            </p>
-          </div>
-
-          <p className="mt-5 text-center text-base font-bold leading-relaxed text-navy sm:text-lg">
-            Seu sonho merece um material que respeite o seu tempo.
-          </p>
-          <div className="mt-5">
-            <Cta><span className="whitespace-nowrap text-xs sm:text-sm">QUERO CHEGAR MAIS PREPARADO À PROVA →</span></Cta>
-          </div>
-        </div>
-      </Section>
 
       {/* 07 */}
       <Section>
