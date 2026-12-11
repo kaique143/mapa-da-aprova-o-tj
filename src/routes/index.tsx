@@ -441,8 +441,10 @@ function Index() {
       {/* 06 */}
       <Section tone="bg-card">
         <img src={bonus.url} alt="Materiais do Mapa da Aprovação TJ 2027" loading="lazy" className="mx-auto aspect-[4/3] w-full max-w-md rounded-2xl object-cover" width={1024} height={768} />
-        <div className="mt-8"><H2>Em um concurso concorrido, cada questão pode fazer a diferença.</H2></div>
-        <div className="mx-auto mt-4 max-w-xl space-y-3 text-center text-sm text-muted-foreground">
+        <h2 className="mx-auto mt-8 max-w-[24ch] text-balance text-center text-2xl font-bold leading-tight text-foreground sm:max-w-none sm:text-3xl">
+          Em um concurso concorrido, cada questão pode fazer a diferença.
+        </h2>
+        <div className="mx-auto mt-5 max-w-xl space-y-4 text-center text-base leading-relaxed text-muted-foreground sm:mt-4 sm:space-y-3 sm:text-sm">
           <p>Não adianta conhecer superficialmente dezenas de assuntos e continuar errando as regras que as bancas cobram.</p>
           <p>Você precisa compreender o conteúdo, identificar as pegadinhas e corrigir seus pontos fracos.</p>
           <p>O <strong className="text-foreground">Mapa da Aprovação TJ</strong> reúne as principais disciplinas em um sistema de estudo visual, organizado para transformar a revisão em uma preparação mais objetiva.</p>
