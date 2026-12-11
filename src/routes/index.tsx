@@ -3,7 +3,7 @@ import { Check, X, Gift, ChevronDown, ShieldCheck, Lock, Zap, Scale, Mail } from
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
-import heroProduct from "@/assets/uploads/38739.png";
+import heroProduct from "@/assets/uploads/38743.png";
 import basicPlanImage from "@/assets/uploads/38730.png";
 import premiumPlanImage from "@/assets/uploads/38731.png";
 import craseMap from "@/assets/uploads/38454.png";
