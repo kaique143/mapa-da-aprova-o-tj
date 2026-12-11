@@ -414,7 +414,7 @@ function Index() {
                   [nightReview, "Mapa impresso para revisar à noite", "Estudante revisando um mapa mental impresso à noite"],
                 ].map(([src, caption, alt]) => (
                   <figure key={caption} className="w-[min(62vw,240px)] shrink-0 snap-start overflow-hidden rounded-xl border border-border/70 bg-card shadow-(--shadow-card)">
-                    <img src={src} alt={alt} loading="lazy" className="aspect-[4/5] w-full object-contain" width={640} height={800} />
+                    <img src={src} alt={alt} loading="lazy" className="aspect-[4/5] w-full object-cover" width={640} height={800} />
                     <figcaption className="px-3 py-2 text-center text-xs font-semibold text-muted-foreground">{caption}</figcaption>
                   </figure>
                 ))}
