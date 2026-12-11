@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Check, X, ChevronDown, ShieldCheck, Lock, Zap, Scale, Mail } from "lucide-react";
+import { Check, X, Gift, ChevronDown, ShieldCheck, Lock, Zap, Scale, Mail } from "lucide-react";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
@@ -310,20 +310,24 @@ function Index() {
                 <p className="text-4xl font-extrabold text-primary">R$ 27,00</p>
                 <p className="mt-1 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
               </div>
-              <ul className="mt-5 space-y-2.5">
+              <ul className="mt-5 space-y-3">
                 {["160 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício"].map((item) => (
-                  <li key={item} className="flex gap-3 text-sm">
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={3} />
+                  <li key={item} className="flex items-center gap-3 text-sm leading-snug sm:text-base">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                      <Check className="size-4" strokeWidth={3} />
+                    </span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
               <div className="mt-5 border-t pt-4">
                 <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Não inclusos</p>
-                <ul className="mt-3 space-y-2.5">
+                <ul className="mt-3 space-y-3">
                   {["Caderno de treino de 160 questões", "Simulado de 80 questões", "Gabarito comentado de 240 questões", "Roteiro de revisão em 14 dias"].map((item) => (
-                    <li key={item} className="flex gap-3 text-sm text-muted-foreground">
-                      <X className="mt-0.5 size-4 shrink-0" strokeWidth={3} />
+                    <li key={item} className="flex items-center gap-3 text-sm leading-snug text-muted-foreground sm:text-base">
+                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <Gift className="size-4" />
+                      </span>
                       <span className="line-through">{item}</span>
                     </li>
                   ))}
@@ -345,13 +349,19 @@ function Index() {
                 <p className="text-4xl font-extrabold text-primary">R$ 47,00</p>
                 <p className="mt-1 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
               </div>
-              <ul className="mt-5 space-y-2.5">
-                {["160 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício", "Bônus 01 — Caderno de treino com 160 questões", "Bônus 02 — Simulado com 80 questões", "Bônus 03 — Gabarito comentado com 240 questões", "Bônus 04 — Roteiro de revisão em 14 dias"].map((item) => (
-                  <li key={item} className="flex gap-3 text-sm">
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={3} />
-                    <span>{item}</span>
-                  </li>
-                ))}
+              <ul className="mt-5 space-y-3">
+                {["160 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício", "Bônus 01 — Caderno de treino com 160 questões", "Bônus 02 — Simulado com 80 questões", "Bônus 03 — Gabarito comentado com 240 questões", "Bônus 04 — Roteiro de revisão em 14 dias"].map((item) => {
+                  const isBonus = item.startsWith("Bônus");
+                  const [label, ...description] = isBonus ? item.split(" — ") : [];
+                  return (
+                    <li key={item} className="flex items-center gap-3 text-sm leading-snug sm:text-base">
+                      <span className={`flex size-7 shrink-0 items-center justify-center rounded-full ${isBonus ? "bg-primary/10 text-primary" : "bg-primary text-primary-foreground"}`}>
+                        {isBonus ? <Gift className="size-4" /> : <Check className="size-4" strokeWidth={3} />}
+                      </span>
+                      <span>{isBonus ? <><strong>{label}</strong> — {description.join(" — ")}</> : item}</span>
+                    </li>
+                  );
+                })}
               </ul>
               <div className="mt-auto pt-6">
                 <div className="mb-4 rounded-xl bg-secondary p-3 text-center text-sm font-semibold">Por apenas R$ 20 a mais, leve os 4 bônus exclusivos e tenha acesso ao método completo de estudo, treino e revisão.</div>
