@@ -273,6 +273,33 @@ const faqs: [string, string][] = [
   ["O material substitui todo o conteúdo do edital?", "Não. O material é complementar à sua preparação."],
 ];
 
+const disciplineGroups: Record<string, { name: string; start: number; count: number }[]> = {
+  "01": [{ name: "Língua Portuguesa", start: 1, count: 20 }],
+  "02": [
+    { name: "Raciocínio Lógico", start: 21, count: 8 },
+    { name: "Matemática", start: 29, count: 5 },
+    { name: "Informática", start: 34, count: 9 },
+  ],
+  "03": [
+    { name: "Constitucional", start: 43, count: 15 },
+    { name: "Administrativo", start: 58, count: 15 },
+  ],
+  "04": [
+    { name: "Direito Civil", start: 73, count: 9 },
+    { name: "Processo Civil", start: 82, count: 14 },
+  ],
+  "05": [
+    { name: "Direito Penal", start: 96, count: 10 },
+    { name: "Processo Penal", start: 106, count: 10 },
+  ],
+  "06": [
+    { name: "Ética no Serviço Público", start: 116, count: 2 },
+    { name: "Acessibilidade", start: 118, count: 2 },
+    { name: "Direitos Humanos", start: 120, count: 1 },
+    { name: "Temas Complementares", start: 121, count: 5 },
+  ],
+};
+
 function Index() {
   const [studyCarouselPaused, setStudyCarouselPaused] = useState(false);
   const studyCarouselViewportRef = useRef<HTMLDivElement>(null);
@@ -444,35 +471,72 @@ function Index() {
           Toque em um módulo para conhecer todos os mapas que você vai receber.
         </p>
         <Accordion type="single" collapsible className="mt-4 space-y-3">
-          {modules.map((m) => (
-            <AccordionItem key={m.n} value={`module-${m.n}`} className="overflow-hidden rounded-xl border border-border/70 bg-card shadow-none">
-              <AccordionTrigger className="min-h-16 gap-3 px-4 py-4 text-left hover:no-underline sm:gap-4 sm:px-5 [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-muted-foreground">
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-navy text-base font-extrabold text-accent">{m.n}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[11px] font-bold uppercase tracking-wide text-primary">Módulo {Number(m.n)} · {m.c} mapas</span>
-                  <span className="mt-0.5 block text-sm font-bold leading-snug text-foreground sm:text-base">{m.t}</span>
-                  <span className="mt-2 flex flex-wrap gap-1.5">
-                    {m.tags.map((tag) => (
-                      <span key={tag} className="rounded-full border border-border bg-background px-2.5 py-1 text-xs font-medium leading-tight text-muted-foreground">{tag}</span>
-                    ))}
+          {modules.map((m) => {
+            const groups = disciplineGroups[m.n];
+
+            return (
+              <AccordionItem key={m.n} value={`module-${m.n}`} className="overflow-hidden rounded-xl border border-border/70 bg-card shadow-none">
+                <AccordionTrigger className="min-h-16 gap-3 px-4 py-4 text-left hover:no-underline sm:gap-4 sm:px-5 [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-muted-foreground">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-navy text-base font-extrabold text-accent">{m.n}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-[11px] font-bold uppercase tracking-wide text-primary">Módulo {Number(m.n)} · {m.c} mapas</span>
+                    <span className="mt-0.5 block text-sm font-bold leading-snug text-foreground sm:text-base">{m.t}</span>
+                    <span className="mt-2 flex flex-wrap gap-1.5">
+                      {m.tags.map((tag) => (
+                        <span key={tag} className="rounded-full border border-border bg-background px-2.5 py-1 text-xs font-medium leading-tight text-muted-foreground">{tag}</span>
+                      ))}
+                    </span>
                   </span>
-                </span>
-              </AccordionTrigger>
-              <AccordionContent className="px-4 sm:px-5">
-                <ul className="divide-y divide-border/70 border-t border-border/70">
-                  {m.s.map((item) => {
-                    const [number, ...title] = item.split(" — ");
-                    return (
-                      <li key={number} className="flex gap-3 py-2.5 text-sm leading-snug sm:gap-4">
-                        <span className="w-9 shrink-0 font-bold tabular-nums text-primary">{number}</span>
-                        <span className="min-w-0 text-foreground">{title.join(" — ")}</span>
-                      </li>
-                    );
-                  })}
-                </ul>
-              </AccordionContent>
-            </AccordionItem>
-          ))}
+                </AccordionTrigger>
+                <AccordionContent className="px-4 sm:px-5">
+                  <div className="space-y-6 py-2">
+                    {groups.map((group) => {
+                      const groupMaps = m.s.filter((item) => {
+                        const number = Number(item.slice(0, 3));
+                        return number >= group.start && number < group.start + group.count;
+                      });
+                      const midpoint = Math.ceil(groupMaps.length / 2);
+                      const firstColumn = groupMaps.slice(0, midpoint);
+                      const secondColumn = groupMaps.slice(midpoint);
+                      const renderMap = (item: string) => {
+                        const [number, ...title] = item.split(" — ");
+                        return (
+                          <li key={number} className="flex gap-3 py-3 text-sm leading-relaxed sm:gap-4">
+                            <span className="w-9 shrink-0 font-bold tabular-nums text-primary">{number}</span>
+                            <span className="min-w-0 text-foreground">{title.join(" — ")}</span>
+                          </li>
+                        );
+                      };
+
+                      return (
+                        <section key={group.name} aria-label={`${group.name}: ${group.count} mapas`}>
+                          <div className="flex flex-wrap items-center gap-2 border-b border-border/70 pb-3">
+                            <span className="rounded-md border border-accent/70 bg-secondary px-3 py-1.5 text-xs font-bold text-primary sm:text-sm">{group.name}</span>
+                            <span className="rounded-full bg-accent/20 px-2.5 py-1 text-xs font-bold text-primary">
+                              {group.count} {group.count === 1 ? "mapa" : "mapas"}
+                            </span>
+                          </div>
+                          <ul className="divide-y divide-border/70 border-b border-border/70 md:hidden">
+                            {groupMaps.map(renderMap)}
+                          </ul>
+                          <div className="hidden md:grid md:grid-cols-2 md:gap-x-8">
+                            <ul className="divide-y divide-border/70 border-b border-border/70">
+                              {firstColumn.map(renderMap)}
+                            </ul>
+                            {secondColumn.length > 0 && (
+                              <ul className="divide-y divide-border/70 border-b border-border/70">
+                                {secondColumn.map(renderMap)}
+                              </ul>
+                            )}
+                          </div>
+                        </section>
+                      );
+                    })}
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            );
+          })}
         </Accordion>
         <p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground">
           120 mapas principais + 5 complementares. Material de revisão dos conteúdos selecionados para concursos de tribunais. Consulte o edital específico do seu concurso para verificar as disciplinas e a legislação local exigidas.
