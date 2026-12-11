@@ -47,9 +47,9 @@ function Pill({ children, dark }: { children: ReactNode; dark?: boolean }) {
     <span className={`inline-block rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider ${dark ? "bg-navy text-accent" : "bg-primary text-primary-foreground"}`}>{children}</span>
   );
 }
-function Section({ children, tone = "bg-background", id }: { children: ReactNode; tone?: string; id?: string }) {
+function Section({ children, tone = "bg-background", id, compact }: { children: ReactNode; tone?: string; id?: string; compact?: boolean }) {
   return (
-    <section id={id} className={`${tone} px-4 py-12 sm:px-5 sm:py-16`}>
+    <section id={id} className={`${tone} px-4 ${compact ? "py-6" : "py-12"} sm:px-5 sm:py-16`}>
       <div className="mx-auto max-w-3xl">{children}</div>
     </section>
   );
@@ -109,21 +109,21 @@ function Index() {
       <div className="bg-navy px-4 py-2 text-center text-xs font-semibold tracking-wide text-navy-foreground">⚡ CONDIÇÃO ESPECIAL DE LANÇAMENTO</div>
 
       {/* 01 */}
-      <Section tone="bg-linear-to-b from-background to-card">
-        <div className="text-center">
-          <Pill>Mapa da Aprovação TJ 2027</Pill>
-          <h1 className="mt-5 text-balance text-3xl font-extrabold leading-tight sm:text-4xl">
+      <Section tone="bg-linear-to-b from-background to-card" compact>
+        <div className="flex flex-col items-center text-center sm:block">
+          <div className="order-1 self-center sm:order-none"><Pill>Mapa da Aprovação TJ 2027</Pill></div>
+          <h1 className="order-2 mt-3 w-full text-balance text-[26px] font-extrabold leading-[1.15] sm:order-none sm:mt-5 sm:text-4xl sm:leading-tight">
             Domine as principais matérias dos concursos de <span className="text-primary">Tribunais de Justiça</span> e conquiste a estabilidade que você sempre sonhou.
           </h1>
-          <img src={heroProduct} alt="Mockup do Mapa da Aprovação TJ 2027 com +120 mapas mentais, materiais de estudo e acesso pelo celular" className="mx-auto mt-8 block h-auto w-full max-w-3xl object-contain" width={1680} height={944} />
-          <p className="mx-auto mt-8 max-w-xl text-sm text-muted-foreground"><strong className="text-foreground">+120 mapas mentais</strong> para estudar de forma inteligente, em poucas horas por dia, sem se perder em centenas de páginas de apostilas.</p>
-          <ul className="mx-auto mt-6 max-w-xl space-y-3">
+          <img src={heroProduct} alt="Mockup do Mapa da Aprovação TJ 2027 com +120 mapas mentais, materiais de estudo e acesso pelo celular" className="order-3 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-8 sm:w-full sm:max-w-3xl" width={1680} height={944} />
+          <p className="order-4 mx-auto mt-3 w-full max-w-xl text-sm text-muted-foreground sm:order-none sm:mt-8"><strong className="text-foreground">+120 mapas mentais</strong> para estudar de forma inteligente, em poucas horas por dia, sem se perder em centenas de páginas de apostilas.</p>
+          <ul className="order-6 mx-auto mt-4 w-full max-w-xl space-y-3 sm:order-none sm:mt-6">
             <CheckItem><strong>Estude em uma hora por dia:</strong> o roteiro diz qual mapa revisar e qual questão resolver.</CheckItem>
             <CheckItem><strong>Fixe o detalhe que decide a questão:</strong> cada mapa traz o conceito, a regra, a exceção e a pegadinha da banca.</CheckItem>
             <CheckItem><strong>Corrija onde você perde pontos:</strong> cada questão errada indica o mapa exato que você precisa rever.</CheckItem>
           </ul>
-          <div className="mt-8"><Cta href="#mapas-mentais">Quero o Mapa da Aprovação →</Cta></div>
-          <p className="mt-4 text-xs text-muted-foreground">Das matérias básicas aos conhecimentos jurídicos dos concursos de tribunais.</p>
+          <div className="order-5 mt-4 w-full sm:order-none sm:mt-8"><Cta href="#mapas-mentais">Quero o Mapa da Aprovação →</Cta></div>
+          <p className="order-7 mt-3 w-full text-xs text-muted-foreground sm:order-none sm:mt-4">Das matérias básicas aos conhecimentos jurídicos dos concursos de tribunais.</p>
         </div>
       </Section>
 
