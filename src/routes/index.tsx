@@ -151,7 +151,7 @@ function Index() {
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
                 {maps.map((m, index) => (
-                  <figure key={`${copy}-${index}`} className="w-[min(82vw,340px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-border/70 bg-card shadow-(--shadow-card) transition-shadow duration-300 hover:shadow-xl">
+                  <figure key={`${copy}-${index}`} className="w-[min(76vw,340px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-border/70 bg-card shadow-(--shadow-card) transition-shadow duration-300 hover:shadow-xl">
                     <img src={m.img} alt={`Mapa mental: ${m.t}`} loading="lazy" className="block h-auto w-full object-contain" />
                   </figure>
                 ))}
