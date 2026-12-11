@@ -517,15 +517,21 @@ function Index() {
       {/* 06 */}
       <Section tone="bg-card">
         <img src={bonus.url} alt="Materiais do Mapa da Aprovação TJ 2027" loading="lazy" className="mx-auto aspect-[4/3] w-full max-w-md rounded-2xl object-cover" width={1024} height={768} />
-        <h2 className="mx-auto mt-8 max-w-[24ch] text-balance text-center text-2xl font-bold leading-tight text-foreground sm:max-w-none sm:text-3xl">
-          Em um concurso concorrido, cada questão pode fazer a diferença.
-        </h2>
-        <div className="mx-auto mt-5 max-w-xl space-y-4 text-center text-base leading-relaxed text-muted-foreground sm:mt-4 sm:space-y-3 sm:text-sm">
-          <p>Não adianta conhecer superficialmente dezenas de assuntos e continuar errando as regras que as bancas cobram.</p>
-          <p>Você precisa compreender o conteúdo, identificar as pegadinhas e corrigir seus pontos fracos.</p>
-          <p>O <strong className="text-foreground">Mapa da Aprovação TJ</strong> reúne as principais disciplinas em um sistema de estudo visual, organizado para transformar a revisão em uma preparação mais objetiva.</p>
+        <div className="mx-auto mt-8 max-w-xl space-y-4 text-left text-base leading-relaxed text-muted-foreground">
+          <h2 className="text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+            Você tem um objetivo: conquistar sua vaga no TJ. Mas nem sempre tem o tempo que gostaria para estudar.
+          </h2>
+          <p>Entre o trabalho, as contas e as responsabilidades de casa, cada hora de estudo precisa valer a pena.</p>
+          <p>Você abre a apostila, vê quantas páginas ainda faltam e começa a se perguntar se vai conseguir revisar tudo até o dia da prova.</p>
+          <p>E quando resolve um simulado, percebe que ainda está errando questões de matérias que já estudou.</p>
+          <p><strong className="text-foreground">É frustrante saber que você está dando o seu melhor, mas ainda sente que não é suficiente.</strong></p>
+          <h2 className="text-balance pt-2 text-2xl font-bold leading-tight text-primary sm:text-3xl">
+            E se, naquela única hora que você tem para estudar, pudesse ir direto ao conteúdo que precisa revisar?
+          </h2>
+          <p>Com o Mapa da Aprovação TJ 2027, você encontra +120 mapas mentais prontos, da Língua Portuguesa ao Processo Penal, com regras, exceções e pegadinhas de prova organizadas visualmente.</p>
+          <p><strong className="text-foreground">Você já tem um sonho pelo qual vale a pena estudar. Agora, tenha um material que respeite o seu tempo.</strong></p>
         </div>
-        <div className="mt-6"><Cta>Quero melhorar minha preparação →</Cta></div>
+        <div className="mt-6"><Cta>QUERO CHEGAR MAIS PREPARADO À PROVA →</Cta></div>
       </Section>
 
       {/* 07 */}
