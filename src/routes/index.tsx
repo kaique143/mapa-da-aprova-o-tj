@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, ChevronDown, Gift, Lock, Mail, Pause, Play, Scale, ShieldCheck, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
@@ -77,12 +78,179 @@ const maps = [
   { t: "Remédios constitucionais", img: remediesMap },
 ];
 const modules = [
-  { n: "01", c: 30, t: "Língua Portuguesa", s: ["Emprego da crase", "Concordância verbal e nominal", "Regência", "Pontuação", "Interpretação de texto"] },
-  { n: "02", c: 26, t: "Raciocínio Lógico e Informática", s: ["Proposições e conectivos", "Equivalências lógicas", "Segurança da informação", "Pacote Office"] },
-  { n: "03", c: 36, t: "Direito Constitucional e Administrativo", s: ["Direitos e garantias fundamentais", "Organização do Poder Judiciário", "Atos administrativos", "Poderes administrativos"] },
-  { n: "04", c: 28, t: "Direito Civil e Processo Civil", s: ["Prescrição e decadência", "Prazos processuais", "Recursos"] },
-  { n: "05", c: 26, t: "Direito Penal e Processo Penal", s: ["Crimes contra a Administração Pública", "Ação penal", "Inquérito policial"] },
-  { n: "06", c: 14, t: "Acessibilidade e Ética no Serviço Público", s: ["Estatuto da Pessoa com Deficiência", "Código de ética do servidor"] },
+  {
+    n: "01",
+    c: 20,
+    t: "Língua Portuguesa",
+    tags: ["Interpretação de textos", "Gramática", "Sintaxe"],
+    s: [
+      "001 — Interpretação de textos",
+      "002 — Informações explícitas e inferências",
+      "003 — Ponto de vista e intenção do autor",
+      "004 — Coesão textual",
+      "005 — Coerência textual",
+      "006 — Sinônimos e antônimos",
+      "007 — Sentido literal e figurado",
+      "008 — Classes de palavras",
+      "009 — Pronomes e seus referentes",
+      "010 — Tempos e modos verbais",
+      "011 — Conjunções e relações de sentido",
+      "012 — Preposições",
+      "013 — Concordância verbal",
+      "014 — Concordância nominal",
+      "015 — Regência verbal",
+      "016 — Regência nominal",
+      "017 — Crase: quando usar e quando não usar",
+      "018 — Colocação pronominal",
+      "019 — Pontuação e emprego da vírgula",
+      "020 — Reescrita de frases e preservação do sentido",
+    ],
+  },
+  {
+    n: "02",
+    c: 22,
+    t: "Raciocínio Lógico, Matemática e Informática",
+    tags: ["Raciocínio Lógico", "Matemática", "Informática"],
+    s: [
+      "021 — Proposições e valores lógicos",
+      "022 — Conectivos e tabelas-verdade",
+      "023 — Negação de proposições e leis de De Morgan",
+      "024 — Equivalências lógicas",
+      "025 — Argumentação lógica",
+      "026 — Diagramas e teoria dos conjuntos",
+      "027 — Sequências lógicas",
+      "028 — Problemas de raciocínio lógico",
+      "029 — Frações e operações básicas",
+      "030 — Razão, proporção e regra de três",
+      "031 — Porcentagem",
+      "032 — Equações do primeiro grau",
+      "033 — Média aritmética e interpretação de gráficos",
+      "034 — Windows: arquivos, pastas e atalhos",
+      "035 — Word: edição e formatação",
+      "036 — Excel: fórmulas e funções",
+      "037 — Excel: referências relativas e absolutas",
+      "038 — Internet e navegadores",
+      "039 — Correio eletrônico",
+      "040 — Computação em nuvem e colaboração",
+      "041 — Segurança da informação: tríade CID",
+      "042 — LGPD e proteção de dados pessoais",
+    ],
+  },
+  {
+    n: "03",
+    c: 30,
+    t: "Direito Constitucional e Administrativo",
+    tags: ["Direito Constitucional", "Direito Administrativo"],
+    s: [
+      "043 — Princípios fundamentais da Constituição",
+      "044 — Direitos e garantias fundamentais",
+      "045 — Direitos e deveres individuais e coletivos",
+      "046 — Remédios constitucionais",
+      "047 — Habeas corpus e mandado de segurança",
+      "048 — Direitos sociais",
+      "049 — Nacionalidade",
+      "050 — Direitos políticos",
+      "051 — Organização político-administrativa",
+      "052 — Separação dos Poderes",
+      "053 — Poder Legislativo e Poder Executivo",
+      "054 — Organização do Poder Judiciário",
+      "055 — Competências dos órgãos do Judiciário",
+      "056 — Conselho Nacional de Justiça — CNJ",
+      "057 — Administração Pública e servidores na Constituição",
+      "058 — Princípios da Administração Pública — LIMPE",
+      "059 — Administração direta e indireta",
+      "060 — Centralização, descentralização e desconcentração",
+      "061 — Poderes administrativos",
+      "062 — Poder de polícia e abuso de poder",
+      "063 — Elementos e atributos dos atos administrativos",
+      "064 — Atos administrativos: anulação, revogação e convalidação",
+      "065 — Agentes públicos: cargo, emprego e função",
+      "066 — Responsabilidade civil do Estado",
+      "067 — Controle da Administração Pública",
+      "068 — Processo administrativo",
+      "069 — Improbidade administrativa",
+      "070 — Licitações: modalidades e princípios",
+      "071 — Dispensa e inexigibilidade de licitação",
+      "072 — Contratos administrativos",
+    ],
+  },
+  {
+    n: "04",
+    c: 23,
+    t: "Direito Civil e Processo Civil",
+    tags: ["Direito Civil", "CPC", "Juizados Especiais"],
+    s: [
+      "073 — LINDB: vigência e aplicação das leis",
+      "074 — Personalidade e capacidade civil",
+      "075 — Pessoas jurídicas",
+      "076 — Domicílio e bens",
+      "077 — Fatos e negócios jurídicos",
+      "078 — Invalidade do negócio jurídico",
+      "079 — Prescrição e decadência",
+      "080 — Obrigações e inadimplemento",
+      "081 — Responsabilidade civil",
+      "082 — Jurisdição, ação e competência",
+      "083 — Sujeitos do processo",
+      "084 — Impedimento e suspeição do juiz",
+      "085 — Atos processuais",
+      "086 — Prazos processuais no CPC",
+      "087 — Citação e intimação",
+      "088 — Tutela de urgência e tutela da evidência",
+      "089 — Petição inicial e contestação",
+      "090 — Revelia",
+      "091 — Provas no processo civil",
+      "092 — Sentença e coisa julgada",
+      "093 — Recursos: apelação, agravos e embargos",
+      "094 — Cumprimento de sentença e execução",
+      "095 — Juizados Especiais Cíveis e da Fazenda Pública",
+    ],
+  },
+  {
+    n: "05",
+    c: 20,
+    t: "Direito Penal e Processo Penal",
+    tags: ["Direito Penal", "Processo Penal", "Legislação Penal"],
+    s: [
+      "096 — Aplicação da lei penal",
+      "097 — Teoria do crime",
+      "098 — Dolo e culpa",
+      "099 — Consumação e tentativa",
+      "100 — Excludentes de ilicitude",
+      "101 — Crimes contra a Administração Pública",
+      "102 — Peculato, concussão e corrupção",
+      "103 — Prevaricação e crimes funcionais",
+      "104 — Crimes contra a fé pública",
+      "105 — Crimes contra a administração da Justiça",
+      "106 — Inquérito policial",
+      "107 — Ação penal pública e privada",
+      "108 — Sujeitos do processo penal",
+      "109 — Citação e intimação no processo penal",
+      "110 — Prisão em flagrante, preventiva e temporária",
+      "111 — Provas e cadeia de custódia",
+      "112 — Procedimentos penais e instrução criminal",
+      "113 — Tribunal do Júri",
+      "114 — Recursos penais e habeas corpus",
+      "115 — Juizados Especiais Criminais",
+    ],
+  },
+  {
+    n: "06",
+    c: 10,
+    t: "Ética, Acessibilidade e Temas Complementares",
+    tags: ["Ética", "Acessibilidade", "Direitos Humanos"],
+    s: [
+      "116 — Ética no serviço público",
+      "117 — Deveres e responsabilidades do servidor",
+      "118 — Estatuto da Pessoa com Deficiência",
+      "119 — Acessibilidade e atendimento prioritário",
+      "120 — Direitos humanos e não discriminação",
+      "121 — Lei de Acesso à Informação",
+      "122 — Processo judicial eletrônico",
+      "123 — Direito de acesso à justiça",
+      "124 — Estrutura da redação dissertativa",
+      "125 — Legislação institucional: organização judiciária e roteiro de estudo das normas locais",
+    ],
+  },
 ];
 const bonuses = [
   { n: "01", t: "Caderno de Treino TJ 2027", d: "Cada mapa acompanhado de uma questão autoral para testar o que você aprendeu. São 120 questões com a mesma numeração dos mapas.", h: "Errou a questão 074? Abra o mapa 074." },
@@ -257,26 +425,68 @@ function Index() {
 
       {/* 07 */}
       <Section>
-        <div className="text-center"><Pill dark>O que tem dentro do mapa?</Pill></div>
-        <div className="mt-4"><H2>As principais matérias dos Tribunais de Justiça, organizadas tema por tema.</H2></div>
-        <div className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-3 text-center">
-          {[["6", "Módulos"], ["10", "Disciplinas"], ["+120", "Mapas mentais"]].map(([n, l]) => (
-            <div key={l}><p className="text-3xl font-extrabold text-primary">{n}</p><p className="text-xs text-muted-foreground">{l}</p></div>
+        <div className="text-center"><Pill dark>O QUE TEM DENTRO DO MAPA</Pill></div>
+        <div className="mt-4">
+          <H2>Da crase aos prazos processuais: revise os temas presentes nos concursos de tribunais.</H2>
+        </div>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">
+          Conheça os +120 mapas mentais organizados em 6 módulos, com regras, exemplos práticos, exceções e armadilhas de prova.
+        </p>
+        <div className="mx-auto mt-6 grid max-w-lg grid-cols-3 gap-2 text-center">
+          {[["6", "Módulos"], ["+120", "Mapas mentais"], ["1", "Tema por mapa"]].map(([n, label]) => (
+            <div key={label} className="min-w-0 rounded-xl border border-border/70 bg-card px-2 py-3">
+              <p className="text-2xl font-extrabold leading-tight text-primary sm:text-3xl">{n}</p>
+              <p className="mt-1 text-xs text-muted-foreground">{label}</p>
+            </div>
           ))}
         </div>
-        <p className="mt-6 text-center text-xs text-muted-foreground">Toque em um módulo para conhecer alguns dos temas.</p>
-        <div className="mt-4 space-y-3">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          Toque em um módulo para conhecer todos os mapas que você vai receber.
+        </p>
+        <Accordion type="single" collapsible className="mt-4 space-y-3">
           {modules.map((m) => (
-            <details key={m.n} className="group rounded-xl border bg-card">
-              <summary className="grid cursor-pointer list-none grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 p-4">
-                <span className="flex size-10 items-center justify-center rounded-lg bg-navy text-sm font-bold text-accent">{m.n}</span>
-                <span className="min-w-0"><span className="block text-[11px] font-semibold text-primary">Módulo {Number(m.n)} · {m.c} mapas</span><span className="block text-sm font-bold">{m.t}</span></span>
-                <ChevronDown className="size-5 text-muted-foreground transition-transform group-open:rotate-180" />
-              </summary>
-              <ul className="space-y-2 px-4 pb-4">{m.s.map((s) => <CheckItem key={s}>{s}</CheckItem>)}</ul>
-            </details>
+            <AccordionItem key={m.n} value={`module-${m.n}`} className="overflow-hidden rounded-xl border border-border/70 bg-card shadow-none">
+              <AccordionTrigger className="min-h-16 gap-3 px-4 py-4 text-left hover:no-underline sm:gap-4 sm:px-5 [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-muted-foreground">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-navy text-base font-extrabold text-accent">{m.n}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block text-[11px] font-bold uppercase tracking-wide text-primary">Módulo {Number(m.n)} · {m.c} mapas</span>
+                  <span className="mt-0.5 block text-sm font-bold leading-snug text-foreground sm:text-base">{m.t}</span>
+                  <span className="mt-2 flex flex-wrap gap-1.5">
+                    {m.tags.map((tag) => (
+                      <span key={tag} className="rounded-full border border-border bg-background px-2.5 py-1 text-xs font-medium leading-tight text-muted-foreground">{tag}</span>
+                    ))}
+                  </span>
+                </span>
+              </AccordionTrigger>
+              <AccordionContent className="px-4 sm:px-5">
+                <ul className="divide-y divide-border/70 border-t border-border/70">
+                  {m.s.map((item) => {
+                    const [number, ...title] = item.split(" — ");
+                    return (
+                      <li key={number} className="flex gap-3 py-2.5 text-sm leading-snug sm:gap-4">
+                        <span className="w-9 shrink-0 font-bold tabular-nums text-primary">{number}</span>
+                        <span className="min-w-0 text-foreground">{title.join(" — ")}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </AccordionContent>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
+        <p className="mt-5 text-center text-xs leading-relaxed text-muted-foreground">
+          120 mapas principais + 5 complementares. Material de revisão dos conteúdos selecionados para concursos de tribunais. Consulte o edital específico do seu concurso para verificar as disciplinas e a legislação local exigidas.
+        </p>
+        <a
+          href="#oferta"
+          onClick={(event) => {
+            event.preventDefault();
+            document.getElementById("oferta")?.scrollIntoView({ behavior: "smooth" });
+          }}
+          className="mx-auto mt-6 block w-full max-w-md rounded-xl bg-primary px-6 py-4 text-center text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02]"
+        >
+          QUERO MEU MAPA DA APROVAÇÃO →
+        </a>
       </Section>
 
       {/* 08 */}
