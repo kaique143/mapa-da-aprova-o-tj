@@ -377,12 +377,12 @@ const disciplineGroups: Record<string, { name: string; start: number; count: num
 };
 
 function Index() {
-  const [studyCarouselPaused, setStudyCarouselPaused] = useState(false);
-  const studyCarouselViewportRef = useRef<HTMLDivElement>(null);
-  const studyCarouselTrackRef = useRef<HTMLDivElement>(null);
+  const [mapsCarouselPaused, setMapsCarouselPaused] = useState(false);
+  const mapsCarouselViewportRef = useRef<HTMLDivElement>(null);
+  const mapsCarouselTrackRef = useRef<HTMLDivElement>(null);
 
-  function moveStudyCarousel(direction: number) {
-    const animation = studyCarouselTrackRef.current?.getAnimations()[0];
+  function moveMapsCarousel(direction: number) {
+    const animation = mapsCarouselTrackRef.current?.getAnimations()[0];
 
     if (animation?.effect) {
       const duration = Number(animation.effect.getComputedTiming().duration);
@@ -394,7 +394,7 @@ function Index() {
       }
     }
 
-    studyCarouselViewportRef.current?.scrollBy({ left: direction * 260, behavior: "smooth" });
+    mapsCarouselViewportRef.current?.scrollBy({ left: direction * 260, behavior: "smooth" });
   }
 
   return (
@@ -439,8 +439,8 @@ function Index() {
       <Section tone="bg-secondary" id="mapas-mentais">
         <H2>Veja alguns dos +120 mapas mentais que você vai receber</H2>
         <p className="mt-3 text-center text-sm text-muted-foreground">Conteúdos organizados para facilitar a compreensão, a memorização e a revisão.</p>
-        <div className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de mapas mentais">
-          <div className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max">
+        <div ref={mapsCarouselViewportRef} className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de mapas mentais">
+          <div ref={mapsCarouselTrackRef} className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max" style={{ animationPlayState: mapsCarouselPaused ? "paused" : "running" }}>
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
                 {maps.map((m, index) => (
@@ -452,7 +452,17 @@ function Index() {
             ))}
           </div>
         </div>
-
+        <div className="mt-5 flex items-center justify-center gap-5">
+          <Button type="button" variant="ghost" size="icon" aria-label="Voltar um mapa" onClick={() => moveMapsCarousel(-1)} className="size-10 rounded-full bg-background text-primary shadow-md hover:bg-card">
+            <ArrowLeft className="size-4" />
+          </Button>
+          <Button type="button" variant="ghost" aria-pressed={mapsCarouselPaused} onClick={() => setMapsCarouselPaused((paused) => !paused)} className="min-w-16 text-sm font-semibold text-primary hover:bg-transparent">
+            {mapsCarouselPaused ? <><Play className="mr-1.5 size-4" />Continuar</> : <><Pause className="mr-1.5 size-4" />Pausar</>}
+          </Button>
+          <Button type="button" variant="ghost" size="icon" aria-label="Avançar um mapa" onClick={() => moveMapsCarousel(1)} className="size-10 rounded-full bg-background text-primary shadow-md hover:bg-card">
+            <ArrowRight className="size-4" />
+          </Button>
+        </div>
       </Section>
 
       {/* 04 */}
@@ -477,8 +487,8 @@ function Index() {
         <div className="text-center"><Pill dark>E na vida real?</Pill></div>
         <div className="mt-4"><H2>O material do jeito que você vai usar</H2></div>
         <p className="mt-3 text-center text-sm text-muted-foreground">Na rotina de quem trabalha, faz faculdade, cuida da família e estuda no tempo que sobra.</p>
-        <div ref={studyCarouselViewportRef} className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de formas de estudar">
-          <div ref={studyCarouselTrackRef} className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max" style={{ animationPlayState: studyCarouselPaused ? "paused" : "running" }}>
+        <div className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de formas de estudar">
+          <div className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max">
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pr-3">
                 {[
@@ -498,17 +508,7 @@ function Index() {
             ))}
           </div>
         </div>
-        <div className="mt-5 flex items-center justify-center gap-5">
-          <Button type="button" variant="ghost" size="icon" aria-label="Voltar um card" onClick={() => moveStudyCarousel(-1)} className="size-10 rounded-full bg-background text-primary shadow-md hover:bg-card">
-            <ArrowLeft className="size-4" />
-          </Button>
-          <Button type="button" variant="ghost" aria-pressed={studyCarouselPaused} onClick={() => setStudyCarouselPaused((paused) => !paused)} className="min-w-16 text-sm font-semibold text-primary hover:bg-transparent">
-            {studyCarouselPaused ? <><Play className="mr-1.5 size-4" />Continuar</> : <><Pause className="mr-1.5 size-4" />Pausar</>}
-          </Button>
-          <Button type="button" variant="ghost" size="icon" aria-label="Avançar um card" onClick={() => moveStudyCarousel(1)} className="size-10 rounded-full bg-background text-primary shadow-md hover:bg-card">
-            <ArrowRight className="size-4" />
-          </Button>
-        </div>
+
         <p className="mt-6 text-center text-sm font-semibold">Estude onde estiver. Revise quando puder. Aproveite melhor cada hora disponível.</p>
         <p className="mt-1 text-center text-[11px] text-muted-foreground">Cenas ilustrativas.</p>
         <div className="mt-6"><Cta>Quero o pacote completo →</Cta></div>
