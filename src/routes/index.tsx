@@ -185,7 +185,7 @@ function Index() {
         <div className="mt-4"><H2>O material do jeito que você vai usar</H2></div>
         <p className="mt-3 text-center text-sm text-muted-foreground">Na rotina de quem trabalha, faz faculdade, cuida da família e estuda no tempo que sobra.</p>
         <div className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de formas de estudar">
-          <div className="maps-carousel-track flex w-max">
+          <div className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max">
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pr-3">
                 {[
