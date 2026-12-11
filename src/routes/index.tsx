@@ -117,7 +117,7 @@ function Index() {
             <CheckItem><strong>Fixe o detalhe que decide a questão:</strong> cada mapa traz o conceito, a regra, a exceção e a pegadinha da banca.</CheckItem>
             <CheckItem><strong>Corrija onde você perde pontos:</strong> cada questão errada indica o mapa exato que você precisa rever.</CheckItem>
           </ul>
-          <div className="mt-8"><Cta href="#oferta">Quero o Mapa da Aprovação →</Cta></div>
+          <div className="mt-8"><Cta href="#mapas-mentais">Quero o Mapa da Aprovação →</Cta></div>
           <p className="mt-4 text-xs text-muted-foreground">Das matérias básicas aos conhecimentos jurídicos dos concursos de tribunais.</p>
         </div>
       </Section>
@@ -138,7 +138,7 @@ function Index() {
       </Section>
 
       {/* 03 */}
-      <Section tone="bg-secondary">
+      <Section tone="bg-secondary" id="mapas-mentais">
         <H2>Veja alguns dos 160 mapas mentais que você vai receber</H2>
         <p className="mt-3 text-center text-sm text-muted-foreground">Conteúdos organizados para facilitar a compreensão, a memorização e a revisão.</p>
         <div className="mt-8 overflow-hidden" role="region" aria-label="Carrossel de mapas mentais">
