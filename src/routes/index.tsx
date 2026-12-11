@@ -4,6 +4,7 @@ import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
 import heroProduct from "@/assets/uploads/38442.png";
+import basicPlanImage from "@/assets/uploads/38730.png";
 import craseMap from "@/assets/uploads/38454.png";
 import deadlinesMap from "@/assets/uploads/38455.png";
 import crimesMap from "@/assets/uploads/38456.png";
@@ -303,6 +304,7 @@ function Index() {
               <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">Plano Básico</p>
               <h3 className="mt-2 text-center text-xl font-extrabold">Mapa Essencial TJ</h3>
               <p className="mt-2 min-h-10 text-center text-sm text-muted-foreground">Para quem deseja estudar e revisar de forma inteligente.</p>
+              <img src={basicPlanImage} alt="Materiais do Plano Básico Mapa da Aprovação TJ 2027" className="mx-auto mt-5 block h-auto w-full object-contain" />
               <div className="mt-5 rounded-xl bg-secondary p-4 text-center">
                 <p className="text-4xl font-extrabold text-primary">R$ 27,00</p>
                 <p className="mt-1 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
