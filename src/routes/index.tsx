@@ -147,7 +147,7 @@ function Index() {
         <H2>Veja alguns dos +120 mapas mentais que você vai receber</H2>
         <p className="mt-3 text-center text-sm text-muted-foreground">Conteúdos organizados para facilitar a compreensão, a memorização e a revisão.</p>
         <div className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de mapas mentais">
-          <div className="maps-carousel-track flex w-max">
+          <div className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max">
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
                 {maps.map((m, index) => (
