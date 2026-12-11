@@ -330,7 +330,7 @@ function Index() {
         <div className="flex flex-col items-center text-center sm:block">
           <div className="order-1 self-center sm:order-none"><Pill>Mapa da Aprovação TJ 2027</Pill></div>
           <h1 className="order-2 mt-3 w-full text-balance text-[26px] font-extrabold leading-[1.15] sm:order-none sm:mt-5 sm:text-4xl sm:leading-tight">
-            Domine as principais matérias dos concursos de <span className="text-primary">Tribunais de Justiça</span> e conquiste a estabilidade que você sempre sonhou.
+            <span className="text-primary">+120 mapas mentais</span> para concursos de TJ. Revise as principais matérias e chegue mais preparado à prova.
           </h1>
           <img src={heroProduct} alt="Mockup do Mapa da Aprovação TJ 2027 com +120 mapas mentais, materiais de estudo e acesso pelo celular" className="order-3 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-8 sm:w-full sm:max-w-3xl" width={1680} height={944} />
           <p className="order-4 mx-auto mt-3 w-full max-w-xl text-sm text-muted-foreground sm:order-none sm:mt-8"><strong className="text-foreground">+120 mapas mentais</strong> para estudar de forma inteligente, em poucas horas por dia, sem se perder em centenas de páginas de apostilas.</p>
