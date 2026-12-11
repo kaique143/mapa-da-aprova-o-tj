@@ -6,7 +6,7 @@ import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import { useRef, useState } from "react";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
-import heroProduct from "@/assets/uploads/38743.png";
+import heroProduct from "@/assets/uploads/38978.png";
 import preparationBundle from "@/assets/uploads/38746.png";
 import basicPlanImage from "@/assets/uploads/38730.png";
 import premiumPlanImage from "@/assets/uploads/38731.png";
@@ -332,7 +332,7 @@ function Index() {
           <h1 className="order-2 mt-3 w-full text-balance text-[26px] font-extrabold leading-[1.15] sm:order-none sm:mt-5 sm:text-4xl sm:leading-tight">
             <span className="text-primary">+120 mapas mentais</span> para concursos de TJ. Revise as principais matérias e chegue mais preparado à prova.
           </h1>
-          <img src={heroProduct} alt="Mockup do Mapa da Aprovação TJ 2027 com +120 mapas mentais, materiais de estudo e acesso pelo celular" className="order-3 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-8 sm:w-full sm:max-w-3xl" width={1680} height={944} />
+          <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 em livro, tablet, celular e mapas mentais" className="order-3 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-8 sm:w-full sm:max-w-3xl" width={1536} height={1024} />
           <p className="order-4 mx-auto mt-3 w-full max-w-xl text-sm text-muted-foreground sm:order-none sm:mt-8"><strong className="text-foreground">+120 mapas mentais</strong> para estudar de forma inteligente, em poucas horas por dia, sem se perder em centenas de páginas de apostilas.</p>
           <ul className="order-6 mx-auto mt-4 w-full max-w-xl space-y-3 sm:order-none sm:mt-6">
             <CheckItem><strong>Estude em uma hora por dia:</strong> o roteiro diz qual mapa revisar e qual questão resolver.</CheckItem>
