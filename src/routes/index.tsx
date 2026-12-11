@@ -79,7 +79,7 @@ const modules = [
   { n: "06", c: 14, t: "Acessibilidade e Ética no Serviço Público", s: ["Estatuto da Pessoa com Deficiência", "Código de ética do servidor"] },
 ];
 const bonuses = [
-  { n: "01", t: "Caderno de Treino TJ 2027", d: "Cada mapa acompanhado de uma questão autoral para testar o que você aprendeu. São 160 questões com a mesma numeração dos mapas.", h: "Errou a questão 074? Abra o mapa 074." },
+  { n: "01", t: "Caderno de Treino TJ 2027", d: "Cada mapa acompanhado de uma questão autoral para testar o que você aprendeu. São 120 questões com a mesma numeração dos mapas.", h: "Errou a questão 074? Abra o mapa 074." },
   { n: "02", t: "Simulado Tribunais 2027", d: "80 questões autorais de múltipla escolha para testar seus conhecimentos, praticar o controle do tempo e identificar os assuntos que precisam de reforço.", h: "Descubra seus pontos fracos antes da prova." },
   { n: "03", t: "Gabarito Comentado TJ 2027", d: "As 240 questões corrigidas, com explicações das alternativas e indicação dos mapas que você precisa revisar.", h: "Transforme cada erro em uma oportunidade de aprendizado." },
   { n: "04", t: "Roteiro de Revisão em 14 Dias", d: "Uma rotina organizada com 12 sessões de revisão de 60 minutos, um simulado no dia 13 e a correção no dia 14.", h: "Sente para estudar sabendo exatamente o que abrir." },
@@ -322,7 +322,7 @@ function Index() {
               <div className="mt-5 border-t pt-4">
                 <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Não inclusos</p>
                 <ul className="mt-3 space-y-3">
-                  {["Caderno de treino de 160 questões", "Simulado de 80 questões", "Gabarito comentado de 240 questões", "Roteiro de revisão em 14 dias"].map((item) => (
+                  {["Caderno de treino de 120 questões", "Simulado de 80 questões", "Gabarito comentado de 240 questões", "Roteiro de revisão em 14 dias"].map((item) => (
                     <li key={item} className="flex items-center gap-3 text-sm leading-snug text-muted-foreground sm:text-base">
                       <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                         <Gift className="size-4" />
@@ -349,7 +349,7 @@ function Index() {
                 <p className="mt-1 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
               </div>
               <ul className="mt-5 space-y-3">
-                {["+120 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício", "Bônus 01 — Caderno de treino com 160 questões", "Bônus 02 — Simulado com 80 questões", "Bônus 03 — Gabarito comentado com 240 questões", "Bônus 04 — Roteiro de revisão em 14 dias"].map((item) => {
+                {["+120 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício", "Bônus 01 — Caderno de treino com 120 questões", "Bônus 02 — Simulado com 80 questões", "Bônus 03 — Gabarito comentado com 240 questões", "Bônus 04 — Roteiro de revisão em 14 dias"].map((item) => {
                   const isBonus = item.startsWith("Bônus");
                   const [label, ...description] = isBonus ? item.split(" — ") : [];
                   return (
