@@ -19,6 +19,7 @@ import mobileStudy from "@/assets/uploads/38474.png";
 import libraryStudy from "@/assets/uploads/38475.png";
 import notebookStudy from "@/assets/uploads/38476.png";
 import nightReview from "@/assets/uploads/38477.png";
+import trainingBonusImage from "@/assets/uploads/38931.png";
 import bonus from "@/assets/bonus.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -279,7 +280,7 @@ function Index() {
         <div className="mt-8 grid gap-5 sm:grid-cols-2">
           {bonuses.map((b) => (
             <div key={b.n} className="overflow-hidden rounded-2xl border bg-background">
-              <img src={bonus.url} alt={b.t} loading="lazy" className="aspect-[16/10] w-full object-cover" width={1024} height={640} />
+              <img src={b.n === "01" ? trainingBonusImage : bonus.url} alt={b.t} loading="lazy" className="aspect-[16/10] w-full object-cover" width={1024} height={640} />
               <div className="p-5">
                 <span className="text-xs font-bold text-primary">BÔNUS {b.n}</span>
                 <h3 className="mt-1 font-bold">{b.t}</h3>
