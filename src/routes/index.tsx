@@ -3,7 +3,7 @@ import { Check, X, Gift, ChevronDown, ShieldCheck, Lock, Zap, Scale, Mail } from
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
-import heroProduct from "@/assets/uploads/38442.png";
+import heroProduct from "@/assets/uploads/38739.png";
 import basicPlanImage from "@/assets/uploads/38730.png";
 import premiumPlanImage from "@/assets/uploads/38731.png";
 import craseMap from "@/assets/uploads/38454.png";
@@ -110,7 +110,7 @@ function Index() {
           <h1 className="mt-5 text-balance text-3xl font-extrabold leading-tight sm:text-4xl">
             Domine as principais matérias dos concursos de <span className="text-primary">Tribunais de Justiça</span> e conquiste a estabilidade que você sempre sonhou.
           </h1>
-          <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 com mapas mentais e acesso pelo celular" className="mx-auto mt-8 block h-auto w-full max-w-3xl object-contain" width={1680} height={944} />
+          <img src={heroProduct} alt="Mockup do Mapa da Aprovação TJ 2027 com +120 mapas mentais, materiais de estudo e acesso pelo celular" className="mx-auto mt-8 block h-auto w-full max-w-3xl object-contain" width={1680} height={944} />
           <p className="mx-auto mt-8 max-w-xl text-sm text-muted-foreground"><strong className="text-foreground">+120 mapas mentais</strong> para estudar de forma inteligente, em poucas horas por dia, sem se perder em centenas de páginas de apostilas.</p>
           <ul className="mx-auto mt-6 max-w-xl space-y-3">
             <CheckItem><strong>Estude em uma hora por dia:</strong> o roteiro diz qual mapa revisar e qual questão resolver.</CheckItem>
