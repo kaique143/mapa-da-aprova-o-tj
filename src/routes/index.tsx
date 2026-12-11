@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, ChevronDown, Gift, Lock, Mail, Pause, Pla
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
 import heroProduct from "@/assets/uploads/38978.png";
@@ -66,6 +66,82 @@ function CheckItem({ children }: { children: ReactNode }) {
       <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="size-3" strokeWidth={3} /></span>
       <span className="min-w-0">{children}</span>
     </li>
+  );
+}
+
+function getNextSaoPauloMidnight(now: Date) {
+  const timeZone = "America/Sao_Paulo";
+  const dateParts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const getPart = (parts: Intl.DateTimeFormatPart[], type: string) =>
+    Number(parts.find((part) => part.type === type)?.value);
+  const tomorrow = new Date(Date.UTC(
+    getPart(dateParts, "year"),
+    getPart(dateParts, "month") - 1,
+    getPart(dateParts, "day") + 1,
+  ));
+  const targetUtc = Date.UTC(tomorrow.getUTCFullYear(), tomorrow.getUTCMonth(), tomorrow.getUTCDate());
+  const localDateTime = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23",
+  });
+
+  let timestamp = targetUtc;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const parts = localDateTime.formatToParts(new Date(timestamp));
+    const localTimestamp = Date.UTC(
+      getPart(parts, "year"),
+      getPart(parts, "month") - 1,
+      getPart(parts, "day"),
+      getPart(parts, "hour"),
+      getPart(parts, "minute"),
+      getPart(parts, "second"),
+    );
+    timestamp += targetUtc - localTimestamp;
+  }
+
+  return timestamp;
+}
+
+function LaunchBanner() {
+  const [date, setDate] = useState("");
+
+  useEffect(() => {
+    let timeoutId: number;
+
+    const updateDate = () => {
+      const now = new Date();
+      setDate(new Intl.DateTimeFormat("pt-BR", {
+        timeZone: "America/Sao_Paulo",
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+      }).format(now));
+
+      timeoutId = window.setTimeout(
+        updateDate,
+        Math.max(1, getNextSaoPauloMidnight(now) - now.getTime() + 25),
+      );
+    };
+
+    updateDate();
+    return () => window.clearTimeout(timeoutId);
+  }, []);
+
+  return (
+    <div className="bg-navy px-3 py-2 text-center text-[11px] font-semibold leading-tight tracking-wide text-navy-foreground sm:px-4 sm:text-xs">
+      ⚡ OFERTA ESPECIAL DE LANÇAMENTO{date && ` • ${date}`}
+    </div>
   );
 }
 
@@ -323,7 +399,7 @@ function Index() {
 
   return (
     <main className="bg-background font-sans text-foreground">
-      <div className="bg-navy px-4 py-2 text-center text-xs font-semibold tracking-wide text-navy-foreground">⚡ CONDIÇÃO ESPECIAL DE LANÇAMENTO</div>
+      <LaunchBanner />
 
       {/* 01 */}
       <Section tone="bg-linear-to-b from-background to-card" compact>
