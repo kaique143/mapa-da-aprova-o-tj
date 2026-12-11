@@ -23,8 +23,8 @@ import bonus from "@/assets/bonus.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mapa da Aprovação TJ 2027 — 160 mapas mentais" },
-      { name: "description", content: "160 mapas mentais + 4 bônus para concursos de Tribunais de Justiça. Pagamento único de R$ 47,00." },
+      { title: "Mapa da Aprovação TJ 2027 — +120 mapas mentais" },
+      { name: "description", content: "+120 mapas mentais + 4 bônus para concursos de Tribunais de Justiça. Pagamento único de R$ 47,00." },
     ],
   }),
   component: Index,
@@ -111,7 +111,7 @@ function Index() {
             Domine as principais matérias dos concursos de <span className="text-primary">Tribunais de Justiça</span> e conquiste a estabilidade que você sempre sonhou.
           </h1>
           <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 com mapas mentais e acesso pelo celular" className="mx-auto mt-8 block h-auto w-full max-w-3xl object-contain" width={1680} height={944} />
-          <p className="mx-auto mt-8 max-w-xl text-sm text-muted-foreground"><strong className="text-foreground">160 mapas mentais</strong> para estudar de forma inteligente, em poucas horas por dia, sem se perder em centenas de páginas de apostilas.</p>
+          <p className="mx-auto mt-8 max-w-xl text-sm text-muted-foreground"><strong className="text-foreground">+120 mapas mentais</strong> para estudar de forma inteligente, em poucas horas por dia, sem se perder em centenas de páginas de apostilas.</p>
           <ul className="mx-auto mt-6 max-w-xl space-y-3">
             <CheckItem><strong>Estude em uma hora por dia:</strong> o roteiro diz qual mapa revisar e qual questão resolver.</CheckItem>
             <CheckItem><strong>Fixe o detalhe que decide a questão:</strong> cada mapa traz o conceito, a regra, a exceção e a pegadinha da banca.</CheckItem>
@@ -139,7 +139,7 @@ function Index() {
 
       {/* 03 */}
       <Section tone="bg-secondary" id="mapas-mentais">
-        <H2>Veja alguns dos 160 mapas mentais que você vai receber</H2>
+        <H2>Veja alguns dos +120 mapas mentais que você vai receber</H2>
         <p className="mt-3 text-center text-sm text-muted-foreground">Conteúdos organizados para facilitar a compreensão, a memorização e a revisão.</p>
         <div className="mt-8 overflow-hidden" role="region" aria-label="Carrossel de mapas mentais">
           <div className="maps-carousel-track flex w-max">
@@ -222,7 +222,7 @@ function Index() {
         <div className="text-center"><Pill dark>O que tem dentro do mapa?</Pill></div>
         <div className="mt-4"><H2>As principais matérias dos Tribunais de Justiça, organizadas tema por tema.</H2></div>
         <div className="mx-auto mt-8 grid max-w-md grid-cols-3 gap-3 text-center">
-          {[["6", "Módulos"], ["10", "Disciplinas"], ["160", "Mapas mentais"]].map(([n, l]) => (
+          {[["6", "Módulos"], ["10", "Disciplinas"], ["+120", "Mapas mentais"]].map(([n, l]) => (
             <div key={l}><p className="text-3xl font-extrabold text-primary">{n}</p><p className="text-xs text-muted-foreground">{l}</p></div>
           ))}
         </div>
@@ -260,7 +260,7 @@ function Index() {
         <div className="mt-8 overflow-hidden rounded-2xl bg-card shadow-(--shadow-card)">
           <img src={hero.url} alt="Pacote Mapa da Aprovação TJ 2027" loading="lazy" className="aspect-[4/3] w-full object-cover" width={1024} height={768} />
           <div className="p-6 text-center">
-            <Pill dark>✦ 160 mapas mentais + 4 bônus</Pill>
+            <Pill dark>✦ +120 mapas mentais + 4 bônus</Pill>
             <h3 className="mt-3 text-2xl font-extrabold">Mapa da Aprovação TJ 2027</h3>
             <p className="mt-2 text-sm text-muted-foreground">Você não precisa montar nada. Abra o tema de hoje e comece a estudar.</p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -311,7 +311,7 @@ function Index() {
                 <p className="mt-1 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
               </div>
               <ul className="mt-5 space-y-3">
-                {["160 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício"].map((item) => (
+                {["+120 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício"].map((item) => (
                   <li key={item} className="flex items-center gap-3 text-sm leading-snug sm:text-base">
                     <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                       <Check className="size-4" strokeWidth={3} />
@@ -350,7 +350,7 @@ function Index() {
                 <p className="mt-1 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
               </div>
               <ul className="mt-5 space-y-3">
-                {["160 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício", "Bônus 01 — Caderno de treino com 160 questões", "Bônus 02 — Simulado com 80 questões", "Bônus 03 — Gabarito comentado com 240 questões", "Bônus 04 — Roteiro de revisão em 14 dias"].map((item) => {
+                {["+120 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício", "Bônus 01 — Caderno de treino com 160 questões", "Bônus 02 — Simulado com 80 questões", "Bônus 03 — Gabarito comentado com 240 questões", "Bônus 04 — Roteiro de revisão em 14 dias"].map((item) => {
                   const isBonus = item.startsWith("Bônus");
                   const [label, ...description] = isBonus ? item.split(" — ") : [];
                   return (
@@ -389,7 +389,7 @@ function Index() {
           <div className="min-w-0">
             <h2 className="text-xl font-bold">Garantia incondicional de 7 dias</h2>
             <p className="mt-1 text-sm font-semibold">Experimente o material sem medo.</p>
-            <p className="mt-2 text-sm text-muted-foreground">Acesse os 160 mapas mentais, conheça os bônus e experimente nossa metodologia de estudo por sete dias. Se perceber que o material não é para você, solicite a devolução de 100% do valor investido dentro do prazo de garantia.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Acesse os +120 mapas mentais, conheça os bônus e experimente nossa metodologia de estudo por sete dias. Se perceber que o material não é para você, solicite a devolução de 100% do valor investido dentro do prazo de garantia.</p>
           </div>
         </div>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
