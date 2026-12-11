@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
 import heroProduct from "@/assets/uploads/38442.png";
 import basicPlanImage from "@/assets/uploads/38730.png";
+import premiumPlanImage from "@/assets/uploads/38731.png";
 import craseMap from "@/assets/uploads/38454.png";
 import deadlinesMap from "@/assets/uploads/38455.png";
 import crimesMap from "@/assets/uploads/38456.png";
@@ -339,6 +340,7 @@ function Index() {
               <p className="text-center text-xs font-bold uppercase tracking-wider text-primary">Plano Premium</p>
               <h3 className="mt-2 text-center text-xl font-extrabold">Mapa Completo TJ</h3>
               <p className="mt-2 min-h-10 text-center text-sm text-muted-foreground">Para quem deseja estudar, praticar e corrigir seus erros.</p>
+              <img src={premiumPlanImage} alt="Pacote completo Mapa da Aprovação TJ 2027 com quatro bônus" className="mx-auto mt-5 block h-auto w-full object-contain" />
               <div className="mt-5 rounded-xl bg-secondary p-4 text-center">
                 <p className="text-4xl font-extrabold text-primary">R$ 47,00</p>
                 <p className="mt-1 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
