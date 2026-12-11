@@ -705,7 +705,7 @@ function Index() {
           <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">Estude no seu ritmo ou tenha acesso ao método completo de estudo, treino e revisão por apenas R$ 20 a mais.</p>
 
           <div id="cards-oferta" className="mt-8 grid min-w-0 items-stretch gap-5 lg:grid-cols-2">
-            <article className="flex min-w-0 flex-col rounded-2xl border bg-card p-5 shadow-(--shadow-card) sm:p-6">
+            <article className="order-2 flex min-w-0 flex-col rounded-2xl border bg-card p-5 shadow-(--shadow-card) sm:p-6">
               <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">Plano Básico</p>
               <h3 className="mt-2 text-center text-xl font-extrabold">Mapa Essencial TJ</h3>
               <p className="mt-2 text-center text-sm text-muted-foreground sm:min-h-10">Para quem deseja estudar e revisar de forma inteligente.</p>
@@ -743,7 +743,7 @@ function Index() {
               </div>
             </article>
 
-            <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-5 shadow-(--shadow-card) sm:p-6">
+            <article className="order-1 flex min-w-0 flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-5 shadow-(--shadow-card) sm:p-6">
               <div class="-mx-5 -mt-5 mb-5 bg-primary px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground sm:-mx-6 sm:-mt-6">★ Melhor custo-benefício</div>
               <p className="text-center text-xs font-bold uppercase tracking-wider text-primary">Plano Premium</p>
               <h3 className="mt-2 text-center text-xl font-extrabold">Mapa Completo TJ</h3>
