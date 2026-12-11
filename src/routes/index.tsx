@@ -49,7 +49,7 @@ function Pill({ children, dark }: { children: ReactNode; dark?: boolean }) {
 }
 function Section({ children, tone = "bg-background", id }: { children: ReactNode; tone?: string; id?: string }) {
   return (
-    <section id={id} className={`${tone} px-5 py-16`}>
+    <section id={id} className={`${tone} px-4 py-12 sm:px-5 sm:py-16`}>
       <div className="mx-auto max-w-3xl">{children}</div>
     </section>
   );
@@ -146,12 +146,12 @@ function Index() {
       <Section tone="bg-secondary" id="mapas-mentais">
         <H2>Veja alguns dos +120 mapas mentais que você vai receber</H2>
         <p className="mt-3 text-center text-sm text-muted-foreground">Conteúdos organizados para facilitar a compreensão, a memorização e a revisão.</p>
-        <div className="mt-8 overflow-hidden" role="region" aria-label="Carrossel de mapas mentais">
+        <div className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de mapas mentais">
           <div className="maps-carousel-track flex w-max">
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
                 {maps.map((m, index) => (
-                  <figure key={`${copy}-${index}`} className="w-[min(82vw,340px)] shrink-0 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-(--shadow-card) transition-shadow duration-300 hover:shadow-xl">
+                  <figure key={`${copy}-${index}`} className="w-[min(82vw,340px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-border/70 bg-card shadow-(--shadow-card) transition-shadow duration-300 hover:shadow-xl">
                     <img src={m.img} alt={`Mapa mental: ${m.t}`} loading="lazy" className="block h-auto w-full object-contain" />
                   </figure>
                 ))}
@@ -184,7 +184,7 @@ function Index() {
         <div className="text-center"><Pill dark>E na vida real?</Pill></div>
         <div className="mt-4"><H2>O material do jeito que você vai usar</H2></div>
         <p className="mt-3 text-center text-sm text-muted-foreground">Na rotina de quem trabalha, faz faculdade, cuida da família e estuda no tempo que sobra.</p>
-        <div className="mt-8 overflow-hidden" role="region" aria-label="Carrossel de formas de estudar">
+        <div className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de formas de estudar">
           <div className="maps-carousel-track flex w-max">
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pr-3">
@@ -196,9 +196,9 @@ function Index() {
                   [notebookStudy, "Revisão no notebook em casa", "Estudante estudando pelo notebook"],
                   [nightReview, "Mapa impresso para revisar à noite", "Estudante revisando um mapa mental impresso à noite"],
                 ].map(([src, caption, alt]) => (
-                  <figure key={caption} className="w-[min(72vw,280px)] shrink-0 overflow-hidden rounded-xl border border-border/70 bg-card shadow-(--shadow-card)">
-                    <img src={src} alt={alt} loading="lazy" className="aspect-[4/5] w-full object-cover" width={640} height={800} />
-                    <figcaption className="px-3 py-2 text-center text-[11px] font-semibold text-muted-foreground">{caption}</figcaption>
+                  <figure key={caption} className="w-[min(72vw,280px)] shrink-0 snap-start overflow-hidden rounded-xl border border-border/70 bg-card shadow-(--shadow-card)">
+                    <img src={src} alt={alt} loading="lazy" className="aspect-[4/5] w-full object-contain" width={640} height={800} />
+                    <figcaption className="px-3 py-2 text-center text-xs font-semibold text-muted-foreground">{caption}</figcaption>
                   </figure>
                 ))}
               </div>
@@ -280,10 +280,10 @@ function Index() {
       <Section tone="bg-card">
         <div className="text-center"><Pill>E você ainda leva todos estes bônus</Pill></div>
         <div className="mt-4"><H2>4 bônus exclusivos para acelerar sua preparação</H2></div>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2">
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
           {bonuses.map((b) => (
             <div key={b.n} className="overflow-hidden rounded-2xl border bg-background">
-              <img src={b.n === "01" ? trainingBonusImage : b.n === "02" ? simulationBonusImage : b.n === "03" ? gabaritoBonusImage : reviewPlanBonusImage} alt={b.t} loading="lazy" className={`aspect-[16/10] w-full bg-card ${b.n === "01" ? "object-cover" : "object-contain"}`} width={1024} height={640} />
+              <img src={b.n === "01" ? trainingBonusImage : b.n === "02" ? simulationBonusImage : b.n === "03" ? gabaritoBonusImage : reviewPlanBonusImage} alt={b.t} loading="lazy" className="aspect-[16/10] w-full bg-card object-contain" width={1024} height={640} />
               <div className="p-5">
                 <span className="text-xs font-bold text-primary">BÔNUS {b.n}</span>
                 <h3 className="mt-1 font-bold">{b.t}</h3>
@@ -297,17 +297,17 @@ function Index() {
       </Section>
 
       {/* 11 */}
-      <section id="oferta" className="bg-background px-5 py-16">
+      <section id="oferta" className="bg-background px-4 py-12 sm:px-5 sm:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="text-center"><span className="inline-block rounded-full bg-destructive px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-destructive-foreground">⚡ Oferta especial de lançamento</span></div>
           <div className="mt-4"><H2>Escolha seu plano e comece sua preparação para os Tribunais de Justiça</H2></div>
           <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">Estude no seu ritmo ou tenha acesso ao método completo de estudo, treino e revisão por apenas R$ 20 a mais.</p>
 
-          <div id="cards-oferta" className="mt-8 grid items-stretch gap-5 md:grid-cols-2">
-            <article className="flex flex-col rounded-2xl border bg-card p-5 shadow-(--shadow-card) sm:p-6">
+          <div id="cards-oferta" className="mt-8 grid min-w-0 items-stretch gap-5 lg:grid-cols-2">
+            <article className="flex min-w-0 flex-col rounded-2xl border bg-card p-5 shadow-(--shadow-card) sm:p-6">
               <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">Plano Básico</p>
               <h3 className="mt-2 text-center text-xl font-extrabold">Mapa Essencial TJ</h3>
-              <p className="mt-2 min-h-10 text-center text-sm text-muted-foreground">Para quem deseja estudar e revisar de forma inteligente.</p>
+              <p className="mt-2 text-center text-sm text-muted-foreground sm:min-h-10">Para quem deseja estudar e revisar de forma inteligente.</p>
               <img src={basicPlanImage} alt="Materiais do Plano Básico Mapa da Aprovação TJ 2027" className="mx-auto mt-5 block h-auto w-full object-contain" />
               <div className="mt-5 rounded-xl bg-secondary p-4 text-center">
                 <p className="text-4xl font-extrabold text-primary">R$ 27,00</p>
@@ -315,8 +315,8 @@ function Index() {
               </div>
               <ul className="mt-5 space-y-3">
                 {["+120 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício"].map((item) => (
-                  <li key={item} className="flex items-center gap-3 text-sm leading-snug sm:text-base">
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+                  <li key={item} className="flex items-start gap-3 text-sm leading-snug sm:text-base">
+                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
                       <Check className="size-4" strokeWidth={3} />
                     </span>
                     <span>{item}</span>
@@ -327,8 +327,8 @@ function Index() {
                 <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Não inclusos</p>
                 <ul className="mt-3 space-y-3">
                   {["Caderno de treino de 120 questões", "Simulado de 80 questões", "Gabarito comentado de 240 questões", "Roteiro de revisão em 14 dias"].map((item) => (
-                    <li key={item} className="flex items-center gap-3 text-sm leading-snug text-muted-foreground sm:text-base">
-                      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <li key={item} className="flex items-start gap-3 text-sm leading-snug text-muted-foreground sm:text-base">
+                      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                         <Gift className="size-4" />
                       </span>
                       <span className="line-through">{item}</span>
@@ -342,11 +342,11 @@ function Index() {
               </div>
             </article>
 
-            <article className="flex flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-5 shadow-(--shadow-card) sm:p-6">
+            <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-5 shadow-(--shadow-card) sm:p-6">
               <div class="-mx-5 -mt-5 mb-5 bg-primary px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground sm:-mx-6 sm:-mt-6">★ Melhor custo-benefício</div>
               <p className="text-center text-xs font-bold uppercase tracking-wider text-primary">Plano Premium</p>
               <h3 className="mt-2 text-center text-xl font-extrabold">Mapa Completo TJ</h3>
-              <p className="mt-2 min-h-10 text-center text-sm text-muted-foreground">Para quem deseja estudar, praticar e corrigir seus erros.</p>
+              <p className="mt-2 text-center text-sm text-muted-foreground sm:min-h-10">Para quem deseja estudar, praticar e corrigir seus erros.</p>
               <img src={premiumPlanImage} alt="Pacote completo Mapa da Aprovação TJ 2027 com quatro bônus" className="mx-auto mt-5 block h-auto w-full object-contain" />
               <div className="mt-5 rounded-xl bg-secondary p-4 text-center">
                 <p className="text-4xl font-extrabold text-primary">R$ 47,00</p>
@@ -357,8 +357,8 @@ function Index() {
                   const isBonus = item.startsWith("Bônus");
                   const [label, ...description] = isBonus ? item.split(" — ") : [];
                   return (
-                    <li key={item} className="flex items-center gap-3 text-sm leading-snug sm:text-base">
-                      <span className={`flex size-7 shrink-0 items-center justify-center rounded-full ${isBonus ? "bg-primary/10 text-primary" : "bg-primary text-primary-foreground"}`}>
+                    <li key={item} className="flex items-start gap-3 text-sm leading-snug sm:text-base">
+                      <span className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full ${isBonus ? "bg-primary/10 text-primary" : "bg-primary text-primary-foreground"}`}>
                         {isBonus ? <Gift className="size-4" /> : <Check className="size-4" strokeWidth={3} />}
                       </span>
                       <span>{isBonus ? <><strong>{label}</strong> — {description.join(" — ")}</> : item}</span>
@@ -429,7 +429,7 @@ function Index() {
       </Section>
 
       {/* 15 */}
-      <section className="bg-navy px-5 py-16 text-center text-navy-foreground">
+      <section className="bg-navy px-4 py-12 text-center text-navy-foreground sm:px-5 sm:py-16">
         <div className="mx-auto max-w-2xl">
           <h2 className="text-balance text-2xl font-bold sm:text-3xl">O próximo edital pode chegar. <span className="text-accent">Sua preparação pode começar hoje.</span></h2>
           <p className="mt-4 text-sm opacity-80">As horas passam. O conteúdo se acumula. E continuar adiando os estudos não aproxima você da vaga que deseja.</p>
@@ -441,7 +441,7 @@ function Index() {
       </section>
 
       {/* 16 */}
-      <footer className="border-t border-navy-foreground/10 bg-navy px-5 py-10 text-center text-[11px] text-navy-foreground/70">
+      <footer className="border-t border-navy-foreground/10 bg-navy px-4 py-8 text-center text-[11px] text-navy-foreground/70 sm:px-5 sm:py-10">
         <div className="mx-auto max-w-2xl space-y-3">
           <p className="flex items-center justify-center gap-2 text-sm text-navy-foreground"><Mail className="size-4" />suporte@inovedigitalmarketing.com.br</p>
           <p>O Mapa da Aprovação TJ 2027 é um material educacional independente, sem vínculo, patrocínio ou endosso dos Tribunais de Justiça, do Conselho Nacional de Justiça ou de bancas organizadoras de concursos públicos.</p>
