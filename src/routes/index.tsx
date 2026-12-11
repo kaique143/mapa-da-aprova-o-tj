@@ -30,9 +30,9 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Cta({ children }: { children: ReactNode }) {
+function Cta({ children, href = "#cards-oferta" }: { children: ReactNode; href?: string }) {
   return (
-    <a href="#oferta" className="mx-auto block w-full max-w-md rounded-xl bg-primary px-6 py-4 text-center text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02]">
+    <a href={href} className="mx-auto block w-full max-w-md rounded-xl bg-primary px-6 py-4 text-center text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02]">
       {children}
     </a>
   );
@@ -117,7 +117,7 @@ function Index() {
             <CheckItem><strong>Fixe o detalhe que decide a questão:</strong> cada mapa traz o conceito, a regra, a exceção e a pegadinha da banca.</CheckItem>
             <CheckItem><strong>Corrija onde você perde pontos:</strong> cada questão errada indica o mapa exato que você precisa rever.</CheckItem>
           </ul>
-          <div className="mt-8"><Cta>Quero o Mapa da Aprovação →</Cta></div>
+          <div className="mt-8"><Cta href="#oferta">Quero o Mapa da Aprovação →</Cta></div>
           <p className="mt-4 text-xs text-muted-foreground">Das matérias básicas aos conhecimentos jurídicos dos concursos de tribunais.</p>
         </div>
       </Section>
@@ -300,7 +300,7 @@ function Index() {
 
           <img src={hero.url} alt="Materiais do Mapa da Aprovação TJ 2027" loading="lazy" className="mx-auto mt-6 aspect-[4/3] w-full max-w-md rounded-2xl object-cover" width={1024} height={768} />
 
-          <div className="mt-8 grid items-stretch gap-5 md:grid-cols-2">
+          <div id="cards-oferta" className="mt-8 grid items-stretch gap-5 md:grid-cols-2">
             <article className="flex flex-col rounded-2xl border bg-card p-5 shadow-(--shadow-card) sm:p-6">
               <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">Plano Básico</p>
               <h3 className="mt-2 text-center text-xl font-extrabold">Mapa Essencial TJ</h3>
