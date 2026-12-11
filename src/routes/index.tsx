@@ -299,8 +299,6 @@ function Index() {
           <div className="mt-4"><H2>Escolha seu plano e comece sua preparação para os Tribunais de Justiça</H2></div>
           <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">Estude no seu ritmo ou tenha acesso ao método completo de estudo, treino e revisão por apenas R$ 20 a mais.</p>
 
-          <img src={hero.url} alt="Materiais do Mapa da Aprovação TJ 2027" loading="lazy" className="mx-auto mt-6 aspect-[4/3] w-full max-w-md rounded-2xl object-cover" width={1024} height={768} />
-
           <div id="cards-oferta" className="mt-8 grid items-stretch gap-5 md:grid-cols-2">
             <article className="flex flex-col rounded-2xl border bg-card p-5 shadow-(--shadow-card) sm:p-6">
               <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">Plano Básico</p>
