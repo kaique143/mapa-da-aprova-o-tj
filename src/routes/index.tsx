@@ -409,13 +409,13 @@ function Index() {
             <span className="text-primary">+120 mapas mentais</span> para concursos de TJ. Revise as principais matérias e chegue mais preparado à prova.
           </h1>
           <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 em livro, tablet, celular e mapas mentais" className="order-3 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-8 sm:w-full sm:max-w-3xl" width={1536} height={1024} />
-          <p className="order-4 mx-auto mt-3 w-full max-w-xl text-sm text-muted-foreground sm:order-none sm:mt-8"><strong className="text-foreground">+120 mapas mentais</strong> para estudar de forma inteligente, em poucas horas por dia, sem se perder em centenas de páginas de apostilas.</p>
+
           <ul className="order-6 mx-auto mt-4 w-full max-w-xl space-y-3 sm:order-none sm:mt-6">
             <CheckItem><strong>Estude em uma hora por dia:</strong> o roteiro diz qual mapa revisar e qual questão resolver.</CheckItem>
             <CheckItem><strong>Fixe o detalhe que decide a questão:</strong> cada mapa traz o conceito, a regra, a exceção e a pegadinha da banca.</CheckItem>
             <CheckItem><strong>Corrija onde você perde pontos:</strong> cada questão errada indica o mapa exato que você precisa rever.</CheckItem>
           </ul>
-          <div className="order-5 mt-4 w-full sm:order-none sm:mt-8"><Cta href="#mapas-mentais">Quero o Mapa da Aprovação →</Cta></div>
+          <div className="order-5 mt-[20px] w-full sm:order-none sm:mt-6"><Cta href="#mapas-mentais">Quero o Mapa da Aprovação →</Cta></div>
           <p className="order-7 mt-3 w-full text-xs text-muted-foreground sm:order-none sm:mt-4">Das matérias básicas aos conhecimentos jurídicos dos concursos de tribunais.</p>
         </div>
       </Section>
