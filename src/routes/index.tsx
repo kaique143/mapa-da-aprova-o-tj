@@ -408,7 +408,7 @@ function Index() {
           <h1 className="order-2 mt-3 w-full text-balance text-[26px] font-extrabold leading-[1.15] sm:order-none sm:mt-5 sm:text-4xl sm:leading-tight">
             <span className="text-primary">+120 mapas mentais</span> para concursos de TJ. Revise as principais matérias e chegue mais preparado à prova.
           </h1>
-          <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 em livro, tablet, celular e mapas mentais" className="order-3 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-8 sm:w-full sm:max-w-3xl" width={1536} height={1024} />
+          <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 em livro, tablet, celular e mapas mentais" fetchPriority="high" decoding="async" className="order-3 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-8 sm:w-full sm:max-w-3xl" width={1536} height={1024} />
 
           <ul className="order-6 mx-auto mt-4 w-full max-w-xl space-y-3 sm:order-none sm:mt-6">
             <CheckItem><strong>Estude em uma hora por dia:</strong> o roteiro diz qual mapa revisar e qual questão resolver.</CheckItem>
@@ -709,7 +709,7 @@ function Index() {
               <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">PLANO BÁSICO</p>
               <h3 className="mt-2 text-center text-xl font-extrabold text-navy">Mapa Essencial TJ</h3>
               <p className="mt-2 text-center text-sm leading-relaxed text-muted-foreground">Para quem deseja estudar e revisar com mapas mentais prontos.</p>
-              <img src={basicPlanImage} alt="Materiais do Plano Básico Mapa da Aprovação TJ 2027" className="mx-auto mt-5 block h-auto w-full object-contain" />
+              <img src={basicPlanImage} alt="Materiais do Plano Básico Mapa da Aprovação TJ 2027" loading="lazy" decoding="async" className="mx-auto mt-5 block h-auto w-full object-contain" />
               <div className="mt-4 rounded-xl border border-border bg-secondary p-4 text-center">
                 <p className="font-extrabold leading-none text-navy"><span className="text-4xl sm:text-5xl">R$ 27</span><span className="text-2xl sm:text-3xl">,00</span></p>
                 <p className="mt-2 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
@@ -778,7 +778,7 @@ function Index() {
               <p className="text-center text-xs font-bold uppercase tracking-wider text-primary">PLANO PREMIUM</p>
               <h3 className="mt-2 text-center text-2xl font-extrabold text-navy">Mapa Completo TJ</h3>
               <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-relaxed text-muted-foreground">Estude, revise, pratique e corrija seus erros com uma preparação organizada em um único acesso.</p>
-              <img src={premiumPlanImage} alt="Pacote completo Mapa da Aprovação TJ 2027 com quatro bônus" className="mx-auto mt-4 block h-auto w-full object-contain" />
+              <img src={premiumPlanImage} alt="Pacote completo Mapa da Aprovação TJ 2027 com quatro bônus" loading="lazy" decoding="async" className="mx-auto mt-4 block h-auto w-full object-contain" />
               <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-4 text-center">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">ACESSO VITALÍCIO</p>
                 <p className="mt-1 font-extrabold leading-none text-primary"><span className="text-4xl sm:text-5xl">R$ 47</span><span className="text-2xl sm:text-3xl">,00</span></p>
