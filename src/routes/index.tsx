@@ -705,41 +705,71 @@ function Index() {
           <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">Estude no seu ritmo ou tenha acesso ao método completo de estudo, treino e revisão por apenas R$ 20 a mais.</p>
 
           <div id="cards-oferta" className="mt-8 grid min-w-0 items-stretch gap-5 lg:grid-cols-2">
-            <article className="order-2 flex min-w-0 flex-col rounded-2xl border bg-card p-5 shadow-(--shadow-card) sm:p-6">
-              <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">Plano Básico</p>
-              <h3 className="mt-2 text-center text-xl font-extrabold">Mapa Essencial TJ</h3>
-              <p className="mt-2 text-center text-sm text-muted-foreground sm:min-h-10">Para quem deseja estudar e revisar de forma inteligente.</p>
+            <article className="order-2 flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+              <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">PLANO BÁSICO</p>
+              <h3 className="mt-2 text-center text-xl font-extrabold text-navy">Mapa Essencial TJ</h3>
+              <p className="mt-2 text-center text-sm leading-relaxed text-muted-foreground">Para quem deseja estudar e revisar com mapas mentais prontos.</p>
               <img src={basicPlanImage} alt="Materiais do Plano Básico Mapa da Aprovação TJ 2027" className="mx-auto mt-5 block h-auto w-full object-contain" />
-              <div className="mt-5 rounded-xl bg-secondary p-4 text-center">
-                <p className="text-4xl font-extrabold text-primary">R$ 27,00</p>
-                <p className="mt-1 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
+              <div className="mt-4 rounded-xl border border-border bg-secondary p-4 text-center">
+                <p className="font-extrabold leading-none text-navy"><span className="text-4xl sm:text-5xl">R$ 27</span><span className="text-2xl sm:text-3xl">,00</span></p>
+                <p className="mt-2 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
               </div>
-              <ul className="mt-5 space-y-3">
-                {["+120 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício"].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm leading-snug sm:text-base">
-                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                      <Check className="size-4" strokeWidth={3} />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-5 border-t pt-4">
-                <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Não inclusos</p>
-                <ul className="mt-3 space-y-3">
-                  {["Caderno de treino de 120 questões", "Simulado de 80 questões", "Gabarito comentado de 240 questões", "Roteiro de revisão em 14 dias"].map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-sm leading-snug text-muted-foreground sm:text-base">
-                      <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                        <Gift className="size-4" />
-                      </span>
-                      <span className="line-through">{item}</span>
+
+              <div className="mt-5">
+                <h4 className="text-xs font-extrabold uppercase tracking-wide text-navy">SEU MATERIAL DE ESTUDO</h4>
+                <ul className="mt-3 space-y-2.5 text-sm leading-snug sm:text-base">
+                  {[
+                    <><strong>+120 mapas mentais</strong> ilustrados</>,
+                    <>10 disciplinas principais e temas complementares</>,
+                    <>6 módulos de estudo organizados</>,
+                    <>Arquivos em PDF prontos para imprimir</>,
+                    <>Acesso pelo celular, tablet e computador</>,
+                    <><strong>Acesso vitalício</strong> ao material</>,
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-start gap-2.5">
+                      <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={3} />
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="mt-auto pt-6">
-                <a href={CHECKOUT_BASICO} className="block w-full rounded-xl border-2 border-primary bg-background px-5 py-4 text-center text-sm font-bold uppercase tracking-wide text-primary transition-colors hover:bg-secondary">Quero o plano básico</a>
-                <p className="mt-3 text-center text-xs text-muted-foreground">Garantia incondicional de 7 dias.</p>
+
+              <div className="mt-5 rounded-xl border border-border bg-secondary/60 p-4">
+                <h4 className="text-xs font-extrabold uppercase tracking-wide text-muted-foreground">DISPONÍVEIS APENAS NO PREMIUM</h4>
+                <ul className="mt-3 space-y-2.5">
+                  {[
+                    "Caderno de Treino — 120 questões",
+                    "Simulado Tribunais — 80 questões",
+                    "Gabarito Comentado — 200 questões",
+                    "Roteiro de Revisão — 14 dias",
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-sm leading-snug text-muted-foreground">
+                      <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground/70" />
+                      <span className="line-through decoration-muted-foreground/50">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-4 rounded-xl border border-border/70 bg-background p-4 text-center">
+                <p className="text-sm font-bold text-navy">Quer também praticar e corrigir seus erros?</p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Por apenas R$ 20 a mais, o Plano Premium inclui os quatro bônus exclusivos.</p>
+                <a
+                  href="#cards-oferta"
+                  onClick={(event) => {
+                    event.preventDefault();
+                    document.querySelector("#cards-oferta article.order-1")?.scrollIntoView({ behavior: "smooth", block: "center" });
+                  }}
+                  className="mt-2 inline-block text-xs font-bold text-primary underline-offset-4 hover:underline"
+                >
+                  Conhecer o Plano Premium ↑
+                </a>
+              </div>
+
+              <div className="mt-auto pt-5">
+                <a href={CHECKOUT_BASICO} className="block w-full whitespace-nowrap rounded-xl border border-primary bg-background px-2 py-4 text-center text-xs font-bold uppercase tracking-wide text-primary transition-colors hover:bg-primary/5 sm:px-4 sm:text-sm">QUERO APENAS OS MAPAS MENTAIS</a>
+                <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"><Lock className="size-3.5 shrink-0 text-primary" />Compra segura <span aria-hidden="true">•</span><Zap className="size-3.5 shrink-0 text-primary" />Acesso imediato</p>
+                <p className="mt-2 text-center text-xs text-muted-foreground">Garantia incondicional de 7 dias.</p>
               </div>
             </article>
 
