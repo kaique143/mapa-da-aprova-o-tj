@@ -9,7 +9,7 @@ import hero from "@/assets/hero.jpg.asset.json";
 import heroProduct from "@/assets/uploads/38978.png";
 import preparationBundle from "@/assets/uploads/38746.png";
 import basicPlanImage from "@/assets/uploads/38730.png";
-import premiumPlanImage from "@/assets/uploads/38731.png";
+import premiumPlanImage from "@/assets/uploads/39017.png";
 import craseMap from "@/assets/uploads/38454.png";
 import deadlinesMap from "@/assets/uploads/38455.png";
 import crimesMap from "@/assets/uploads/38456.png";
