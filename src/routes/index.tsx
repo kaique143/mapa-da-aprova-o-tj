@@ -743,34 +743,80 @@ function Index() {
               </div>
             </article>
 
-            <article className="order-1 flex min-w-0 flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-5 shadow-(--shadow-card) sm:p-6">
-              <div class="-mx-5 -mt-5 mb-5 bg-primary px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground sm:-mx-6 sm:-mt-6">★ Melhor custo-benefício</div>
-              <p className="text-center text-xs font-bold uppercase tracking-wider text-primary">Plano Premium</p>
-              <h3 className="mt-2 text-center text-xl font-extrabold">Mapa Completo TJ</h3>
-              <p className="mt-2 text-center text-sm text-muted-foreground sm:min-h-10">Para quem deseja estudar, praticar e corrigir seus erros.</p>
-              <img src={premiumPlanImage} alt="Pacote completo Mapa da Aprovação TJ 2027 com quatro bônus" className="mx-auto mt-5 block h-auto w-full object-contain" />
-              <div className="mt-5 rounded-xl bg-secondary p-4 text-center">
-                <p className="text-4xl font-extrabold text-primary">R$ 47,00</p>
-                <p className="mt-1 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
+            <article className="order-1 flex min-w-0 flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-4 shadow-(--shadow-card) sm:p-6">
+              <div class="-mx-4 -mt-4 mb-5 bg-primary px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground sm:-mx-6 sm:-mt-6">★ MELHOR CUSTO-BENEFÍCIO</div>
+              <p className="text-center text-xs font-bold uppercase tracking-wider text-primary">PLANO PREMIUM</p>
+              <h3 className="mt-2 text-center text-2xl font-extrabold text-navy">Mapa Completo TJ</h3>
+              <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-relaxed text-muted-foreground">Estude, revise, pratique e corrija seus erros com uma preparação organizada em um único acesso.</p>
+              <img src={premiumPlanImage} alt="Pacote completo Mapa da Aprovação TJ 2027 com quatro bônus" className="mx-auto mt-4 block h-auto w-full object-contain" />
+              <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-4 text-center">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">ACESSO VITALÍCIO</p>
+                <p className="mt-1 font-extrabold leading-none text-primary"><span className="text-4xl sm:text-5xl">R$ 47</span><span className="text-2xl sm:text-3xl">,00</span></p>
+                <p className="mt-2 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
               </div>
-              <ul className="mt-5 space-y-3">
-                {["+120 mapas mentais", "10 disciplinas", "6 módulos de estudo", "Formato PDF para imprimir", "Acesso pelo celular, tablet e computador", "Acesso vitalício", "Bônus 01 — Caderno de treino com 120 questões", "Bônus 02 — Simulado com 80 questões", "Bônus 03 — Gabarito comentado com 240 questões", "Bônus 04 — Roteiro de revisão em 14 dias"].map((item) => {
-                  const isBonus = item.startsWith("Bônus");
-                  const [label, ...description] = isBonus ? item.split(" — ") : [];
-                  return (
-                    <li key={item} className="flex items-start gap-3 text-sm leading-snug sm:text-base">
-                      <span className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full ${isBonus ? "bg-primary/10 text-primary" : "bg-primary text-primary-foreground"}`}>
-                        {isBonus ? <Gift className="size-4" /> : <Check className="size-4" strokeWidth={3} />}
-                      </span>
-                      <span>{isBonus ? <><strong>{label}</strong> — {description.join(" — ")}</> : item}</span>
+
+              <div className="mt-5">
+                <h4 className="text-xs font-extrabold uppercase tracking-wide text-navy">SEU MATERIAL DE ESTUDO</h4>
+                <ul className="mt-3 space-y-2.5 text-sm leading-snug sm:text-base">
+                  {[
+                    <><strong>+120 mapas mentais</strong> ilustrados</>,
+                    <>10 disciplinas principais e temas complementares</>,
+                    <>6 módulos de estudo organizados</>,
+                    <>Arquivos em PDF prontos para imprimir</>,
+                    <>Acesso pelo celular, tablet e computador</>,
+                    <><strong>Acesso vitalício</strong> ao material</>,
+                  ].map((item, index) => (
+                    <li key={index} className="flex items-start gap-2.5">
+                      <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={3} />
+                      <span>{item}</span>
                     </li>
-                  );
-                })}
-              </ul>
-              <div className="mt-auto pt-6">
-                <div className="mb-4 rounded-xl bg-secondary p-3 text-center text-sm font-semibold">Por apenas R$ 20 a mais, leve os 4 bônus exclusivos e tenha acesso ao método completo de estudo, treino e revisão.</div>
-                <a href={CHECKOUT_PREMIUM} className="block w-full rounded-xl bg-primary px-5 py-4 text-center text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02]">Quero o pacote completo →</a>
-                <p className="mt-3 text-center text-xs text-muted-foreground">Garantia incondicional de 7 dias.</p>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="mt-5 rounded-xl border border-primary/25 bg-primary/5 p-4">
+                <div className="text-center">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-accent/30 px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-navy">
+                    <Gift className="size-3.5" /> 4 BÔNUS EXCLUSIVOS
+                  </span>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Tudo o que você precisa para complementar sua revisão.</p>
+                </div>
+                <ol className="mt-3 divide-y divide-primary/15">
+                  {[
+                    ["01", "Caderno de Treino — 120 questões", "Pratique os conteúdos dos mapas e identifique os assuntos que ainda precisa dominar."],
+                    ["02", "Simulado Tribunais — 80 questões", "Teste sua preparação e descubra quais matérias precisam de mais atenção."],
+                    ["03", "Gabarito Comentado — 200 questões", "Entenda seus erros e saiba exatamente qual conteúdo precisa revisar."],
+                    ["04", "Roteiro de Revisão — 14 dias", "Tenha uma rotina de revisão organizada, sem perder tempo decidindo o que estudar."],
+                  ].map(([number, title, description]) => (
+                    <li key={number} className="flex gap-3 py-3 first:pt-1 last:pb-1">
+                      <span className="pt-0.5 text-xs font-extrabold tabular-nums text-primary">{number}</span>
+                      <span className="min-w-0">
+                        <strong className="block text-sm leading-snug text-navy">{title}</strong>
+                        <span className="mt-1 block text-xs leading-relaxed text-muted-foreground">{description}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="mt-4 grid grid-cols-3 divide-x divide-border rounded-lg bg-background py-3 text-center">
+                {[["+120", "Mapas mentais"], ["200", "Questões para praticar"], ["14 dias", "Revisão organizada"]].map(([number, label]) => (
+                  <div key={label} className="min-w-0 px-1.5">
+                    <p className="text-base font-extrabold leading-tight text-primary sm:text-lg">{number}</p>
+                    <p className="mt-1 text-[10px] leading-tight text-muted-foreground sm:text-xs">{label}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-4 rounded-xl border border-accent/60 bg-accent/10 p-3.5 text-center">
+                <p className="text-sm font-extrabold text-navy">Por apenas <span className="text-primary">R$ 20 a mais</span></p>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Além dos mapas mentais, você recebe os 4 bônus exclusivos para praticar, identificar seus erros e organizar sua revisão.</p>
+              </div>
+
+              <div className="mt-auto pt-5">
+                <a href={CHECKOUT_PREMIUM} className="block w-full whitespace-nowrap rounded-xl bg-primary px-3 py-4 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02] sm:px-5 sm:text-sm">QUERO O PACOTE COMPLETO →</a>
+                <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"><Lock className="size-3.5 shrink-0 text-primary" />Compra segura <span aria-hidden="true">•</span><Zap className="size-3.5 shrink-0 text-primary" />Acesso imediato</p>
+                <p className="mt-2 text-center text-xs text-muted-foreground">Garantia incondicional de 7 dias.</p>
               </div>
             </article>
           </div>
