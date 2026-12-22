@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, ClipboardX, Clock, Files, Gift, Lock, Mail, Pause, Play, Scale, ShieldCheck, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Brain, Check, ChevronDown, CircleCheck, ClipboardX, Clock, FileQuestion, Files, Gift, Lock, Mail, Pause, Play, Scale, ShieldCheck, TriangleAlert, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
@@ -518,19 +518,84 @@ function Index() {
 
       {/* 04 */}
       <Section tone="bg-card">
-        <H2>Um mapa mental para cada tema. Uma revisão sem complicação.</H2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {[["💡", "Conceito-chave e ideia central", "O assunto organizado em blocos, cores e setas, facilitando a visualização das informações mais importantes sem precisar reler capítulos inteiros."], ["📝", "Questão aplicada", "Um exemplo prático, inspirado no estilo das provas de concursos, para você entender como aquele conteúdo pode ser cobrado."], ["⚠️", "Pegadinha da banca e exceção", "A regra que parece correta, mas pode fazer você perder um ponto, destacada para chamar sua atenção durante a revisão."], ["🧠", "Passo mental + teste de fixação", "Uma sequência de raciocínio para interpretar a questão, identificar a regra aplicável e chegar à resposta."]].map(([i, t, d]) => (
-            <div key={t} className="rounded-xl border bg-background p-5">
-              <div className="flex size-10 items-center justify-center rounded-full bg-accent text-lg">{i}</div>
-              <h3 className="mt-3 font-bold">{t}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{d}</p>
-            </div>
-          ))}
+        <h2 className="text-balance text-center text-2xl font-bold leading-tight text-navy sm:text-3xl">
+          Cada mapa foi pensado para o momento em que você mais precisa lembrar: <span className="text-primary">a hora da prova.</span>
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Não basta conhecer o assunto. Você precisa saber aplicar a regra, reconhecer a exceção e identificar a pegadinha que pode fazer você perder um ponto.
+        </p>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {[
+            {
+              icon: Brain,
+              title: "Entenda antes de memorizar",
+              description: "Conceitos, regras e exceções organizados visualmente para facilitar a compreensão, sem precisar reler capítulos inteiros.",
+              image: craseMap,
+              alt: "Prévia real do mapa mental de Crase",
+              highlight: false,
+            },
+            {
+              icon: FileQuestion,
+              title: "Aprenda como o conteúdo pode ser cobrado",
+              description: "Exemplos práticos que aproximam a teoria das situações que você pode encontrar nas questões do concurso.",
+              image: deadlinesMap,
+              alt: "Prévia real do mapa mental de Prazos processuais",
+              highlight: false,
+            },
+            {
+              icon: TriangleAlert,
+              title: "Não caia nas pegadinhas da banca",
+              description: "Regras semelhantes, exceções e erros comuns destacados para ajudar você a não confundir as alternativas.",
+              image: crimesMap,
+              alt: "Prévia real do mapa mental de Crimes contra a Administração Pública",
+              highlight: true,
+            },
+            {
+              icon: CircleCheck,
+              title: "Descubra se realmente aprendeu",
+              description: "Testes de fixação para verificar sua compreensão e identificar o que ainda precisa revisar.",
+              image: remediesMap,
+              alt: "Prévia real do mapa mental de Remédios constitucionais",
+              highlight: false,
+            },
+          ].map((item) => {
+            const Icon = item.icon;
+            return (
+              <article
+                key={item.title}
+                className={`flex h-full min-w-0 flex-col rounded-xl border p-4 shadow-sm sm:p-5 ${
+                  item.highlight
+                    ? "border-accent/60 bg-accent/5"
+                    : "border-border/70 bg-background"
+                }`}
+              >
+                <div className="flex items-start gap-3">
+                  <span className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${
+                    item.highlight ? "bg-accent/20 text-accent-foreground" : "bg-primary/10 text-primary"
+                  }`}>
+                    <Icon className="size-5" strokeWidth={1.8} />
+                  </span>
+                  <h3 className="min-w-0 pt-1 text-base font-bold leading-snug text-navy sm:text-lg">{item.title}</h3>
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
+                <div className="mt-4 overflow-hidden rounded-lg border border-border/60 bg-secondary">
+                  <img src={item.image} alt={item.alt} loading="lazy" className="block h-16 w-full object-cover object-center" />
+                </div>
+              </article>
+            );
+          })}
         </div>
-        <p className="mt-8 text-center text-sm font-semibold">Você não precisa perder horas montando seus próprios resumos.</p>
-        <p className="mt-1 text-center text-sm text-muted-foreground">Abra o tema de hoje, revise e pratique.</p>
-        <div className="mt-6"><Cta>Quero o Mapa da Aprovação →</Cta></div>
+        <div className="mt-5 rounded-xl border border-primary/20 bg-primary/5 p-4 text-center sm:p-5">
+          <p className="text-sm leading-relaxed text-foreground sm:text-base">
+            Você já tem pouco tempo para estudar. Não precisa gastar esse tempo preparando o material que ainda vai estudar.
+          </p>
+          <p className="mt-2 text-sm font-bold leading-relaxed text-primary sm:text-base">
+            Revise. Pratique. Reforce o que precisa lembrar.
+          </p>
+        </div>
+        <div className="mt-5">
+          <Cta href="#cards-oferta">QUERO MEU MAPA DA APROVAÇÃO →</Cta>
+        </div>
       </Section>
 
       {/* 05 */}
