@@ -16,6 +16,7 @@ import crimesMap from "@/assets/uploads/38456.png";
 import prescriptionMap from "@/assets/uploads/38457.png";
 import securityMap from "@/assets/uploads/38458.png";
 import remediesMap from "@/assets/uploads/38459.png";
+import penalCrimesMap from "@/assets/uploads/44087.webp";
 import officeStudy from "@/assets/uploads/38472.png";
 import printedReview from "@/assets/uploads/38473.png";
 import mobileStudy from "@/assets/uploads/38474.png";
@@ -152,6 +153,7 @@ const maps = [
   { t: "Prescrição e decadência", img: prescriptionMap },
   { t: "Segurança da informação", img: securityMap },
   { t: "Remédios constitucionais", img: remediesMap },
+  { t: "Mapa 105 — Crimes contra a Administração · Direito Penal", img: penalCrimesMap },
 ];
 const modules = [
   {
@@ -511,6 +513,7 @@ function Index() {
             <ArrowRight className="size-4" />
           </Button>
         </div>
+        <p className="mt-2 text-center text-xs font-medium text-muted-foreground">7 mapas mentais no carrossel</p>
       </Section>
 
       {/* 04 */}
