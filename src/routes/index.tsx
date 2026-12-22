@@ -6,7 +6,7 @@ import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import hero from "@/assets/hero.jpg.asset.json";
-import heroProduct from "@/assets/uploads/38978.png";
+import heroProduct from "@/assets/uploads/44060.webp";
 import preparationBundle from "@/assets/uploads/38746.png";
 import basicPlanImage from "@/assets/uploads/39026.png";
 import premiumPlanImage from "@/assets/uploads/39017.png";
