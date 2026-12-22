@@ -382,6 +382,27 @@ const disciplineGroups: Record<string, { name: string; start: number; count: num
   ],
 };
 
+function MobileSplitImage({ src, alt }: { src: string; alt: string }) {
+  const [imageRatio, setImageRatio] = useState<number | null>(null);
+  const updateRatio = (image: HTMLImageElement) => {
+    if (image.naturalWidth && image.naturalHeight) {
+      setImageRatio(image.naturalWidth / image.naturalHeight);
+    }
+  };
+  const tileStyle = { aspectRatio: imageRatio ? `${imageRatio} / 2` : "3 / 2" };
+
+  return (
+    <div className="grid gap-px bg-border/60">
+      <div className="relative w-full overflow-hidden bg-secondary" style={tileStyle}>
+        <img src={src} alt={`${alt} — bloco esquerdo`} onLoad={(event) => updateRatio(event.currentTarget)} loading="lazy" className="absolute left-0 top-0 h-full w-[200%] max-w-none" />
+      </div>
+      <div className="relative w-full overflow-hidden bg-secondary" style={tileStyle}>
+        <img src={src} alt={`${alt} — bloco direito`} onLoad={(event) => updateRatio(event.currentTarget)} loading="lazy" className="absolute right-0 top-0 h-full w-[200%] max-w-none" />
+      </div>
+    </div>
+  );
+}
+
 function Index() {
   const [mapsCarouselPaused, setMapsCarouselPaused] = useState(false);
   const mapsCarouselViewportRef = useRef<HTMLDivElement>(null);
@@ -562,7 +583,7 @@ function Index() {
               alt: "Recorte real do Mapa 017 — Crase: teste de fixação",
               highlight: false,
             },
-          ].map((item) => {
+          ].map((item, index) => {
             const Icon = item.icon;
             return (
               <article
@@ -583,7 +604,17 @@ function Index() {
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
                 <div className="mt-4 overflow-hidden rounded-lg border border-border/60 bg-secondary">
-                  <img src={item.image} alt={item.alt} loading="lazy" className="block h-auto w-full object-contain" />
+                  {(index === 0 || index === 3) && (
+                    <div className="md:hidden">
+                      <MobileSplitImage src={item.image} alt={item.alt} />
+                    </div>
+                  )}
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    loading="lazy"
+                    className={`${index === 0 || index === 3 ? "hidden md:block" : "block"} h-auto w-full object-contain`}
+                  />
                 </div>
               </article>
             );
