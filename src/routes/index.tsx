@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Brain, Check, ChevronDown, ClipboardX, Clock, Gift, Lock, Mail, Pause, Play, Scale, ShieldCheck, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, ClipboardX, Clock, Files, Gift, Lock, Mail, Pause, Play, Scale, ShieldCheck, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
@@ -431,38 +431,51 @@ function Index() {
       <Section tone="bg-card">
         <div className="mx-auto max-w-[740px]">
           <h2 className="mx-auto max-w-2xl text-balance text-center text-[24px] font-bold leading-tight text-navy sm:text-3xl">
-            Você quer conquistar sua vaga no TJ, mas nem sempre tem o tempo que gostaria para estudar.
+            Você estuda para o TJ, mas sente que nunca consegue estudar o suficiente?
           </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-            Entre o trabalho, as contas e as responsabilidades de casa, cada hora de estudo precisa valer a pena.
-          </p>
-
-          <div className="mt-6 overflow-hidden rounded-xl border border-destructive/20 bg-background">
-            {[
-              { icon: Clock, text: "Centenas de páginas para ler." },
-              { icon: Brain, text: "Regras e exceções para memorizar." },
-              { icon: ClipboardX, text: "Matérias que você já estudou, mas continua errando." },
-            ].map(({ icon: Icon, text }) => (
-              <div key={text} className="flex items-center gap-3 border-b border-border/70 px-4 py-4 last:border-b-0 sm:px-5">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive/80">
-                  <Icon className="size-5" />
-                </span>
-                <span className="min-w-0 text-left text-[15px] leading-relaxed text-foreground sm:text-base">{text}</span>
-              </div>
-            ))}
+          <div className="mx-auto mt-3 max-w-2xl text-center text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+            <p>Você trabalha o dia inteiro, chega em casa cansado e, mesmo assim, encontra forças para estudar.</p>
+            <p className="mt-2">Mas a realidade é que...</p>
           </div>
 
-          <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-5 text-center">
-            <h3 className="text-lg font-bold leading-snug text-primary sm:text-xl">
-              E se você pudesse ir direto ao conteúdo que precisa revisar?
-            </h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-foreground sm:text-base">
-              Com <strong>+120 mapas mentais prontos</strong>, você aproveita melhor seu tempo e revisa as principais matérias de forma visual e objetiva.
+          <div className="mt-5 space-y-3">
+            <div className="flex items-start gap-3 rounded-xl border border-destructive/15 bg-background p-4 shadow-sm sm:p-5">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive/80">
+                <Clock className="size-5" />
+              </span>
+              <p className="min-w-0 pt-1 text-left text-[15px] leading-relaxed text-foreground sm:text-base">
+                <strong>As matérias se acumulam</strong> e o tempo nunca parece suficiente.
+              </p>
+            </div>
+            <div className="flex items-start gap-3 rounded-xl border border-destructive/15 bg-background p-4 shadow-sm sm:p-5">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive/80">
+                <Files className="size-5" />
+              </span>
+              <p className="min-w-0 pt-1 text-left text-[15px] leading-relaxed text-foreground sm:text-base">
+                <strong>Você passa horas fazendo resumos</strong>, mas mal consegue revisá-los.
+              </p>
+            </div>
+            <div className="flex items-start gap-3 rounded-xl border border-destructive/30 bg-background p-4 shadow-sm sm:p-5">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-destructive/10 text-destructive/80">
+                <ClipboardX className="size-5" />
+              </span>
+              <p className="min-w-0 pt-1 text-left text-[15px] leading-relaxed text-foreground sm:text-base">
+                Na hora de resolver questões, <strong>erra justamente aquilo que já estudou.</strong>
+              </p>
+            </div>
+          </div>
+
+          <p className="mt-5 text-center text-lg font-bold leading-snug text-navy sm:text-xl">
+            Seu esforço não deveria se perder em centenas de páginas de apostilas.
+          </p>
+          <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-4 text-center sm:p-5">
+            <p className="text-[15px] leading-relaxed text-foreground sm:text-base">
+              Com o Mapa da Aprovação TJ 2027, você encontra os principais conteúdos organizados em <strong className="text-primary">mapas mentais prontos para revisar</strong>, sempre que precisar.
             </p>
           </div>
 
           <p className="mt-5 text-center text-base font-bold leading-relaxed text-navy sm:text-lg">
-            Seu sonho merece um material que respeite o seu tempo.
+            Menos tempo fazendo resumos. <span className="text-primary">Mais tempo se preparando para conquistar sua vaga.</span>
           </p>
           <div className="mt-5">
             <Cta><span className="whitespace-nowrap text-xs sm:text-sm">QUERO CHEGAR MAIS PREPARADO À PROVA →</span></Cta>
