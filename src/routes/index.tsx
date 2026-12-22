@@ -740,7 +740,7 @@ function Index() {
                   {[
                     "Caderno de Treino — 120 questões",
                     "Simulado Tribunais — 80 questões",
-                    "Gabarito Comentado — 200 questões",
+                    "Gabarito Comentado — 240 questões",
                     "Roteiro de Revisão — 14 dias",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2.5 text-sm leading-snug text-muted-foreground">
@@ -815,7 +815,7 @@ function Index() {
                   {[
                     ["01", "Caderno de Treino — 120 questões", "Pratique os conteúdos dos mapas e identifique os assuntos que ainda precisa dominar."],
                     ["02", "Simulado Tribunais — 80 questões", "Teste sua preparação e descubra quais matérias precisam de mais atenção."],
-                    ["03", "Gabarito Comentado — 200 questões", "Entenda seus erros e saiba exatamente qual conteúdo precisa revisar."],
+                    ["03", "Gabarito Comentado — 240 questões", "Entenda seus erros e saiba exatamente qual conteúdo precisa revisar."],
                     ["04", "Roteiro de Revisão — 14 dias", "Tenha uma rotina de revisão organizada, sem perder tempo decidindo o que estudar."],
                   ].map(([number, title, description]) => (
                     <li key={number} className="flex gap-3 py-3 first:pt-1 last:pb-1">
