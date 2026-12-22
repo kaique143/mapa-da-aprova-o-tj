@@ -11,6 +11,10 @@ import preparationBundle from "@/assets/uploads/38746.png";
 import basicPlanImage from "@/assets/uploads/39026.png";
 import premiumPlanImage from "@/assets/uploads/39017.png";
 import craseMap from "@/assets/uploads/38454.png";
+import essentialCraseRules from "@/assets/uploads/44093.webp";
+import practicalCraseExample from "@/assets/uploads/44094.webp";
+import craseExamTrap from "@/assets/uploads/44095.webp";
+import craseReviewTest from "@/assets/uploads/44096.webp";
 import deadlinesMap from "@/assets/uploads/38455.png";
 import crimesMap from "@/assets/uploads/38456.png";
 import prescriptionMap from "@/assets/uploads/38457.png";
@@ -530,32 +534,32 @@ function Index() {
               icon: Brain,
               title: "Entenda antes de memorizar",
               description: "Conceitos, regras e exceções organizados visualmente para facilitar a compreensão, sem precisar reler capítulos inteiros.",
-              image: craseMap,
-              alt: "Prévia real do mapa mental de Crase",
+              image: essentialCraseRules,
+              alt: "Recorte real do Mapa 017 — Crase: regras essenciais",
               highlight: false,
             },
             {
               icon: FileQuestion,
               title: "Aprenda como o conteúdo pode ser cobrado",
               description: "Exemplos práticos que aproximam a teoria das situações que você pode encontrar nas questões do concurso.",
-              image: deadlinesMap,
-              alt: "Prévia real do mapa mental de Prazos processuais",
+              image: practicalCraseExample,
+              alt: "Recorte real do Mapa 017 — Crase: caso prático",
               highlight: false,
             },
             {
               icon: TriangleAlert,
               title: "Não caia nas pegadinhas da banca",
               description: "Regras semelhantes, exceções e erros comuns destacados para ajudar você a não confundir as alternativas.",
-              image: crimesMap,
-              alt: "Prévia real do mapa mental de Crimes contra a Administração Pública",
+              image: craseExamTrap,
+              alt: "Recorte real do Mapa 017 — Crase: armadilha da banca",
               highlight: true,
             },
             {
               icon: CircleCheck,
               title: "Descubra se realmente aprendeu",
               description: "Testes de fixação para verificar sua compreensão e identificar o que ainda precisa revisar.",
-              image: remediesMap,
-              alt: "Prévia real do mapa mental de Remédios constitucionais",
+              image: craseReviewTest,
+              alt: "Recorte real do Mapa 017 — Crase: teste de fixação",
               highlight: false,
             },
           ].map((item) => {
@@ -579,7 +583,7 @@ function Index() {
                 </div>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
                 <div className="mt-4 overflow-hidden rounded-lg border border-border/60 bg-secondary">
-                  <img src={item.image} alt={item.alt} loading="lazy" className="block h-16 w-full object-cover object-center" />
+                  <img src={item.image} alt={item.alt} loading="lazy" className="block h-auto w-full object-contain" />
                 </div>
               </article>
             );
