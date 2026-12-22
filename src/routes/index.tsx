@@ -405,18 +405,25 @@ function Index() {
       <Section tone="bg-linear-to-b from-background to-card" compact>
         <div className="flex flex-col items-center text-center sm:block">
           <div className="order-1 self-center sm:order-none"><Pill>Mapa da Aprovação TJ 2027</Pill></div>
-          <h1 className="order-2 mt-3 w-full text-balance text-[26px] font-extrabold leading-[1.15] sm:order-none sm:mt-5 sm:text-4xl sm:leading-tight">
-            <span className="text-primary">+120 mapas mentais</span> para concursos de TJ. Revise as principais matérias e chegue mais preparado à prova.
+          <h1 className="order-2 mt-3 w-full text-balance text-[26px] font-extrabold leading-[1.15] text-navy sm:order-none sm:mt-5 sm:text-4xl sm:leading-tight">
+            <span className="text-primary">+120 mapas mentais</span> para concursos de TJ.
           </h1>
-          <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 em livro, tablet, celular e mapas mentais" fetchPriority="high" decoding="async" className="order-3 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-8 sm:w-full sm:max-w-3xl" width={1536} height={1024} />
+          <p className="order-3 mt-2 w-full text-balance text-base font-medium leading-snug text-navy sm:order-none sm:text-lg">
+            Revise as principais matérias e chegue mais preparado à prova.
+          </p>
+          <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 em livro, tablet, celular e mapas mentais" fetchPriority="high" decoding="async" className="order-4 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-5 sm:w-full sm:max-w-3xl" width={1536} height={1024} />
 
-          <ul className="order-6 mx-auto mt-4 w-full max-w-xl space-y-3 sm:order-none sm:mt-6">
-            <CheckItem><strong>Estude em uma hora por dia:</strong> o roteiro diz qual mapa revisar e qual questão resolver.</CheckItem>
-            <CheckItem><strong>Fixe o detalhe que decide a questão:</strong> cada mapa traz o conceito, a regra, a exceção e a pegadinha da banca.</CheckItem>
-            <CheckItem><strong>Corrija onde você perde pontos:</strong> cada questão errada indica o mapa exato que você precisa rever.</CheckItem>
+          <div className="order-5 mt-4 w-full sm:order-none sm:mt-5">
+            <Cta href="#cards-oferta">QUERO MEU MAPA DA APROVAÇÃO →</Cta>
+          </div>
+          <p className="order-6 mt-2 w-full text-xs text-muted-foreground sm:order-none">
+            Material 100% digital · Acesso imediato · Garantia de 7 dias
+          </p>
+          <ul className="order-7 mx-auto mt-5 w-full max-w-xl space-y-3 text-left sm:order-none sm:mt-6">
+            <CheckItem><strong>Revise sem perder horas criando resumos.</strong> Um tema por página, organizado de forma visual e objetiva.</CheckItem>
+            <CheckItem><strong>Domine os detalhes que decidem a questão.</strong> Regras, exceções, exemplos e pegadinhas da banca em destaque.</CheckItem>
+            <CheckItem><strong>Estude onde e quando puder.</strong> Acesse pelo celular, computador ou imprima seus mapas.</CheckItem>
           </ul>
-          <div className="order-5 mt-[20px] w-full sm:order-none sm:mt-6"><Cta href="#mapas-mentais">Quero o Mapa da Aprovação →</Cta></div>
-          <p className="order-7 mt-3 w-full text-xs text-muted-foreground sm:order-none sm:mt-4">Das matérias básicas aos conhecimentos jurídicos dos concursos de tribunais.</p>
         </div>
       </Section>
 
