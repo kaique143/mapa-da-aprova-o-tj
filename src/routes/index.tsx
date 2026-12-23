@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, CreditCard, FileQuestion, FileText, Files, Gift, Landmark, Lock, Mail, Minus, Pause, Play, Plus, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, CreditCard, FileQuestion, FileText, Files, Gift, Infinity, Landmark, Lock, Mail, Minus, Pause, Play, Plus, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
@@ -1310,14 +1310,43 @@ function Index() {
       </Section>
 
       {/* 15 */}
-      <section className="bg-navy px-4 py-12 text-center text-navy-foreground sm:px-5 sm:py-16">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="text-balance text-2xl font-bold sm:text-3xl">O próximo edital pode chegar. <span className="text-accent">Sua preparação pode começar hoje.</span></h2>
-          <p className="mt-4 text-sm opacity-80">As horas passam. O conteúdo se acumula. E continuar adiando os estudos não aproxima você da vaga que deseja.</p>
-          <p className="mt-2 text-sm opacity-80">Comece a construir sua preparação com um material organizado, visual e direto ao ponto.</p>
-          <p className="mt-4 text-sm font-semibold">Seu objetivo é conquistar uma vaga no Judiciário. Seu próximo passo é começar.</p>
-          <div className="mt-6"><Cta>Quero minha aprovação →</Cta></div>
-          <p className="mt-3 text-xs opacity-70">Acesso imediato · Pagamento único · Garantia de 7 dias</p>
+      <section className="bg-[#0B1929] px-4 py-9 text-center sm:px-5 sm:py-14">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="mx-auto max-w-3xl text-balance text-[28px] font-extrabold leading-tight text-white sm:text-4xl">
+            Na prova do TJ, cada ponto pode fazer a diferença.
+          </h2>
+          <p className="mx-auto mt-4 max-w-[600px] text-[15px] leading-relaxed text-[#E6EAF0] sm:text-base">
+            Você já sabe onde quer chegar. Agora, tenha um material que ajude a aproveitar melhor cada hora de estudo.
+          </p>
+          <p className="mt-4 text-[17px] font-semibold leading-snug text-[#F4CE60] sm:text-lg">
+            O esforço é seu. A revisão não precisa ser tão complicada.
+          </p>
+          <a
+            href="#cards-oferta"
+            className="mx-auto mt-6 flex min-h-14 w-full max-w-[420px] items-center justify-center gap-2 rounded-xl bg-[#217647] px-5 py-4 text-center text-sm font-bold tracking-wide text-white transition-colors hover:bg-[#1b633b] sm:text-base"
+          >
+            QUERO COMEÇAR MINHA REVISÃO
+            <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+          </a>
+          <p className="mt-3 text-xs font-medium text-[#D4DCE5] sm:text-sm">
+            A partir de R$ 27 · Pagamento único
+          </p>
+          <div className="mx-auto mt-5 max-w-2xl border-t border-[#344250] pt-4">
+            <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs text-[#D4DCE5] sm:gap-x-8 sm:text-sm">
+              <li className="inline-flex items-center gap-2 whitespace-nowrap">
+                <Zap aria-hidden="true" className="size-4 shrink-0 text-[#F4CE60]" />
+                Acesso imediato.
+              </li>
+              <li className="inline-flex items-center gap-2 whitespace-nowrap">
+                <ShieldCheck aria-hidden="true" className="size-4 shrink-0 text-[#F4CE60]" />
+                Garantia de 7 dias.
+              </li>
+              <li className="inline-flex items-center gap-2 whitespace-nowrap">
+                <Infinity aria-hidden="true" className="size-4 shrink-0 text-[#F4CE60]" />
+                Acesso vitalício.
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
 
