@@ -948,9 +948,9 @@ function Index() {
           ))}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-primary/15 bg-primary/5 p-4 sm:mt-8 sm:p-6">
-          <h3 className="text-center text-lg font-bold text-navy sm:text-xl">Um método completo de revisão</h3>
-          <div className="mt-5 flex flex-col items-stretch md:flex-row md:items-center md:justify-between">
+        <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-5 shadow-sm sm:mt-8 sm:p-6">
+          <h3 className="text-center text-xl font-bold leading-tight tracking-tight text-navy sm:text-2xl">Um método completo de revisão</h3>
+          <div className="mt-6 flex flex-col items-stretch gap-1 md:flex-row md:items-center md:justify-between md:gap-0">
             {[
               { icon: BookOpen, number: "01", title: "Revise", description: "Aprenda com os mapas mentais." },
               { icon: FileQuestion, number: "02", title: "Pratique", description: "Resolva as questões." },
@@ -960,18 +960,18 @@ function Index() {
               const Icon = step.icon;
               return (
                 <div key={step.number} className="contents">
-                  <article className="flex min-h-14 items-center gap-3 md:min-h-0 md:flex-1 md:flex-col md:items-center md:gap-2 md:text-center">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-primary">
+                  <article className="flex min-h-16 items-start gap-3 md:min-h-0 md:flex-1 md:flex-col md:items-center md:gap-2 md:text-center">
+                    <span className="mt-1 flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/10 bg-background text-primary md:mt-0">
                       <Icon className="size-4" strokeWidth={1.8} />
                     </span>
                     <div className="min-w-0">
                       <p className="text-[11px] font-bold uppercase tracking-wide text-primary">{step.number}</p>
-                      <h4 className="text-sm font-bold leading-snug text-navy">{step.title}</h4>
-                      <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">{step.description}</p>
+                      <h4 className="text-base font-bold leading-snug text-navy">{step.title}</h4>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
                     </div>
                   </article>
                   {index < steps.length - 1 && (
-                    <ArrowRight aria-hidden="true" className="mx-auto my-1 size-4 rotate-90 text-primary/60 md:mx-2 md:my-0 md:rotate-0" />
+                    <ArrowRight aria-hidden="true" className="mx-auto my-1.5 size-4 rotate-90 text-primary/60 md:mx-3 md:my-0 md:rotate-0" />
                   )}
                 </div>
               );
