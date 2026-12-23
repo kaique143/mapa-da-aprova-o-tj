@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Brain, Check, ChevronDown, CircleCheck, ClipboardX, Clock, FileQuestion, Files, Gift, Lock, Mail, Pause, Play, Scale, ShieldCheck, TriangleAlert, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, FileQuestion, FileText, Files, Gift, Landmark, Lock, Mail, Pause, Play, Scale, ShieldCheck, TriangleAlert, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
@@ -386,6 +386,8 @@ const disciplineGroups: Record<string, { name: string; start: number; count: num
 
 function Index() {
   const [mapsCarouselPaused, setMapsCarouselPaused] = useState(false);
+  const [openModule, setOpenModule] = useState("");
+  const [showAllMaps, setShowAllMaps] = useState(false);
   const mapsCarouselViewportRef = useRef<HTMLDivElement>(null);
   const mapsCarouselTrackRef = useRef<HTMLDivElement>(null);
 
@@ -657,86 +659,117 @@ function Index() {
 
       {/* 07 */}
       <Section>
-        <div className="text-center"><Pill dark>O QUE TEM DENTRO DO MAPA</Pill></div>
         <div className="mt-4">
-          <H2>Da crase aos prazos processuais: revise os temas presentes nos concursos de tribunais.</H2>
+          <H2>Revise os assuntos que fazem parte da sua preparação para o TJ.</H2>
         </div>
-        <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">
-          Conheça os +120 mapas mentais organizados em 6 módulos, com regras, exemplos práticos, exceções e armadilhas de prova.
+        <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Mais de 120 mapas mentais organizados por disciplina, para você encontrar exatamente o conteúdo que precisa revisar.
         </p>
-        <div className="mx-auto mt-6 grid max-w-lg grid-cols-3 gap-2 text-center">
-          {[["6", "Módulos"], ["+120", "Mapas mentais"], ["1", "Tema por mapa"]].map(([n, label]) => (
-            <div key={label} className="min-w-0 rounded-xl border border-border/70 bg-card px-2 py-3">
-              <p className="text-2xl font-extrabold leading-tight text-primary sm:text-3xl">{n}</p>
-              <p className="mt-1 text-xs text-muted-foreground">{label}</p>
-            </div>
-          ))}
-        </div>
-        <p className="mt-6 text-center text-sm text-muted-foreground">
-          Toque em um módulo para conhecer todos os mapas que você vai receber.
-        </p>
-        <Accordion type="single" collapsible className="mt-4 space-y-3">
+        <Accordion
+          type="single"
+          collapsible
+          value={openModule}
+          onValueChange={(value) => {
+            setOpenModule(value);
+            setShowAllMaps(false);
+          }}
+          className="mt-6 space-y-3"
+        >
           {modules.map((m) => {
             const groups = disciplineGroups[m.n];
+            const moduleIcons = {
+              "01": BookOpen,
+              "02": Calculator,
+              "03": Landmark,
+              "04": Scale,
+              "05": ShieldCheck,
+              "06": FileText,
+            };
+            const Icon = moduleIcons[m.n];
+            const previewTopics = m.s.slice(0, 5);
 
             return (
-              <AccordionItem key={m.n} value={`module-${m.n}`} className="overflow-hidden rounded-xl border border-border/70 bg-card shadow-none">
-                <AccordionTrigger className="min-h-16 gap-3 px-4 py-4 text-left hover:no-underline sm:gap-4 sm:px-5 [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-muted-foreground">
-                  <span className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-navy text-base font-extrabold text-accent">{m.n}</span>
+              <AccordionItem
+                key={m.n}
+                value={`module-${m.n}`}
+                className="overflow-hidden rounded-xl border border-border/70 bg-card shadow-none data-[state=open]:border-primary/40"
+              >
+                <AccordionTrigger className="min-h-20 gap-3 px-4 py-4 text-left hover:no-underline sm:px-5 [&>svg]:size-5 [&>svg]:shrink-0 [&>svg]:text-muted-foreground">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                    <Icon className="size-5" strokeWidth={1.8} />
+                  </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[11px] font-bold uppercase tracking-wide text-primary">Módulo {Number(m.n)} · {m.c} mapas</span>
-                    <span className="mt-0.5 block text-sm font-bold leading-snug text-foreground sm:text-base">{m.t}</span>
-                    <span className="mt-2 flex flex-wrap gap-1.5">
-                      {m.tags.map((tag) => (
-                        <span key={tag} className="rounded-full border border-border bg-background px-2.5 py-1 text-xs font-medium leading-tight text-muted-foreground">{tag}</span>
-                      ))}
-                    </span>
+                    <span className="block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Módulo {Number(m.n)}</span>
+                    <span className="mt-0.5 block text-base font-bold leading-snug text-navy sm:text-lg">{m.t}</span>
+                    <span className="mt-1 block text-sm text-muted-foreground">{m.c} mapas mentais</span>
                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="px-4 sm:px-5">
-                  <div className="space-y-6 py-2">
-                    {groups.map((group) => {
-                      const groupMaps = m.s.filter((item) => {
-                        const number = Number(item.slice(0, 3));
-                        return number >= group.start && number < group.start + group.count;
-                      });
-                      const midpoint = Math.ceil(groupMaps.length / 2);
-                      const firstColumn = groupMaps.slice(0, midpoint);
-                      const secondColumn = groupMaps.slice(midpoint);
-                      const renderMap = (item: string) => {
+                  <div className="border-t border-border/60 pb-5 pt-4">
+                    <p className="text-sm font-semibold text-navy sm:text-base">Alguns dos temas que você encontrará:</p>
+                    <ul className="mt-3 space-y-2.5">
+                      {previewTopics.map((item) => {
                         const [number, ...title] = item.split(" — ");
                         return (
-                          <li key={number} className="flex gap-3 py-3 text-sm leading-relaxed sm:gap-4">
-                            <span className="w-9 shrink-0 font-bold tabular-nums text-primary">{number}</span>
+                          <li key={number} className="flex items-start gap-2.5 text-sm leading-relaxed sm:text-base">
+                            <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={2.5} />
                             <span className="min-w-0 text-foreground">{title.join(" — ")}</span>
                           </li>
                         );
-                      };
+                      })}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={() => setShowAllMaps(true)}
+                      className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
+                    >
+                      Ver todos os {m.c} mapas mentais ↓
+                    </button>
+                    <div
+                      className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${showAllMaps ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                      aria-hidden={!showAllMaps}
+                    >
+                      <div className="min-h-0 overflow-hidden">
+                        <div className="mt-5 space-y-6">
+                          {groups.map((group) => {
+                            const groupMaps = m.s.filter((item) => {
+                              const number = Number(item.slice(0, 3));
+                              return number >= group.start && number < group.start + group.count;
+                            });
+                            const renderMap = (item: string) => {
+                              const [number, ...title] = item.split(" — ");
+                              return (
+                                <li key={number} className="flex min-h-11 gap-3 py-3 text-sm leading-relaxed sm:text-base">
+                                  <span className="w-9 shrink-0 font-bold tabular-nums text-primary">{number}</span>
+                                  <span className="min-w-0 text-foreground">{title.join(" — ")}</span>
+                                </li>
+                              );
+                            };
 
-                      return (
-                        <section key={group.name} aria-label={`${group.name}: ${group.count} mapas`}>
-                          <div className="flex flex-wrap items-center gap-2 border-b border-border/70 pb-3">
-                            <span className="rounded-md border border-accent/70 bg-secondary px-3 py-1.5 text-xs font-bold text-primary sm:text-sm">{group.name}</span>
-                            <span className="rounded-full bg-accent/20 px-2.5 py-1 text-xs font-bold text-primary">
-                              {group.count} {group.count === 1 ? "mapa" : "mapas"}
-                            </span>
-                          </div>
-                          <ul className="divide-y divide-border/70 border-b border-border/70 md:hidden">
-                            {groupMaps.map(renderMap)}
-                          </ul>
-                          <div className="hidden md:grid md:grid-cols-2 md:gap-x-8">
-                            <ul className="divide-y divide-border/70 border-b border-border/70">
-                              {firstColumn.map(renderMap)}
-                            </ul>
-                            {secondColumn.length > 0 && (
-                              <ul className="divide-y divide-border/70 border-b border-border/70">
-                                {secondColumn.map(renderMap)}
-                              </ul>
-                            )}
-                          </div>
-                        </section>
-                      );
-                    })}
+                            return (
+                              <section key={group.name} aria-label={`${group.name}: ${group.count} mapas`}>
+                                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-3">
+                                  <h3 className="text-sm font-bold text-navy sm:text-base">{group.name}</h3>
+                                  <span className="text-xs font-medium text-muted-foreground">
+                                    {group.count} {group.count === 1 ? "mapa" : "mapas"}
+                                  </span>
+                                </div>
+                                <ul className="divide-y divide-border/70">
+                                  {groupMaps.map(renderMap)}
+                                </ul>
+                              </section>
+                            );
+                          })}
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => setShowAllMaps(false)}
+                          className="mt-4 inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
+                        >
+                          Recolher lista
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 </AccordionContent>
               </AccordionItem>
