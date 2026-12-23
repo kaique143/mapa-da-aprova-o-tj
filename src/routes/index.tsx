@@ -834,19 +834,49 @@ function Index() {
 
       {/* 09 */}
       <Section>
-        <H2>Sua preparação para os concursos de tribunais em um único acesso.</H2>
-        <div className="mt-8 overflow-hidden rounded-2xl bg-card shadow-(--shadow-card)">
-          <img src={preparationBundle} alt="Mapa da Aprovação TJ 2027 com +120 mapas mentais em livros, tablet e celular" loading="lazy" className="block h-auto w-full object-contain" width={1024} height={768} />
-          <div className="p-6 text-center">
-            <Pill dark>✦ +120 mapas mentais + 4 bônus</Pill>
-            <h3 className="mt-3 text-2xl font-extrabold">Mapa da Aprovação TJ 2027</h3>
-            <p className="mt-2 text-sm text-muted-foreground">Você não precisa montar nada. Abra o tema de hoje e comece a estudar.</p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-              {[["Foco nos concursos de Tribunais de Justiça:", "conteúdos de base para técnico e analista judiciário."], ["Aprendizado visual:", "conceitos organizados para facilitar a compreensão e a revisão."], ["10 disciplinas em 6 módulos:", "encontre rapidamente o assunto que deseja estudar."], ["Pegadinhas destacadas:", "atenção especial às regras e exceções que podem confundir o candidato."], ["Fundamentação dos conteúdos jurídicos:", "referências legais nos mapas correspondentes."], ["240 questões autorais:", "pratique os assuntos estudados e identifique suas dificuldades."], ["Formato digital e imprimível:", "abra no celular, tablet ou computador."], ["4 bônus de preparação:", "treino, simulado, gabarito comentado e roteiro de revisão."]].map(([b, t]) => <CheckItem key={b}><strong>{b}</strong> {t}</CheckItem>)}
-            </ul>
-            <p className="mt-6 text-sm font-semibold">Menos tempo organizando materiais. Mais tempo estudando.</p>
+        <h2 className="mx-auto max-w-2xl text-balance text-center text-[26px] font-bold leading-tight text-navy sm:text-3xl">
+          Menos tempo preparando resumos. <span className="text-primary">Mais tempo revisando para a prova.</span>
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Tenha as principais matérias dos concursos de TJ organizadas em um único material de revisão.
+        </p>
+
+        <article className="mt-6 overflow-hidden rounded-2xl border border-border/70 bg-card p-4 shadow-(--shadow-card) sm:mt-8 sm:p-6">
+          <h3 className="text-center text-xl font-extrabold text-navy sm:text-2xl">Mapa da Aprovação TJ 2027</h3>
+          <img
+            src={preparationBundle}
+            alt="Mapa da Aprovação TJ 2027 com +120 mapas mentais em livros, tablet e celular"
+            loading="lazy"
+            className="-mx-4 mt-3 block h-auto w-[calc(100%+2rem)] object-contain sm:-mx-6 sm:mt-4 sm:w-[calc(100%+3rem)]"
+            width={1024}
+            height={768}
+          />
+          <ul className="mx-auto mt-5 max-w-xl space-y-3 border-t border-border/60 pt-5 text-sm leading-relaxed sm:text-base">
+            <li className="flex items-start gap-3">
+              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="size-3" strokeWidth={3} /></span>
+              <span><strong>+120 mapas mentais</strong> organizados em <strong>6 módulos</strong>.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="size-3" strokeWidth={3} /></span>
+              <span>Um tema por página, com regras, exceções e pegadinhas.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="size-3" strokeWidth={3} /></span>
+              <span>Revisão objetiva, sem precisar criar seus próprios resumos.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="size-3" strokeWidth={3} /></span>
+              <span>Estude pelo celular, computador ou imprima em A4.</span>
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="size-3" strokeWidth={3} /></span>
+              <span>Acesso imediato e vitalício ao material.</span>
+            </li>
+          </ul>
+          <div className="mt-6">
+            <Cta href="#cards-oferta">QUERO MEU MATERIAL DE REVISÃO</Cta>
           </div>
-        </div>
+        </article>
       </Section>
 
       {/* 10 */}
