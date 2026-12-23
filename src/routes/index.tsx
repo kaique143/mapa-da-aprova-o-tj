@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, FileQuestion, FileText, Files, Gift, Landmark, Lock, Mail, Pause, Play, Scale, ShieldCheck, TriangleAlert, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, FileQuestion, FileText, Files, Gift, Landmark, Lock, Mail, Pause, Play, Scale, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
@@ -793,13 +793,41 @@ function Index() {
 
       {/* 08 */}
       <Section tone="bg-card">
-        <H2>Esse material é para você que…</H2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {[["Trabalha o dia inteiro e estuda à noite", "Um mapa por vez, em uma página. Cabe na hora que sobra."], ["Sonha em conquistar um cargo no Poder Judiciário", "Comece a construir sua preparação para os próximos concursos de tribunais."], ["Já prestou concurso, mas ficou longe da classificação", "O gabarito indica o mapa relacionado a cada erro para você revisar os assuntos em que mais perde pontos."], ["Pagou cursinho e se afogou nos PDFs", "Revise os principais conceitos em páginas organizadas visualmente, sem precisar reler todo o material."], ["Fica entre duas alternativas e marca a errada", "Entenda a diferença entre regras semelhantes e as pegadinhas que aparecem nas questões."], ["Está começando a estudar para tribunais", "As principais disciplinas organizadas em seis módulos para facilitar seus primeiros passos."], ["Quer aproveitar o tempo antes da publicação do edital", "Construa sua base de conhecimentos sem esperar o próximo concurso ser anunciado."]].map(([t, d]) => (
-            <div key={t} className="rounded-xl border-l-4 border-primary bg-background p-4">
-              <p className="flex gap-2 text-sm font-bold"><Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={3} />{t}</p>
-              <p className="mt-1 pl-6 text-xs text-muted-foreground">{d}</p>
-            </div>
+        <h2 className="mx-auto max-w-2xl text-balance text-center text-2xl font-bold leading-tight text-navy sm:text-3xl">
+          Em qualquer etapa da sua preparação para o TJ, <span className="text-primary">você pode revisar melhor.</span>
+        </h2>
+        <div className="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2">
+          {[
+            {
+              icon: Clock,
+              title: "Trabalha e estuda no tempo que sobra",
+              description: "Aproveite suas horas livres para revisar, em vez de gastar esse tempo montando resumos do zero.",
+            },
+            {
+              icon: BookOpen,
+              title: "Já faz cursinho, mas não consegue revisar tudo",
+              description: "Complemente seus estudos com mapas prontos para consultar antes de resolver questões.",
+            },
+            {
+              icon: Brain,
+              title: "Estuda, mas continua errando questões",
+              description: "Revise as regras, exceções e pegadinhas que podem estar custando pontos na prova.",
+            },
+            {
+              icon: Target,
+              title: "Está começando a preparação para o TJ",
+              description: "Conheça as principais matérias e tenha um material organizado para acompanhar sua evolução.",
+            },
+          ].map(({ icon: Icon, title, description }) => (
+            <article key={title} className="h-full rounded-2xl border border-border/70 bg-background p-4 shadow-sm sm:p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <Icon className="size-5" strokeWidth={1.8} />
+                </span>
+                <h3 className="text-base font-bold leading-snug text-navy sm:text-lg">{title}</h3>
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-foreground sm:text-[15px]">{description}</p>
+            </article>
           ))}
         </div>
       </Section>
