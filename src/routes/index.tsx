@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, CreditCard, FileQuestion, FileText, Files, Gift, Landmark, Lock, Mail, Pause, Play, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, CreditCard, FileQuestion, FileText, Files, Gift, Landmark, Lock, Mail, Minus, Pause, Play, Plus, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
@@ -342,19 +342,47 @@ const bonuses = [
   { n: "03", t: "Gabarito Comentado TJ 2027", d: "As 240 questões corrigidas, com explicações das alternativas e indicação dos mapas que você precisa revisar.", h: "Transforme cada erro em uma oportunidade de aprendizado." },
   { n: "04", t: "Roteiro de Revisão em 14 Dias", d: "Uma rotina organizada com 12 sessões de revisão de 60 minutos, um simulado no dia 13 e a correção no dia 14.", h: "Sente para estudar sabendo exatamente o que abrir." },
 ];
-const faqs: [string, string][] = [
-  ["Como recebo o material?", "Logo após a confirmação do pagamento, você recebe o acesso no seu e-mail."],
-  ["O material é físico ou digital?", "Digital, em formato A4. Você pode estudar na tela ou imprimir."],
-  ["Serve para quais tribunais?", "O conteúdo cobre as matérias de base cobradas nos concursos de Tribunais de Justiça. Consulte sempre o edital do concurso pretendido."],
-  ["Serve para técnico e analista judiciário?", "Sim. Os mapas trazem os conteúdos de base para os dois cargos."],
-  ["Preciso esperar sair o edital para começar?", "Não. Estudar antes do edital ajuda a construir sua base com mais tranquilidade."],
-  ["Já faço cursinho. Serve para mim?", "Sim. Os mapas funcionam como revisão rápida e complementam as aulas do seu curso."],
-  ["As questões são de provas anteriores?", "Não. As 240 questões são autorais, inspiradas no estilo das bancas."],
-  ["Mapa mental pronto funciona? Não é melhor fazer o meu?", "Montar resumos consome horas. Com os mapas prontos, você usa esse tempo para revisar e praticar."],
-  ["Os bônus estão inclusos?", "Sim. Os 4 bônus estão incluídos no pacote completo, sem custo adicional."],
-  ["Quais são as formas de pagamento?", "Pix ou cartão."],
-  ["O pagamento é único?", "Sim. Pagamento único, sem mensalidade, com acesso vitalício."],
-  ["O material substitui todo o conteúdo do edital?", "Não. O material é complementar à sua preparação."],
+const faqs: [string, ReactNode][] = [
+  [
+    "O material serve para qualquer concurso de TJ?",
+    <>O material reúne as principais disciplinas comuns aos concursos de Tribunais de Justiça, especialmente para cargos de técnico e analista judiciário. Recomendamos conferir o edital do seu concurso para identificar os conteúdos específicos exigidos.</>,
+  ],
+  [
+    "Já faço cursinho. Vale a pena adquirir o material?",
+    <>Sim. O Mapa da Aprovação TJ 2027 foi desenvolvido como material complementar de revisão. Você pode utilizar os mapas para revisar os assuntos estudados no cursinho, sem precisar produzir todos os seus resumos.</>,
+  ],
+  [
+    "Qual é a diferença entre os dois pacotes?",
+    <>O Pacote Básico, de <strong>R$ 27</strong>, inclui os <strong>+120 mapas mentais</strong>. O Pacote Completo, de <strong>R$ 47</strong>, inclui também o Caderno de Treino, o Simulado, o Gabarito Comentado e o Roteiro de Revisão em 14 Dias.</>,
+  ],
+  [
+    "Estou começando a estudar agora. O material serve para mim?",
+    <>Sim. Os mapas ajudam a compreender e organizar os principais conteúdos desde o início da preparação, como complemento aos seus estudos teóricos.</>,
+  ],
+  [
+    "Preciso criar meus próprios mapas mentais?",
+    <>Não. Os mapas já estão organizados com conceitos, regras, exceções, exemplos e testes de fixação, permitindo que você concentre seu tempo na revisão.</>,
+  ],
+  [
+    "As questões são de provas anteriores?",
+    <>O Caderno de Treino e o Simulado contêm questões autorais elaboradas com base nos conteúdos abordados pelo material.</>,
+  ],
+  [
+    "Como vou receber o material?",
+    <>Após a confirmação do pagamento, você receberá as instruções de acesso diretamente no e-mail informado durante a compra.</>,
+  ],
+  [
+    "O material é digital ou físico?",
+    <>É 100% digital, em formato PDF. Você pode acessar pelo celular, tablet ou computador e imprimir as páginas em A4, se preferir.</>,
+  ],
+  [
+    "Preciso pagar alguma mensalidade?",
+    <>Não. O pagamento é único e o acesso aos materiais do pacote adquirido é <strong>vitalício</strong>.</>,
+  ],
+  [
+    "E se eu não gostar do material?",
+    <>Você conta com uma garantia de <strong>7 dias</strong>. Caso o material não atenda às suas expectativas, poderá solicitar o <strong>reembolso integral</strong> dentro desse período.</>,
+  ],
 ];
 
 const disciplineGroups: Record<string, { name: string; start: number; count: number }[]> = {
@@ -1256,15 +1284,29 @@ function Index() {
 
       {/* 14 */}
       <Section tone="bg-card">
-        <H2>Perguntas frequentes</H2>
-        <div className="mt-8 space-y-2">
-          {faqs.map(([q, a]) => (
-            <details key={q} className="group rounded-lg border bg-background">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 text-sm font-semibold">{q}<ChevronDown className="size-4 shrink-0 transition-transform group-open:rotate-180" /></summary>
-              <p className="px-4 pb-4 text-sm text-muted-foreground">{a}</p>
-            </details>
+        <h2 className="text-balance text-center text-2xl font-bold leading-tight text-navy sm:text-3xl">
+          Ainda tem alguma <span className="text-primary">dúvida</span>?
+        </h2>
+        <Accordion type="single" collapsible className="mx-auto mt-6 max-w-[780px] space-y-2">
+          {faqs.map(([question, answer], index) => (
+            <AccordionItem
+              key={question}
+              value={`faq-${index + 1}`}
+              className="overflow-hidden rounded-xl border border-border/70 bg-background shadow-none transition-colors duration-200 data-[state=open]:border-primary/30 data-[state=open]:bg-primary/5"
+            >
+              <AccordionTrigger className="group min-h-12 gap-3 px-3.5 py-3 text-left text-[15px] font-semibold leading-snug text-navy hover:no-underline sm:px-4 sm:py-3.5 [&>svg]:hidden">
+                <span className="min-w-0 flex-1">{question}</span>
+                <Plus aria-hidden="true" className="size-4 shrink-0 text-primary group-data-[state=open]:hidden" />
+                <Minus aria-hidden="true" className="hidden size-4 shrink-0 text-primary group-data-[state=open]:block" />
+              </AccordionTrigger>
+              <AccordionContent className="px-3.5 sm:px-4">
+                <p className="border-t border-border/70 pt-3.5 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+                  {answer}
+                </p>
+              </AccordionContent>
+            </AccordionItem>
           ))}
-        </div>
+        </Accordion>
       </Section>
 
       {/* 15 */}
