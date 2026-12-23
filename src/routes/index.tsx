@@ -1353,7 +1353,7 @@ function Index() {
       {/* 16 */}
       <footer className="border-t border-navy-foreground/10 bg-navy px-4 py-8 text-center text-[11px] text-navy-foreground/70 sm:px-5 sm:py-10">
         <div className="mx-auto max-w-2xl space-y-3">
-          <p className="flex items-center justify-center gap-2 text-sm text-navy-foreground"><Mail className="size-4" />suporte@inovedigitalmarketing.com.br</p>
+          <p className="flex items-center justify-center gap-2 text-sm text-navy-foreground"><Mail className="size-4" />suporte.mapatj@gmail.com</p>
           <p>O Mapa da Aprovação TJ 2027 é um material educacional independente, sem vínculo, patrocínio ou endosso dos Tribunais de Justiça, do Conselho Nacional de Justiça ou de bancas organizadoras de concursos públicos.</p>
           <p>O material é complementar à preparação do candidato. Nenhum material de estudo garante aprovação ou nomeação em concursos públicos. Consulte sempre o edital oficial do concurso pretendido.</p>
           <p>Este site não é afiliado ao Facebook™, Instagram™ ou Google™.</p>
