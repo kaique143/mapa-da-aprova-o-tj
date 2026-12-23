@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, FileQuestion, FileText, Files, Gift, Landmark, Lock, Mail, Pause, Play, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, CreditCard, FileQuestion, FileText, Files, Gift, Landmark, Lock, Mail, Pause, Play, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
@@ -1130,18 +1130,52 @@ function Index() {
       </section>
 
       {/* 12 */}
-      <Section tone="bg-card">
-        <div className="flex flex-col items-center gap-5 rounded-2xl border bg-background p-6 text-center sm:flex-row sm:text-left">
-          <div className="flex size-24 shrink-0 flex-col items-center justify-center rounded-full border-4 border-accent bg-navy text-accent"><span className="text-3xl font-extrabold leading-none">7</span><span className="text-[10px] font-bold">DIAS</span></div>
-          <div className="min-w-0">
-            <h2 className="text-xl font-bold">Garantia incondicional de 7 dias</h2>
-            <p className="mt-1 text-sm font-semibold">Experimente o material sem medo.</p>
-            <p className="mt-2 text-sm text-muted-foreground">Acesse os +120 mapas mentais, conheça os bônus e experimente nossa metodologia de estudo por sete dias. Se perceber que o material não é para você, solicite a devolução de 100% do valor investido dentro do prazo de garantia.</p>
+      <Section tone="bg-secondary">
+        <h2 className="mx-auto max-w-2xl text-balance text-center text-[25px] font-bold leading-tight text-navy sm:text-3xl">
+          Conheça o material por <span className="text-primary">7 dias, sem risco.</span>
+        </h2>
+
+        <div className="mt-5 rounded-2xl border border-border/70 bg-background p-4 shadow-(--shadow-card) sm:p-6">
+          <div className="flex flex-col items-center gap-4 sm:grid sm:grid-cols-[120px_minmax(0,1fr)] sm:items-center sm:gap-6">
+            <div className="relative flex size-[120px] shrink-0 flex-col items-center justify-center rounded-full border-2 border-[#E5BB46] bg-[#0B3830] text-white">
+              <ShieldCheck aria-hidden="true" className="absolute right-[22px] top-[12px] size-5 text-[#E5BB46]" strokeWidth={1.8} />
+              <span className="mt-2 text-[42px] font-extrabold leading-none">7</span>
+              <span className="mt-1 text-center text-[9px] font-bold leading-tight tracking-[0.12em] text-[#F5D36C]">DIAS DE<br />GARANTIA</span>
+            </div>
+
+            <div className="min-w-0 text-center sm:text-left">
+              <h3 className="text-xl font-bold leading-tight text-navy sm:text-2xl">Sua satisfação garantida</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                Conheça os mapas, explore os conteúdos e veja como o material se encaixa na sua rotina de estudos.
+              </p>
+              <div className="mt-4 border-t border-border/70 pt-4">
+                <p className="text-sm leading-relaxed text-foreground sm:text-base">
+                  Se dentro de <strong>7 dias</strong> você perceber que o material não é para você, poderá solicitar o <strong>reembolso integral</strong> do valor pago.
+                </p>
+              </div>
+            </div>
           </div>
-        </div>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="flex gap-3 rounded-xl border bg-background p-4"><Lock className="size-5 shrink-0 text-primary" /><div><p className="text-sm font-bold">Pagamento seguro</p><p className="text-xs text-muted-foreground">Pagamento processado em ambiente protegido.</p></div></div>
-          <div className="flex gap-3 rounded-xl border bg-background p-4"><Scale className="size-5 shrink-0 text-primary" /><div><p className="text-sm font-bold">Material com fundamentação</p><p className="text-xs text-muted-foreground">Os mapas de conteúdo jurídico apresentam as referências legais correspondentes para facilitar a consulta.</p></div></div>
+
+          <div className="mt-5 rounded-xl border border-primary/15 bg-primary/5 px-3 py-3.5 text-center">
+            <p className="text-sm font-semibold text-[#0B3830] sm:text-base">Você decide com tranquilidade.</p>
+          </div>
+
+          <div className="mt-5 grid grid-cols-2 gap-3 border-t border-border/70 pt-4 sm:gap-5">
+            <div className="flex min-w-0 items-start gap-2.5">
+              <Lock aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+              <div className="min-w-0">
+                <p className="text-sm font-bold leading-snug text-navy">Pagamento seguro</p>
+                <p className="mt-1 text-xs leading-snug text-muted-foreground sm:text-sm">Seus dados protegidos.</p>
+              </div>
+            </div>
+            <div className="flex min-w-0 items-start gap-2.5">
+              <CreditCard aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-primary" />
+              <div className="min-w-0">
+                <p className="text-sm font-bold leading-snug text-navy">Pagamento único</p>
+                <p className="mt-1 text-xs leading-snug text-muted-foreground sm:text-sm">Sem mensalidades.</p>
+              </div>
+            </div>
+          </div>
         </div>
       </Section>
 
