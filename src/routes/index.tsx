@@ -881,21 +881,102 @@ function Index() {
 
       {/* 10 */}
       <Section tone="bg-card">
-        <div className="text-center"><Pill>E você ainda leva todos estes bônus</Pill></div>
-        <div className="mt-4"><H2>4 bônus exclusivos para acelerar sua preparação</H2></div>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {bonuses.map((b) => (
-            <div key={b.n} className="overflow-hidden rounded-2xl border bg-background">
-              <img src={b.n === "01" ? trainingBonusImage : b.n === "02" ? simulationBonusImage : b.n === "03" ? gabaritoBonusImage : reviewPlanBonusImage} alt={b.t} loading="lazy" className="aspect-[16/10] w-full bg-card object-contain" width={1024} height={640} />
-              <div className="p-5">
-                <span className="text-xs font-bold text-primary">BÔNUS {b.n}</span>
-                <h3 className="mt-1 font-bold">{b.t}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{b.d}</p>
-                <p className="mt-2 text-sm font-semibold">{b.h}</p>
-                <span className="mt-4 inline-block rounded-md bg-primary/10 px-3 py-1 text-xs font-bold text-primary">INCLUSO GRÁTIS</span>
+        <div className="text-center">
+          <span className="inline-block rounded-full bg-primary/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-primary">
+            EXCLUSIVO DO PACOTE COMPLETO
+          </span>
+        </div>
+        <h2 className="mx-auto mt-4 max-w-2xl text-balance text-center text-2xl font-bold leading-tight text-navy sm:text-3xl">
+          Revise, <span className="text-primary">pratique</span> e descubra onde você ainda está <span className="text-primary">perdendo pontos.</span>
+        </h2>
+        <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Além dos +120 mapas mentais, você recebe quatro materiais complementares para organizar seus estudos e testar seus conhecimentos.
+        </p>
+
+        <div className="mt-6 grid gap-4 md:grid-cols-2 md:gap-5">
+          {[
+            {
+              n: "01",
+              title: "Caderno de Treino",
+              highlight: "120 questões para colocar a teoria em prática.",
+              description: "Resolva questões relacionadas aos mapas e descubra quais conteúdos você ainda precisa dominar.",
+              image: trainingBonusImage,
+            },
+            {
+              n: "02",
+              title: "Simulado TJ 2027",
+              highlight: "80 questões para testar sua preparação.",
+              description: "Avalie seu desempenho, identifique seus pontos fracos e saiba onde concentrar seus próximos estudos.",
+              image: simulationBonusImage,
+            },
+            {
+              n: "03",
+              title: "Gabarito Comentado",
+              highlight: "200 questões corrigidas e comentadas.",
+              description: "Não descubra apenas qual alternativa está correta. Entenda por que errou e o que precisa revisar para não repetir o mesmo erro.",
+              image: gabaritoBonusImage,
+            },
+            {
+              n: "04",
+              title: "Roteiro de Revisão em 14 Dias",
+              highlight: "Saiba exatamente o que revisar a cada dia.",
+              description: "Siga um planejamento organizado de revisão, treino, simulado e correção, sem perder tempo decidindo por onde começar.",
+              image: reviewPlanBonusImage,
+            },
+          ].map((bonus) => (
+            <article key={bonus.n} className="overflow-hidden rounded-2xl border border-border/70 bg-background shadow-sm">
+              <div className="px-4 pt-4 sm:px-5 sm:pt-5">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">BÔNUS {bonus.n}</span>
               </div>
-            </div>
+              <img
+                src={bonus.image}
+                alt={bonus.title}
+                loading="lazy"
+                className="block aspect-[16/10] w-full bg-background object-contain"
+                width={1024}
+                height={640}
+              />
+              <div className="p-4 pt-2 sm:p-5 sm:pt-2">
+                <h3 className="text-lg font-bold leading-snug text-navy sm:text-xl">{bonus.title}</h3>
+                <p className="mt-2 text-sm font-bold leading-relaxed text-primary sm:text-base">{bonus.highlight}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{bonus.description}</p>
+                <p className="mt-4 inline-block rounded-full bg-primary/5 px-3 py-1 text-[11px] font-semibold text-primary">
+                  Incluso no Pacote Completo
+                </p>
+              </div>
+            </article>
           ))}
+        </div>
+
+        <div className="mt-6 rounded-2xl border border-primary/15 bg-primary/5 p-4 sm:mt-8 sm:p-6">
+          <h3 className="text-center text-lg font-bold text-navy sm:text-xl">Um método completo de revisão</h3>
+          <div className="mt-5 flex flex-col items-stretch md:flex-row md:items-center md:justify-between">
+            {[
+              { icon: BookOpen, number: "01", title: "Revise", description: "Aprenda com os mapas mentais." },
+              { icon: FileQuestion, number: "02", title: "Pratique", description: "Resolva as questões." },
+              { icon: CircleCheck, number: "03", title: "Identifique seus erros", description: "Consulte o gabarito comentado." },
+              { icon: ArrowRight, number: "04", title: "Corrija", description: "Volte ao conteúdo que precisa dominar." },
+            ].map((step, index, steps) => {
+              const Icon = step.icon;
+              return (
+                <div key={step.number} className="contents">
+                  <article className="flex min-h-14 items-center gap-3 md:min-h-0 md:flex-1 md:flex-col md:items-center md:gap-2 md:text-center">
+                    <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-primary">
+                      <Icon className="size-4" strokeWidth={1.8} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-bold uppercase tracking-wide text-primary">{step.number}</p>
+                      <h4 className="text-sm font-bold leading-snug text-navy">{step.title}</h4>
+                      <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">{step.description}</p>
+                    </div>
+                  </article>
+                  {index < steps.length - 1 && (
+                    <ArrowRight aria-hidden="true" className="mx-auto my-1 size-4 rotate-90 text-primary/60 md:mx-2 md:my-0 md:rotate-0" />
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </Section>
 
