@@ -948,9 +948,9 @@ function Index() {
           ))}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-5 shadow-sm sm:mt-8 sm:p-6">
+        <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-6 shadow-sm sm:mt-8 sm:p-8">
           <h3 className="text-center text-xl font-bold leading-tight tracking-tight text-navy sm:text-2xl">Um método completo de revisão</h3>
-          <div className="mt-6 flex flex-col items-stretch gap-1 md:flex-row md:items-center md:justify-between md:gap-0">
+          <div className="mt-7 flex flex-col items-stretch gap-2 md:flex-row md:items-center md:justify-between md:gap-0">
             {[
               { icon: BookOpen, number: "01", title: "Revise", description: "Aprenda com os mapas mentais." },
               { icon: FileQuestion, number: "02", title: "Pratique", description: "Resolva as questões." },
@@ -960,7 +960,7 @@ function Index() {
               const Icon = step.icon;
               return (
                 <div key={step.number} className="contents">
-                  <article className="flex min-h-16 items-start gap-3 md:min-h-0 md:flex-1 md:flex-col md:items-center md:gap-2 md:text-center">
+                  <article className="flex min-h-18 items-start gap-4 md:min-h-0 md:flex-1 md:flex-col md:items-center md:gap-3 md:text-center">
                     <span className="mt-1 flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/10 bg-background text-primary md:mt-0">
                       <Icon className="size-4" strokeWidth={1.8} />
                     </span>
@@ -971,7 +971,7 @@ function Index() {
                     </div>
                   </article>
                   {index < steps.length - 1 && (
-                    <ArrowRight aria-hidden="true" className="mx-auto my-1.5 size-4 rotate-90 text-primary/60 md:mx-3 md:my-0 md:rotate-0" />
+                    <ArrowRight aria-hidden="true" className="mx-auto my-2 size-4 rotate-90 text-primary/60 md:mx-3 md:my-0 md:rotate-0" />
                   )}
                 </div>
               );
