@@ -12,9 +12,11 @@ import basicPlanImage from "@/assets/uploads/39026.png";
 import premiumPlanImage from "@/assets/uploads/39017.png";
 import craseMap from "@/assets/uploads/38454.png";
 import essentialCraseRules from "@/assets/uploads/44093.webp";
+import essentialCraseRulesMobile from "@/assets/uploads/44542.webp";
 import practicalCraseExample from "@/assets/uploads/44094.webp";
 import craseExamTrap from "@/assets/uploads/44095.webp";
 import craseReviewTest from "@/assets/uploads/44096.webp";
+import craseReviewTestMobile from "@/assets/uploads/44543.webp";
 import deadlinesMap from "@/assets/uploads/38455.png";
 import crimesMap from "@/assets/uploads/38456.png";
 import prescriptionMap from "@/assets/uploads/38457.png";
@@ -382,27 +384,6 @@ const disciplineGroups: Record<string, { name: string; start: number; count: num
   ],
 };
 
-function MobileSplitImage({ src, alt }: { src: string; alt: string }) {
-  const [imageRatio, setImageRatio] = useState<number | null>(null);
-  const updateRatio = (image: HTMLImageElement) => {
-    if (image.naturalWidth && image.naturalHeight) {
-      setImageRatio(image.naturalWidth / image.naturalHeight);
-    }
-  };
-  const tileStyle = { aspectRatio: imageRatio ? `${imageRatio} / 2` : "3 / 2" };
-
-  return (
-    <div className="grid gap-px bg-border/60">
-      <div className="relative w-full overflow-hidden bg-secondary" style={tileStyle}>
-        <img src={src} alt={`${alt} — bloco esquerdo`} onLoad={(event) => updateRatio(event.currentTarget)} loading="lazy" className="absolute left-0 top-0 h-full w-[200%] max-w-none" />
-      </div>
-      <div className="relative w-full overflow-hidden bg-secondary" style={tileStyle}>
-        <img src={src} alt={`${alt} — bloco direito`} onLoad={(event) => updateRatio(event.currentTarget)} loading="lazy" className="absolute right-0 top-0 h-full w-[200%] max-w-none" />
-      </div>
-    </div>
-  );
-}
-
 function Index() {
   const [mapsCarouselPaused, setMapsCarouselPaused] = useState(false);
   const mapsCarouselViewportRef = useRef<HTMLDivElement>(null);
@@ -606,7 +587,12 @@ function Index() {
                 <div className="mt-4 overflow-hidden rounded-lg border border-border/60 bg-secondary">
                   {(index === 0 || index === 3) && (
                     <div className="md:hidden">
-                      <MobileSplitImage src={item.image} alt={item.alt} />
+                      <img
+                        src={index === 0 ? essentialCraseRulesMobile : craseReviewTestMobile}
+                        alt={item.alt}
+                        loading="lazy"
+                        className="block h-auto w-full object-contain"
+                      />
                     </div>
                   )}
                   <img
