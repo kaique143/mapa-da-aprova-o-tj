@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, FileQuestion, FileText, Files, Gift, Landmark, Lock, Mail, Pause, Play, Scale, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, FileQuestion, FileText, Files, Gift, Landmark, Lock, Mail, Pause, Play, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
@@ -948,34 +948,37 @@ function Index() {
           ))}
         </div>
 
-        <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-6 shadow-sm sm:mt-8 sm:p-8">
-          <h3 className="text-center text-xl font-bold leading-tight tracking-tight text-navy sm:text-2xl">Um método completo de revisão</h3>
-          <div className="mt-7 flex flex-col items-stretch gap-2 md:flex-row md:items-center md:justify-between md:gap-0">
+        <div className="mt-6 rounded-[20px] border border-[#1E5147] bg-[#0B3830] p-4 shadow-sm sm:mt-8 sm:p-5">
+          <h3 className="text-center text-[22px] font-bold leading-tight tracking-tight text-white sm:text-2xl">Um método completo de revisão</h3>
+          <div className="mt-4 flex flex-col items-stretch gap-1 lg:flex-row lg:items-stretch lg:gap-1">
             {[
-              { icon: BookOpen, number: "01", title: "Revise", description: "Aprenda com os mapas mentais." },
-              { icon: FileQuestion, number: "02", title: "Pratique", description: "Resolva as questões." },
-              { icon: CircleCheck, number: "03", title: "Identifique seus erros", description: "Consulte o gabarito comentado." },
-              { icon: ArrowRight, number: "04", title: "Corrija", description: "Volte ao conteúdo que precisa dominar." },
+              { icon: BookOpen, number: "01", title: "Revise", description: "Aprenda com os mapas mentais.", iconBg: "#D9EBDD", iconColor: "#217647" },
+              { icon: FileQuestion, number: "02", title: "Pratique", description: "Coloque seus conhecimentos à prova.", iconBg: "#F7E9B9", iconColor: "#957013" },
+              { icon: SearchCheck, number: "03", title: "Identifique seus erros", description: "Entenda onde você está perdendo pontos.", iconBg: "#DFE9F3", iconColor: "#264C75" },
+              { icon: RefreshCw, number: "04", title: "Corrija e evolua", description: "Revise o conteúdo que ainda precisa dominar.", iconBg: "#D9EBDD", iconColor: "#217647" },
             ].map((step, index, steps) => {
               const Icon = step.icon;
               return (
                 <div key={step.number} className="contents">
-                  <article className="flex min-h-18 items-start gap-4 md:min-h-0 md:flex-1 md:flex-col md:items-center md:gap-3 md:text-center">
-                    <span className="mt-1 flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/10 bg-background text-primary md:mt-0">
-                      <Icon className="size-4" strokeWidth={1.8} />
+                  <article className="flex min-w-0 items-center gap-3 rounded-xl bg-[#FAFAF5] p-3 lg:flex-1 lg:gap-2.5">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-xl" style={{ backgroundColor: step.iconBg, color: step.iconColor }}>
+                      <Icon className="size-5" strokeWidth={1.9} />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-[11px] font-bold uppercase tracking-wide text-primary">{step.number}</p>
-                      <h4 className="text-base font-bold leading-snug text-navy">{step.title}</h4>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-[#957013]">ETAPA {step.number}</p>
+                      <h4 className="mt-0.5 text-base font-bold leading-snug text-[#101C2C]">{step.title}</h4>
+                      <p className="mt-1 text-sm leading-snug text-[#475569]">{step.description}</p>
                     </div>
                   </article>
                   {index < steps.length - 1 && (
-                    <ArrowRight aria-hidden="true" className="mx-auto my-2 size-4 rotate-90 text-primary/60 md:mx-3 md:my-0 md:rotate-0" />
+                    <ArrowRight aria-hidden="true" className="mx-auto size-4 rotate-90 text-[#E5BB46] lg:mx-0 lg:my-auto lg:rotate-0" />
                   )}
                 </div>
               );
             })}
+          </div>
+          <div className="mt-4 border-t border-[#F5D36C]/25 pt-3.5 text-center">
+            <p className="text-sm font-semibold text-[#F5D36C] sm:text-base">Cada erro mostra o que você precisa revisar.</p>
           </div>
         </div>
       </Section>
