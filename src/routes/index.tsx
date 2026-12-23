@@ -984,30 +984,27 @@ function Index() {
       <section id="oferta" className="bg-background px-4 py-12 sm:px-5 sm:py-16">
         <div className="mx-auto max-w-5xl">
           <div className="text-center"><span className="inline-block rounded-full bg-destructive px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-destructive-foreground">⚡ Oferta especial de lançamento</span></div>
-          <div className="mt-4"><H2>Escolha seu plano e comece sua preparação para os Tribunais de Justiça</H2></div>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">Estude no seu ritmo ou tenha acesso ao método completo de estudo, treino e revisão por apenas R$ 20 a mais.</p>
+          <div className="mt-4"><H2>Escolha como você quer se preparar para o TJ.</H2></div>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">Pagamento único, acesso imediato e garantia de 7 dias.</p>
 
-          <div id="cards-oferta" className="mt-8 grid min-w-0 items-stretch gap-5 lg:grid-cols-2">
-            <article className="order-2 flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
-              <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">PLANO BÁSICO</p>
-              <h3 className="mt-2 text-center text-xl font-extrabold text-navy">Mapa Essencial TJ</h3>
-              <p className="mt-2 text-center text-sm leading-relaxed text-muted-foreground">Para quem deseja estudar e revisar com mapas mentais prontos.</p>
-              <img src={basicPlanImage} alt="Materiais do Plano Básico Mapa da Aprovação TJ 2027" loading="lazy" decoding="async" className="mx-auto mt-5 block h-auto w-full object-contain" />
-              <div className="mt-4 rounded-xl border border-border bg-secondary p-4 text-center">
-                <p className="font-extrabold leading-none text-navy"><span className="text-4xl sm:text-5xl">R$ 27</span><span className="text-2xl sm:text-3xl">,00</span></p>
-                <p className="mt-2 text-xs text-muted-foreground">Pagamento único. Sem mensalidades.</p>
+          <div id="cards-oferta" className="mt-8 grid min-w-0 items-start gap-5 lg:grid-cols-2 lg:gap-6">
+            <article className="order-2 flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+              <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">PACOTE BÁSICO</p>
+              <h3 className="mt-2 text-center text-2xl font-extrabold text-navy">Pacote Básico</h3>
+              <p className="mt-1 text-center text-sm leading-relaxed text-muted-foreground">Para quem busca apenas o material de revisão.</p>
+              <img src={basicPlanImage} alt="Materiais do Pacote Básico Mapa da Aprovação TJ 2027" loading="lazy" decoding="async" className="mx-auto mt-3 block h-auto w-full object-contain" />
+              <div className="mt-3 rounded-xl border border-border bg-secondary p-4 text-center">
+                <p className="font-extrabold leading-none text-navy"><span className="text-5xl">R$ 27</span><span className="text-2xl">,00</span></p>
+                <p className="mt-2 text-xs text-muted-foreground">Pagamento único · Acesso vitalício</p>
               </div>
 
               <div className="mt-5">
-                <h4 className="text-xs font-extrabold uppercase tracking-wide text-navy">SEU MATERIAL DE ESTUDO</h4>
-                <ul className="mt-3 space-y-2.5 text-sm leading-snug sm:text-base">
+                <h4 className="text-xs font-extrabold uppercase tracking-wide text-navy">MATERIAL PRINCIPAL</h4>
+                <ul className="mt-3 space-y-3 text-sm leading-relaxed sm:text-base">
                   {[
-                    <><strong>+120 mapas mentais</strong> ilustrados</>,
-                    <>10 disciplinas principais e temas complementares</>,
-                    <>6 módulos de estudo organizados</>,
-                    <>Arquivos em PDF prontos para imprimir</>,
-                    <>Acesso pelo celular, tablet e computador</>,
-                    <><strong>Acesso vitalício</strong> ao material</>,
+                    <><strong>+120 mapas mentais.</strong></>,
+                    <>6 módulos de revisão.</>,
+                    <>Material digital e imprimível em A4.</>,
                   ].map((item, index) => (
                     <li key={index} className="flex items-start gap-2.5">
                       <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={3} />
@@ -1018,41 +1015,25 @@ function Index() {
               </div>
 
               <div className="mt-5 rounded-xl border border-border bg-secondary/60 p-4">
-                <h4 className="text-xs font-extrabold uppercase tracking-wide text-muted-foreground">DISPONÍVEIS APENAS NO PREMIUM</h4>
-                <ul className="mt-3 space-y-2.5">
+                <h4 className="text-xs font-extrabold uppercase tracking-wide text-muted-foreground">NÃO INCLUSOS NESTE PACOTE</h4>
+                <ul className="mt-3 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
                   {[
-                    "Caderno de Treino — 120 questões",
-                    "Simulado Tribunais — 80 questões",
-                    "Gabarito Comentado — 240 questões",
-                    "Roteiro de Revisão — 14 dias",
+                    "Caderno de Treino.",
+                    "Simulado TJ 2027.",
+                    "Gabarito Comentado.",
+                    "Roteiro de Revisão em 14 Dias.",
                   ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm leading-snug text-muted-foreground">
-                      <X aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-muted-foreground/70" />
-                      <span className="line-through decoration-muted-foreground/50">{item}</span>
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span aria-hidden="true" className="mt-[-2px] flex size-4 shrink-0 items-center justify-center text-lg leading-none text-muted-foreground">−</span>
+                      <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="mt-4 rounded-xl border border-border/70 bg-background p-4 text-center">
-                <p className="text-sm font-bold text-navy">Quer também praticar e corrigir seus erros?</p>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Por apenas R$ 20 a mais, o Plano Premium inclui os quatro bônus exclusivos.</p>
-                <a
-                  href="#cards-oferta"
-                  onClick={(event) => {
-                    event.preventDefault();
-                    document.querySelector("#cards-oferta article.order-1")?.scrollIntoView({ behavior: "smooth", block: "center" });
-                  }}
-                  className="mt-2 inline-block text-xs font-bold text-primary underline-offset-4 hover:underline"
-                >
-                  Conhecer o Plano Premium ↑
-                </a>
-              </div>
-
-              <div className="mt-auto pt-5">
-                <a href={CHECKOUT_BASICO} className="block w-full whitespace-nowrap rounded-xl border border-primary bg-background px-2 py-4 text-center text-xs font-bold uppercase tracking-wide text-primary transition-colors hover:bg-primary/5 sm:px-4 sm:text-sm">QUERO APENAS OS MAPAS MENTAIS</a>
-                <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"><Lock className="size-3.5 shrink-0 text-primary" />Compra segura <span aria-hidden="true">•</span><Zap className="size-3.5 shrink-0 text-primary" />Acesso imediato</p>
-                <p className="mt-2 text-center text-xs text-muted-foreground">Garantia incondicional de 7 dias.</p>
+              <div className="mt-5">
+                <a href={CHECKOUT_BASICO} className="flex min-h-[52px] w-full items-center justify-center rounded-xl border border-primary bg-background px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-primary transition-colors hover:bg-primary/5">QUERO O PACOTE BÁSICO</a>
+                <p className="mt-3 text-center text-xs text-muted-foreground">Compra segura · Garantia de 7 dias</p>
               </div>
             </article>
 
