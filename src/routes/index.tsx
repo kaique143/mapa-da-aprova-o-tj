@@ -1180,18 +1180,79 @@ function Index() {
       </Section>
 
       {/* 13 */}
-      <Section>
-        <H2>Três passos para começar a estudar</H2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-3">
-          {[["Garanta seu acesso", "Realize um pagamento único por Pix ou cartão."], ["Receba no seu e-mail", "Receba o acesso aos mapas mentais e aos quatro bônus digitais."], ["Abra e comece a estudar", "No celular, no computador ou com os mapas impressos. Siga o roteiro ou revise as disciplinas em que tem mais dificuldade."]].map(([t, d], i) => (
-            <div key={t} className="rounded-xl bg-card p-5 text-center shadow-(--shadow-card)">
-              <span className="mx-auto flex size-10 items-center justify-center rounded-full bg-accent font-extrabold">{i + 1}</span>
-              <h3 className="mt-3 font-bold">{t}</h3><p className="mt-1 text-sm text-muted-foreground">{d}</p>
-            </div>
-          ))}
+      <section className="bg-secondary px-4 py-10 sm:px-5 sm:py-14">
+        <div className="mx-auto max-w-5xl">
+          <h2 className="mx-auto max-w-3xl text-balance text-center text-[26px] font-bold leading-tight text-navy sm:text-3xl">
+            Em poucos minutos, você já pode <span className="text-primary">começar a estudar.</span>
+          </h2>
+
+          <div className="mt-6 grid grid-cols-1 gap-2 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-3">
+            {[
+              {
+                number: "01",
+                title: "Escolha seu pacote",
+                description: "Realize o pagamento por Pix ou cartão, em ambiente seguro.",
+                icon: CreditCard,
+                iconBg: "#E4EFE5",
+                iconColor: "#217647",
+              },
+              {
+                number: "02",
+                title: "Receba seu acesso",
+                description: "Após a confirmação do pagamento, receba o acesso aos materiais diretamente no seu e-mail.",
+                icon: Mail,
+                iconBg: "#F8EDD0",
+                iconColor: "#98721B",
+              },
+              {
+                number: "03",
+                title: "Comece sua revisão",
+                description: "Abra seus mapas pelo celular, computador ou imprima em A4. Estude no seu ritmo.",
+                icon: BookOpen,
+                iconBg: "#E4EFE5",
+                iconColor: "#217647",
+              },
+            ].map((step, index, steps) => {
+              const Icon = step.icon;
+              return (
+                <div key={step.number} className="contents">
+                  <article className="flex min-w-0 items-start gap-3 rounded-2xl border border-border/70 bg-card p-4 shadow-sm">
+                    <span
+                      className="flex size-11 shrink-0 items-center justify-center rounded-xl"
+                      style={{ backgroundColor: step.iconBg, color: step.iconColor }}
+                    >
+                      <Icon aria-hidden="true" className="size-5" strokeWidth={1.9} />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-primary">PASSO {step.number}</p>
+                      <h3 className="mt-1 text-base font-bold leading-snug text-navy sm:text-lg">{step.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+                    </div>
+                  </article>
+                  {index < steps.length - 1 && (
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="mx-auto my-0.5 size-4 rotate-90 text-[#E5BB46] lg:mx-0 lg:my-0 lg:rotate-0"
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-6">
+            <Cta href="#cards-oferta">
+              <span className="flex min-h-[52px] items-center justify-center gap-2">
+                QUERO COMEÇAR MINHA PREPARAÇÃO
+                <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+              </span>
+            </Cta>
+          </div>
+          <p className="mt-3 text-center text-xs font-medium text-muted-foreground sm:text-sm">
+            Acesso vitalício · Pagamento único · 100% digital
+          </p>
         </div>
-        <div className="mt-8"><Cta>Quero começar minha preparação →</Cta></div>
-      </Section>
+      </section>
 
       {/* 14 */}
       <Section tone="bg-card">
