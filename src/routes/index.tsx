@@ -620,36 +620,38 @@ function Index() {
       </Section>
 
       {/* 05 */}
-      <Section>
-        <div className="text-center"><Pill dark>E na vida real?</Pill></div>
-        <div className="mt-4"><H2>O material do jeito que você vai usar</H2></div>
-        <p className="mt-3 text-center text-sm text-muted-foreground">Na rotina de quem trabalha, faz faculdade, cuida da família e estuda no tempo que sobra.</p>
-        <div className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de formas de estudar">
-          <div className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max">
-            {[0, 1].map((copy) => (
-              <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-3 pr-3">
-                {[
-                  [officeStudy, "Revisão pelo tablet no escritório", "Estudante revisando mapas mentais no tablet"],
-                  [printedReview, "Mapa impresso com marca-texto", "Estudante destacando informações em um mapa impresso"],
-                  [mobileStudy, "Estudo pelo celular no trajeto", "Estudante consultando um mapa mental no celular"],
-                  [libraryStudy, "Estudo e prática na biblioteca", "Estudante resolvendo questões em uma biblioteca"],
-                  [notebookStudy, "Revisão no notebook em casa", "Estudante estudando pelo notebook"],
-                  [nightReview, "Mapa impresso para revisar à noite", "Estudante revisando um mapa mental impresso à noite"],
-                ].map(([src, caption, alt]) => (
-                  <figure key={caption} className="w-[min(62vw,240px)] shrink-0 snap-start overflow-hidden rounded-xl border border-border/70 bg-card shadow-(--shadow-card)">
-                    <img src={src} alt={alt} loading="lazy" className="aspect-[4/5] w-full object-cover" width={640} height={800} />
-                    <figcaption className="px-3 py-2 text-center text-xs font-semibold text-muted-foreground">{caption}</figcaption>
-                  </figure>
-                ))}
-              </div>
+      <section className="bg-background px-4 py-12 sm:px-5 sm:py-16">
+        <div className="mx-auto max-w-6xl">
+          <h2 className="mx-auto max-w-3xl text-balance text-center text-2xl font-bold leading-tight text-navy sm:text-3xl">
+            Sua rotina é corrida. <span className="text-primary">Seus estudos não precisam parar por isso.</span>
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
+            No intervalo do trabalho, no caminho para casa ou depois do expediente. Aproveite o tempo que você tem para avançar na sua preparação.
+          </p>
+
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+            {[
+              [mobileStudy, "No celular", "Revise nos pequenos intervalos do dia.", "Estudante consultando um mapa mental no celular durante o trajeto"],
+              [notebookStudy, "No computador", "Retome seus estudos depois do expediente.", "Estudante estudando pelo notebook em casa"],
+              [printedReview, "No papel", "Imprima, destaque e faça suas anotações.", "Estudante destacando informações em um mapa impresso"],
+            ].map(([src, title, description, alt]) => (
+              <article key={title} className="min-w-0 overflow-hidden rounded-xl border border-border/70 bg-card shadow-(--shadow-card)">
+                <img src={src} alt={alt} loading="lazy" className="aspect-video w-full object-cover" width={640} height={360} />
+                <div className="p-4 sm:p-5">
+                  <h3 className="text-base font-bold text-navy sm:text-lg">{title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+                </div>
+              </article>
             ))}
           </div>
-        </div>
 
-        <p className="mt-6 text-center text-sm font-semibold">Estude onde estiver. Revise quando puder. Aproveite melhor cada hora disponível.</p>
-        <p className="mt-1 text-center text-[11px] text-muted-foreground">Cenas ilustrativas.</p>
-        <div className="mt-6"><Cta>Quero o pacote completo →</Cta></div>
-      </Section>
+          <p className="mt-2 text-center text-[11px] text-muted-foreground">Cenas ilustrativas.</p>
+          <p className="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-navy sm:text-lg">
+            Mesmo quando sobra pouco tempo, você pode dar <strong className="text-primary">mais um passo em direção à sua vaga.</strong>
+          </p>
+          <div className="mt-5"><Cta href="#cards-oferta">QUERO COMEÇAR MINHA PREPARAÇÃO →</Cta></div>
+        </div>
+      </section>
 
 
 
