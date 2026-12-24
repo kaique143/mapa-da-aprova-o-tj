@@ -950,11 +950,11 @@ function Index() {
               "05": ["101", "098", "106", "107", "110"],
               "06": ["116", "118", "Lei Maria da Penha", "121", "122"],
             };
-            const previewTopics = previewSelections[m.n].map((selection) =>
-              /^\\d{3}$/.test(selection)
-                ? m.s.find((item) => item.startsWith(`${selection} —`))
-                : selection,
-            ).filter((item): item is string => item !== undefined);
+            const previewTopics = previewSelections[m.n].map((selection) => {
+              if (!/^\d{3}$/.test(selection)) return selection;
+              const map = m.s.find((item) => item.startsWith(`${selection} —`));
+              return map?.split(" — ").slice(1).join(" — ");
+            }).filter((item): item is string => item !== undefined);
 
             return (
               <AccordionItem
@@ -976,15 +976,12 @@ function Index() {
                   <div className="border-t border-border/60 pb-5 pt-4">
                     <p className="text-sm font-semibold text-navy sm:text-base">Alguns dos temas que você encontrará:</p>
                     <ul className="mt-3 space-y-2.5">
-                      {previewTopics.map((item) => {
-                        const [number, ...title] = item.includes(" — ") ? item.split(" — ") : ["", item];
-                        return (
-                          <li key={number} className="flex items-start gap-2.5 text-sm leading-relaxed sm:text-base">
-                            <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={2.5} />
-                            <span className="min-w-0 text-foreground">{title.join(" — ")}</span>
-                          </li>
-                        );
-                      })}
+                      {previewTopics.map((topic) => (
+                        <li key={topic} className="flex items-start gap-2.5 text-sm leading-relaxed sm:text-base">
+                          <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={2.5} />
+                          <span className="min-w-0 text-foreground">{topic}</span>
+                        </li>
+                      ))}
                     </ul>
                     <button
                       type="button"
