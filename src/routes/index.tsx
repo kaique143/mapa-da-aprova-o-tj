@@ -722,7 +722,7 @@ function Index() {
               </Button>
             </div>
             <div
-              className="mt-2 flex min-h-0 flex-1 items-center justify-center overflow-auto overscroll-contain"
+              className={`mt-2 flex min-h-0 flex-1 overflow-auto overscroll-contain ${zoom > 1 ? "items-start justify-start" : "items-center justify-center"}`}
               style={{ touchAction: "none" }}
               onPointerDown={handleViewerPointerDown}
               onPointerMove={handleViewerPointerMove}
@@ -742,11 +742,11 @@ function Index() {
                 width={1819}
                 height={2573}
                 draggable={false}
-                className="h-auto max-w-full select-none object-contain"
+                className="h-auto shrink-0 select-none object-contain"
                 style={{
-                  maxHeight: "calc(100dvh - 150px)",
-                  transform: `scale(${zoom})`,
-                  transformOrigin: "center center",
+                  width: zoom > 1 ? `${zoom * 100}%` : "auto",
+                  maxWidth: zoom > 1 ? "none" : "100%",
+                  maxHeight: zoom > 1 ? "none" : "calc(100dvh - 150px)",
                 }}
               />
             </div>
