@@ -664,8 +664,8 @@ function Index() {
                       alt={m.t}
                       loading="lazy"
                       decoding="async"
-                      width={1000}
-                      height={1414}
+                      width={1819}
+                      height={2573}
                       className="block aspect-[210/297] h-auto w-full object-contain"
                     />
                   </Button>
@@ -739,8 +739,8 @@ function Index() {
                 alt={maps[activeMapIndex].t}
                 loading="eager"
                 decoding="async"
-                width={1000}
-                height={1414}
+                width={1819}
+                height={2573}
                 draggable={false}
                 className="h-auto max-w-full select-none object-contain"
                 style={{
