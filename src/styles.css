@@ -176,14 +176,12 @@
   animation: maps-carousel-scroll 34s linear infinite;
 }
 
-@media (max-width: 1023px) {
-  .maps-carousel-viewport {
-    scrollbar-width: none;
-  }
+.maps-carousel-viewport {
+  scrollbar-width: none;
+}
 
-  .maps-carousel-viewport::-webkit-scrollbar {
-    display: none;
-  }
+.maps-carousel-viewport::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

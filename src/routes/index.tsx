@@ -422,6 +422,16 @@ function Index() {
   const [showAllMaps, setShowAllMaps] = useState(false);
   const mapsCarouselViewportRef = useRef<HTMLDivElement>(null);
   const mapsCarouselTrackRef = useRef<HTMLDivElement>(null);
+  const mapsCarouselDragRef = useRef<{
+    pointerId: number;
+    startX: number;
+    startTime: number;
+    duration: number;
+    startScrollLeft: number;
+    wasPaused: boolean;
+    moved: boolean;
+  } | null>(null);
+  const suppressMapClickRef = useRef(false);
   const mapViewerTriggerRef = useRef<HTMLButtonElement | null>(null);
   const mapViewerScrollPositionRef = useRef(0);
   const mapViewerPreviousPauseRef = useRef(false);
@@ -661,13 +671,60 @@ function Index() {
         <p className="mt-3 text-center text-sm text-muted-foreground">Conteúdos organizados para facilitar a compreensão, a memorização e a revisão.</p>
         <div
           ref={mapsCarouselViewportRef}
-          className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain max-lg:px-0 snap-x snap-mandatory touch-pan-x lg:overflow-hidden lg:px-4"
+          className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain max-lg:px-0 snap-x snap-mandatory touch-pan-y lg:overflow-x-auto lg:overflow-y-hidden lg:px-4"
           tabIndex={0}
           role="region"
           aria-label="Carrossel de sete mapas mentais"
-          onMouseEnter={() => setMapsCarouselPaused(true)}
-          onPointerDown={() => setMapsCarouselPaused(true)}
-          onFocusCapture={() => setMapsCarouselPaused(true)}
+          onPointerDown={(event) => {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            const animation = mapsCarouselTrackRef.current?.getAnimations()[0];
+            const duration = Number(animation?.effect?.getComputedTiming().duration);
+            const hasAnimation = Boolean(animation?.effect && Number.isFinite(duration) && duration > 0);
+            suppressMapClickRef.current = false;
+            mapsCarouselDragRef.current = {
+              pointerId: event.pointerId,
+              startX: event.clientX,
+              startTime: Number(animation?.currentTime ?? 0),
+              duration: hasAnimation ? duration : 0,
+              startScrollLeft: event.currentTarget.scrollLeft,
+              wasPaused: mapsCarouselPaused || prefersReducedMotion || !hasAnimation || animation?.playState === "paused",
+              moved: false,
+            };
+            event.currentTarget.setPointerCapture(event.pointerId);
+          }}
+          onPointerMove={(event) => {
+            const drag = mapsCarouselDragRef.current;
+            if (!drag || drag.pointerId !== event.pointerId) return;
+            const delta = event.clientX - drag.startX;
+            if (Math.abs(delta) > 4) {
+              drag.moved = true;
+              event.preventDefault();
+              const animation = mapsCarouselTrackRef.current?.getAnimations()[0];
+              if (animation?.effect && drag.duration > 0) {
+                if (!drag.wasPaused) animation.pause();
+                const cycleWidth = Math.max(1, (mapsCarouselTrackRef.current?.scrollWidth ?? 0) / 2);
+                const nextTime = drag.startTime - delta * drag.duration / cycleWidth;
+                animation.currentTime = nextTime;
+                const position = ((nextTime % drag.duration) + drag.duration) % drag.duration;
+                setCarouselMapIndex(Math.floor(position / drag.duration * maps.length) % maps.length);
+              } else {
+                event.currentTarget.scrollLeft = drag.startScrollLeft - delta;
+              }
+            }
+          }}
+          onPointerUp={(event) => {
+            const drag = mapsCarouselDragRef.current;
+            if (!drag || drag.pointerId !== event.pointerId) return;
+            suppressMapClickRef.current = drag.moved;
+            if (!drag.wasPaused) mapsCarouselTrackRef.current?.getAnimations()[0]?.play();
+            mapsCarouselDragRef.current = null;
+          }}
+          onPointerCancel={(event) => {
+            const drag = mapsCarouselDragRef.current;
+            if (!drag || drag.pointerId !== event.pointerId) return;
+            if (!drag.wasPaused) mapsCarouselTrackRef.current?.getAnimations()[0]?.play();
+            mapsCarouselDragRef.current = null;
+          }}
           onScroll={(event) => {
             const step = event.currentTarget.clientWidth + 16;
             if (step > 16) {
@@ -689,7 +746,13 @@ function Index() {
                     variant="ghost"
                     tabIndex={copy === 1 ? -1 : 0}
                     aria-label={`Ampliar ${m.t}`}
-                    onClick={(event) => openMapViewer(index, event.currentTarget)}
+                    onClick={(event) => {
+                      if (suppressMapClickRef.current) {
+                        suppressMapClickRef.current = false;
+                        return;
+                      }
+                      openMapViewer(index, event.currentTarget);
+                    }}
                     className="h-auto w-[min(80vw,340px)] max-lg:w-[calc(100vw-2rem)] shrink-0 snap-center overflow-hidden rounded-xl border border-border/70 bg-card p-0 shadow-(--shadow-card) hover:bg-card focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <img
