@@ -1198,7 +1198,7 @@ function Index() {
                 src={bonus.image}
                 alt={bonus.title}
                 loading="lazy"
-                className="block aspect-[16/10] w-full bg-background object-contain"
+                className={`block aspect-[16/10] w-full bg-background object-contain ${bonus.n === "01" ? "mix-blend-multiply" : ""}`}
                 width={1024}
                 height={640}
               />
