@@ -1022,7 +1022,7 @@ function Index() {
               "03": ["044", "046", "054", "063", "070"],
               "04": ["079", "081", "Atos e prazos processuais", "087", "093"],
               "05": ["101", "098", "106", "107", "110"],
-              "06": ["116", "118", "Lei Maria da Penha", "121", "122"],
+              "06": ["116", "118", "119", "121", "125"],
             };
             const previewTopics = previewSelections[m.n].map((selection) => {
               if (!/^\d{3}$/.test(selection)) return selection;
