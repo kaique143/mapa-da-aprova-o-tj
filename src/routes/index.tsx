@@ -413,7 +413,7 @@ const disciplineGroups: Record<string, { name: string; start: number; count: num
 };
 
 function Index() {
-  const [mapsCarouselPaused, setMapsCarouselPaused] = useState(true);
+  const [mapsCarouselPaused, setMapsCarouselPaused] = useState(false);
   const [carouselMapIndex, setCarouselMapIndex] = useState(0);
   const [activeMapIndex, setActiveMapIndex] = useState<number | null>(null);
   const [zoom, setZoom] = useState(1);
@@ -671,7 +671,7 @@ function Index() {
             style={{ animationPlayState: mapsCarouselPaused || prefersReducedMotion ? "paused" : "running" }}
           >
             {[0, 1].map((copy) => (
-              <div key={copy} aria-hidden={copy === 1} className={`shrink-0 gap-4 pr-4 ${copy === 1 ? "hidden lg:flex" : "flex"}`}>
+              <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
                 {maps.map((m, index) => (
                   <Button
                     key={`${copy}-${index}`}

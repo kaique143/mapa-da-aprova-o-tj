@@ -177,10 +177,6 @@
 }
 
 @media (max-width: 1023px) {
-  .maps-carousel-track {
-    animation: none;
-  }
-
   .maps-carousel-viewport {
     scrollbar-width: none;
   }
