@@ -31,7 +31,7 @@ import notebookStudy from "@/assets/uploads/44554.png";
 import nightReview from "@/assets/uploads/38477.png";
 import trainingBonusImage from "@/assets/uploads/38931.png";
 import simulationBonusImage from "@/assets/uploads/38933.png";
-import gabaritoBonusImage from "@/assets/uploads/38934.png";
+import gabaritoBonusImage from "@/assets/uploads/44851.webp";
 import reviewPlanBonusImage from "@/assets/uploads/38936.png";
 
 
@@ -1110,7 +1110,7 @@ function Index() {
                   {[
                     ["01", "Caderno de Treino — 120 questões", "Pratique os conteúdos dos mapas e identifique os assuntos que ainda precisa dominar."],
                     ["02", "Simulado Tribunais — 80 questões", "Teste sua preparação e descubra quais matérias precisam de mais atenção."],
-                    ["03", "Gabarito Comentado — 240 questões", "Entenda seus erros e saiba exatamente qual conteúdo precisa revisar."],
+                    ["03", "Gabarito Comentado — 200 questões", "Entenda seus erros e saiba exatamente qual conteúdo precisa revisar."],
                     ["04", "Roteiro de Revisão — 14 dias", "Tenha uma rotina de revisão organizada, sem perder tempo decidindo o que estudar."],
                   ].map(([number, title, description]) => (
                     <li key={number} className="flex gap-3 py-3 first:pt-1 last:pb-1">
