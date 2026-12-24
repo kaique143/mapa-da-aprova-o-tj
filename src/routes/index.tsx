@@ -1,11 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, CreditCard, FileQuestion, FileText, Files, Gift, Infinity, Landmark, Lock, Mail, Minus, Pause, Play, Plus, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, CircleCheck, ClipboardX, Clock, CreditCard, FileQuestion, FileText, Files, Gift, Infinity, Landmark, Lock, Mail, Minus, Pause, Play, Plus, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import hero from "@/assets/hero.jpg.asset.json";
+
 import heroProduct from "@/assets/uploads/44060.webp";
 import preparationBundle from "@/assets/uploads/38746.png";
 import basicPlanImage from "@/assets/uploads/39026.png";
@@ -23,12 +23,12 @@ import map046 from "@/assets/uploads/44857.webp";
 import map063 from "@/assets/uploads/44853.webp";
 import map085 from "@/assets/uploads/44855.webp";
 import penalCrimesMap from "@/assets/uploads/44858.webp";
-import officeStudy from "@/assets/uploads/38472.png";
+
 import printedReview from "@/assets/uploads/44555.png";
 import mobileStudy from "@/assets/uploads/44553.png";
-import libraryStudy from "@/assets/uploads/38475.png";
+
 import notebookStudy from "@/assets/uploads/44554.png";
-import nightReview from "@/assets/uploads/38477.png";
+
 import trainingBonusImage from "@/assets/uploads/38931.png";
 import simulationBonusImage from "@/assets/uploads/38933.png";
 import gabaritoBonusImage from "@/assets/uploads/44851.webp";
