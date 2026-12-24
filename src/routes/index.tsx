@@ -10,18 +10,18 @@ import heroProduct from "@/assets/uploads/44060.webp";
 import preparationBundle from "@/assets/uploads/38746.png";
 import basicPlanImage from "@/assets/uploads/39026.png";
 import premiumPlanImage from "@/assets/uploads/39017.png";
-import craseMap from "@/assets/uploads/38454.png";
+import map001 from "@/assets/uploads/44856.webp";
 import essentialCraseRules from "@/assets/uploads/44093.webp";
 import essentialCraseRulesMobile from "@/assets/uploads/44542.webp";
 import practicalCraseExample from "@/assets/uploads/44094.webp";
 import craseExamTrap from "@/assets/uploads/44095.webp";
 import craseReviewTest from "@/assets/uploads/44096.webp";
 import craseReviewTestMobile from "@/assets/uploads/44543.webp";
-import deadlinesMap from "@/assets/uploads/38455.png";
-import crimesMap from "@/assets/uploads/38456.png";
-import prescriptionMap from "@/assets/uploads/38457.png";
-import securityMap from "@/assets/uploads/38458.png";
-import remediesMap from "@/assets/uploads/38459.png";
+import map017 from "@/assets/uploads/44854.webp";
+import map023 from "@/assets/uploads/44852.webp";
+import map046 from "@/assets/uploads/44857.webp";
+import map063 from "@/assets/uploads/44853.webp";
+import map085 from "@/assets/uploads/44855.webp";
 import penalCrimesMap from "@/assets/uploads/44087.webp";
 import officeStudy from "@/assets/uploads/38472.png";
 import printedReview from "@/assets/uploads/44555.png";
@@ -153,12 +153,12 @@ function LaunchBanner() {
 }
 
 const maps = [
-  { t: "Crase", img: craseMap },
-  { t: "Prazos processuais", img: deadlinesMap },
-  { t: "Crimes contra a Administração Pública", img: crimesMap },
-  { t: "Prescrição e decadência", img: prescriptionMap },
-  { t: "Segurança da informação", img: securityMap },
-  { t: "Remédios constitucionais", img: remediesMap },
+  { t: "Mapa 001 — Interpretação de textos", img: map001 },
+  { t: "Mapa 017 — Crase", img: map017 },
+  { t: "Mapa 023 — Negação de proposições", img: map023 },
+  { t: "Mapa 046 — Remédios constitucionais", img: map046 },
+  { t: "Mapa 063 — Elementos e atributos dos atos administrativos", img: map063 },
+  { t: "Mapa 085 — Atos e prazos processuais", img: map085 },
   { t: "Mapa 105 — Crimes contra a Administração · Direito Penal", img: penalCrimesMap },
 ];
 const modules = [
@@ -414,10 +414,117 @@ const disciplineGroups: Record<string, { name: string; start: number; count: num
 
 function Index() {
   const [mapsCarouselPaused, setMapsCarouselPaused] = useState(false);
+  const [activeMapIndex, setActiveMapIndex] = useState<number | null>(null);
+  const [zoom, setZoom] = useState(1);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [openModule, setOpenModule] = useState("");
   const [showAllMaps, setShowAllMaps] = useState(false);
   const mapsCarouselViewportRef = useRef<HTMLDivElement>(null);
   const mapsCarouselTrackRef = useRef<HTMLDivElement>(null);
+  const mapViewerTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const mapViewerScrollPositionRef = useRef(0);
+  const mapViewerPreviousPauseRef = useRef(false);
+  const mapViewerPointersRef = useRef(new Map<number, { x: number; y: number }>());
+  const mapViewerPinchDistanceRef = useRef<number | null>(null);
+  const isMapViewerOpen = activeMapIndex !== null;
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches);
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (!isMapViewerOpen) return;
+
+    const body = document.body;
+    const previousBodyStyles = {
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+      overflow: body.style.overflow,
+    };
+    mapViewerScrollPositionRef.current = window.scrollY;
+    body.style.position = "fixed";
+    body.style.top = `-${mapViewerScrollPositionRef.current}px`;
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveMapIndex(null);
+      } else if (event.key === "ArrowRight") {
+        setActiveMapIndex((index) => index === null ? null : (index + 1) % maps.length);
+        setZoom(1);
+      } else if (event.key === "ArrowLeft") {
+        setActiveMapIndex((index) => index === null ? null : (index - 1 + maps.length) % maps.length);
+        setZoom(1);
+      } else if (event.key === "+" || event.key === "=") {
+        setZoom((current) => Math.min(4, current + 0.5));
+      } else if (event.key === "-") {
+        setZoom((current) => Math.max(1, current - 0.5));
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      body.style.position = previousBodyStyles.position;
+      body.style.top = previousBodyStyles.top;
+      body.style.width = previousBodyStyles.width;
+      body.style.overflow = previousBodyStyles.overflow;
+      window.scrollTo(0, mapViewerScrollPositionRef.current);
+      setMapsCarouselPaused(mapViewerPreviousPauseRef.current);
+      window.requestAnimationFrame(() => {
+        const trigger = mapViewerTriggerRef.current;
+        if (trigger?.closest('[aria-hidden="true"]')) {
+          mapsCarouselViewportRef.current?.focus();
+        } else {
+          trigger?.focus();
+        }
+      });
+    };
+  }, [isMapViewerOpen]);
+
+  function openMapViewer(index: number, trigger: HTMLButtonElement) {
+    mapViewerPreviousPauseRef.current = mapsCarouselPaused;
+    mapViewerTriggerRef.current = trigger;
+    mapViewerPointersRef.current.clear();
+    mapViewerPinchDistanceRef.current = null;
+    setZoom(1);
+    setMapsCarouselPaused(true);
+    setActiveMapIndex(index);
+  }
+
+  function handleViewerPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "touch") return;
+    mapViewerPointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (mapViewerPointersRef.current.size === 2) {
+      const [first, second] = Array.from(mapViewerPointersRef.current.values());
+      mapViewerPinchDistanceRef.current = Math.hypot(first.x - second.x, first.y - second.y);
+    }
+  }
+
+  function handleViewerPointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType !== "touch" || !mapViewerPointersRef.current.has(event.pointerId)) return;
+    mapViewerPointersRef.current.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (mapViewerPointersRef.current.size < 2) return;
+
+    const [first, second] = Array.from(mapViewerPointersRef.current.values());
+    const distance = Math.hypot(first.x - second.x, first.y - second.y);
+    const previousDistance = mapViewerPinchDistanceRef.current;
+    if (previousDistance && distance > 0) {
+      setZoom((current) => Math.max(1, Math.min(4, current * distance / previousDistance)));
+    }
+    mapViewerPinchDistanceRef.current = distance;
+  }
+
+  function handleViewerPointerEnd(event: React.PointerEvent<HTMLDivElement>) {
+    mapViewerPointersRef.current.delete(event.pointerId);
+    if (mapViewerPointersRef.current.size < 2) mapViewerPinchDistanceRef.current = null;
+  }
 
   function moveMapsCarousel(direction: number) {
     const animation = mapsCarouselTrackRef.current?.getAnimations()[0];
@@ -525,31 +632,126 @@ function Index() {
       <Section tone="bg-secondary" id="mapas-mentais">
         <H2>Veja alguns dos +120 mapas mentais que você vai receber</H2>
         <p className="mt-3 text-center text-sm text-muted-foreground">Conteúdos organizados para facilitar a compreensão, a memorização e a revisão.</p>
-        <div ref={mapsCarouselViewportRef} className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory touch-pan-x lg:overflow-hidden" tabIndex={0} role="region" aria-label="Carrossel de mapas mentais">
-          <div ref={mapsCarouselTrackRef} className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max" style={{ animationPlayState: mapsCarouselPaused ? "paused" : "running" }}>
+        <div
+          ref={mapsCarouselViewportRef}
+          className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 snap-x snap-mandatory touch-pan-x lg:overflow-hidden"
+          tabIndex={0}
+          role="region"
+          aria-label="Carrossel de sete mapas mentais"
+          onMouseEnter={() => setMapsCarouselPaused(true)}
+          onPointerDown={() => setMapsCarouselPaused(true)}
+          onFocusCapture={() => setMapsCarouselPaused(true)}
+        >
+          <div
+            ref={mapsCarouselTrackRef}
+            className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max"
+            style={{ animationPlayState: mapsCarouselPaused || prefersReducedMotion ? "paused" : "running" }}
+          >
             {[0, 1].map((copy) => (
               <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
                 {maps.map((m, index) => (
-                  <figure key={`${copy}-${index}`} className="w-[min(76vw,340px)] shrink-0 snap-start overflow-hidden rounded-2xl border border-border/70 bg-card shadow-(--shadow-card) transition-shadow duration-300 hover:shadow-xl">
-                    <img src={m.img} alt={`Mapa mental: ${m.t}`} loading="lazy" className="block h-auto w-full object-contain" />
-                  </figure>
+                  <Button
+                    key={`${copy}-${index}`}
+                    type="button"
+                    variant="ghost"
+                    tabIndex={copy === 1 ? -1 : 0}
+                    aria-label={`Ampliar ${m.t}`}
+                    onClick={(event) => openMapViewer(index, event.currentTarget)}
+                    className="h-auto w-[min(80vw,340px)] shrink-0 snap-center overflow-hidden rounded-xl border border-border/70 bg-card p-0 shadow-(--shadow-card) hover:bg-card focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    <img
+                      src={m.img}
+                      alt={m.t}
+                      loading="lazy"
+                      decoding="async"
+                      width={1000}
+                      height={1414}
+                      className="block aspect-[210/297] h-auto w-full object-contain"
+                    />
+                  </Button>
                 ))}
               </div>
             ))}
           </div>
         </div>
-        <div className="mt-5 flex items-center justify-center gap-5">
-          <Button type="button" variant="ghost" size="icon" aria-label="Voltar um mapa" onClick={() => moveMapsCarousel(-1)} className="size-10 rounded-full bg-background text-primary shadow-md hover:bg-card">
+        <div className="mt-5 flex items-center justify-center gap-3">
+          <Button type="button" variant="ghost" size="icon" aria-label="Voltar um mapa" onClick={() => moveMapsCarousel(-1)} className="size-11 rounded-full bg-background text-primary shadow-md hover:bg-card">
             <ArrowLeft className="size-4" />
           </Button>
-          <Button type="button" variant="ghost" aria-pressed={mapsCarouselPaused} onClick={() => setMapsCarouselPaused((paused) => !paused)} className="min-w-16 text-sm font-semibold text-primary hover:bg-transparent">
+          <Button type="button" variant="ghost" aria-pressed={mapsCarouselPaused} onClick={() => setMapsCarouselPaused((paused) => !paused)} className="min-h-11 min-w-16 text-sm font-semibold text-primary hover:bg-transparent">
             {mapsCarouselPaused ? <><Play className="mr-1.5 size-4" />Continuar</> : <><Pause className="mr-1.5 size-4" />Pausar</>}
           </Button>
-          <Button type="button" variant="ghost" size="icon" aria-label="Avançar um mapa" onClick={() => moveMapsCarousel(1)} className="size-10 rounded-full bg-background text-primary shadow-md hover:bg-card">
+          <Button type="button" variant="ghost" size="icon" aria-label="Avançar um mapa" onClick={() => moveMapsCarousel(1)} className="size-11 rounded-full bg-background text-primary shadow-md hover:bg-card">
             <ArrowRight className="size-4" />
           </Button>
         </div>
         <p className="mt-2 text-center text-xs font-medium text-muted-foreground">7 mapas mentais no carrossel</p>
+        <p className="mt-2 text-center text-xs text-muted-foreground">Toque em um mapa para ampliar e explorar o conteúdo.</p>
+
+        {activeMapIndex !== null && (
+          <div
+            className="fixed inset-0 z-[100] flex h-[100dvh] flex-col bg-black/95 px-3 py-3 text-white sm:px-6 sm:py-5"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Visualização ampliada: ${maps[activeMapIndex].t}`}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) setActiveMapIndex(null);
+            }}
+          >
+            <div className="flex shrink-0 items-center justify-between gap-3">
+              <p className="min-w-0 truncate text-sm font-semibold sm:text-base">{maps[activeMapIndex].t}</p>
+              <Button type="button" variant="ghost" size="icon" autoFocus aria-label="Fechar visualização" onClick={() => setActiveMapIndex(null)} className="size-11 shrink-0 rounded-full text-white hover:bg-white/15 hover:text-white">
+                <X className="size-5" />
+              </Button>
+            </div>
+            <div className="mt-2 flex shrink-0 items-center justify-center gap-2">
+              <Button type="button" variant="ghost" size="icon" aria-label="Mapa anterior" onClick={() => { setActiveMapIndex((index) => index === null ? null : (index - 1 + maps.length) % maps.length); setZoom(1); }} className="size-11 rounded-full text-white hover:bg-white/15 hover:text-white">
+                <ArrowLeft className="size-5" />
+              </Button>
+              <span className="min-w-14 text-center text-xs tabular-nums text-white/75">{activeMapIndex + 1} / {maps.length}</span>
+              <Button type="button" variant="ghost" size="icon" aria-label="Próximo mapa" onClick={() => { setActiveMapIndex((index) => index === null ? null : (index + 1) % maps.length); setZoom(1); }} className="size-11 rounded-full text-white hover:bg-white/15 hover:text-white">
+                <ArrowRight className="size-5" />
+              </Button>
+              <span className="mx-1 h-6 w-px bg-white/20" aria-hidden="true" />
+              <Button type="button" variant="ghost" size="icon" aria-label="Diminuir zoom" disabled={zoom <= 1} onClick={() => setZoom((current) => Math.max(1, current - 0.5))} className="size-11 rounded-full text-white hover:bg-white/15 hover:text-white">
+                <Minus className="size-5" />
+              </Button>
+              <span className="min-w-10 text-center text-xs tabular-nums text-white/75">{Math.round(zoom * 100)}%</span>
+              <Button type="button" variant="ghost" size="icon" aria-label="Aumentar zoom" disabled={zoom >= 4} onClick={() => setZoom((current) => Math.min(4, current + 0.5))} className="size-11 rounded-full text-white hover:bg-white/15 hover:text-white">
+                <Plus className="size-5" />
+              </Button>
+            </div>
+            <div
+              className="mt-2 flex min-h-0 flex-1 items-center justify-center overflow-auto overscroll-contain"
+              style={{ touchAction: "none" }}
+              onPointerDown={handleViewerPointerDown}
+              onPointerMove={handleViewerPointerMove}
+              onPointerUp={handleViewerPointerEnd}
+              onPointerCancel={handleViewerPointerEnd}
+              onWheel={(event) => {
+                if (!event.ctrlKey) return;
+                event.preventDefault();
+                setZoom((current) => Math.max(1, Math.min(4, current + (event.deltaY < 0 ? 0.2 : -0.2))));
+              }}
+            >
+              <img
+                src={maps[activeMapIndex].img}
+                alt={maps[activeMapIndex].t}
+                loading="eager"
+                decoding="async"
+                width={1000}
+                height={1414}
+                draggable={false}
+                className="h-auto max-w-full select-none object-contain"
+                style={{
+                  maxHeight: "calc(100dvh - 150px)",
+                  transform: `scale(${zoom})`,
+                  transformOrigin: "center center",
+                }}
+              />
+            </div>
+          </div>
+        )}
       </Section>
 
       {/* 04 */}
