@@ -414,6 +414,7 @@ const disciplineGroups: Record<string, { name: string; start: number; count: num
 
 function Index() {
   const [mapsCarouselPaused, setMapsCarouselPaused] = useState(false);
+  const [carouselMapIndex, setCarouselMapIndex] = useState(0);
   const [activeMapIndex, setActiveMapIndex] = useState<number | null>(null);
   const [zoom, setZoom] = useState(1);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -527,6 +528,22 @@ function Index() {
   }
 
   function moveMapsCarousel(direction: number) {
+    const viewport = mapsCarouselViewportRef.current;
+    if (viewport && window.matchMedia("(max-width: 1023px)").matches) {
+      const step = viewport.clientWidth + 16;
+      const maxScroll = viewport.scrollWidth - viewport.clientWidth;
+      const nextPosition = viewport.scrollLeft + direction * step;
+      const wrapsToStart = direction > 0 && nextPosition >= maxScroll - 4;
+      const wrapsToEnd = direction < 0 && viewport.scrollLeft <= 4;
+
+      viewport.scrollTo({
+        left: wrapsToStart ? 0 : wrapsToEnd ? maxScroll : Math.max(0, Math.min(maxScroll, nextPosition)),
+        behavior: "smooth",
+      });
+      setMapsCarouselPaused(true);
+      return;
+    }
+
     const animation = mapsCarouselTrackRef.current?.getAnimations()[0];
 
     if (animation?.effect) {
@@ -634,21 +651,27 @@ function Index() {
         <p className="mt-3 text-center text-sm text-muted-foreground">Conteúdos organizados para facilitar a compreensão, a memorização e a revisão.</p>
         <div
           ref={mapsCarouselViewportRef}
-          className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain px-4 snap-x snap-mandatory touch-pan-x lg:overflow-hidden"
+          className="maps-carousel-viewport mt-8 overflow-x-auto overflow-y-hidden overscroll-x-contain max-lg:px-0 snap-x snap-mandatory touch-pan-x lg:overflow-hidden lg:px-4"
           tabIndex={0}
           role="region"
           aria-label="Carrossel de sete mapas mentais"
           onMouseEnter={() => setMapsCarouselPaused(true)}
           onPointerDown={() => setMapsCarouselPaused(true)}
           onFocusCapture={() => setMapsCarouselPaused(true)}
+          onScroll={(event) => {
+            const step = event.currentTarget.clientWidth + 16;
+            if (step > 16) {
+              setCarouselMapIndex(Math.max(0, Math.min(maps.length - 1, Math.round(event.currentTarget.scrollLeft / step))));
+            }
+          }}
         >
           <div
             ref={mapsCarouselTrackRef}
-            className="maps-carousel-track maps-carousel-track-mobile-motion flex w-max"
+            className="maps-carousel-track flex w-max"
             style={{ animationPlayState: mapsCarouselPaused || prefersReducedMotion ? "paused" : "running" }}
           >
             {[0, 1].map((copy) => (
-              <div key={copy} aria-hidden={copy === 1} className="flex shrink-0 gap-4 pr-4">
+              <div key={copy} aria-hidden={copy === 1} className={`shrink-0 gap-4 pr-4 ${copy === 1 ? "hidden lg:flex" : "flex"}`}>
                 {maps.map((m, index) => (
                   <Button
                     key={`${copy}-${index}`}
@@ -657,7 +680,7 @@ function Index() {
                     tabIndex={copy === 1 ? -1 : 0}
                     aria-label={`Ampliar ${m.t}`}
                     onClick={(event) => openMapViewer(index, event.currentTarget)}
-                    className="h-auto w-[min(80vw,340px)] shrink-0 snap-center overflow-hidden rounded-xl border border-border/70 bg-card p-0 shadow-(--shadow-card) hover:bg-card focus-visible:ring-2 focus-visible:ring-primary"
+                    className="h-auto w-[min(80vw,340px)] max-lg:w-[calc(100vw-2rem)] shrink-0 snap-center overflow-hidden rounded-xl border border-border/70 bg-card p-0 shadow-(--shadow-card) hover:bg-card focus-visible:ring-2 focus-visible:ring-primary"
                   >
                     <img
                       src={m.img}
@@ -674,6 +697,9 @@ function Index() {
             ))}
           </div>
         </div>
+        <p className="mt-3 text-center text-xs font-medium text-muted-foreground lg:hidden" aria-live="polite">
+          {carouselMapIndex + 1} de {maps.length}
+        </p>
         <div className="mt-5 flex items-center justify-center gap-3">
           <Button type="button" variant="ghost" size="icon" aria-label="Voltar um mapa" onClick={() => moveMapsCarousel(-1)} className="size-11 rounded-full bg-background text-primary shadow-md hover:bg-card">
             <ArrowLeft className="size-4" />

@@ -177,7 +177,7 @@
 }
 
 @media (max-width: 1023px) {
-  .maps-carousel-track:not(.maps-carousel-track-mobile-motion) {
+  .maps-carousel-track {
     animation: none;
   }
 
