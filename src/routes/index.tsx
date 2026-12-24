@@ -413,7 +413,7 @@ const disciplineGroups: Record<string, { name: string; start: number; count: num
 };
 
 function Index() {
-  const [mapsCarouselPaused, setMapsCarouselPaused] = useState(false);
+  const [mapsCarouselPaused, setMapsCarouselPaused] = useState(true);
   const [carouselMapIndex, setCarouselMapIndex] = useState(0);
   const [activeMapIndex, setActiveMapIndex] = useState<number | null>(null);
   const [zoom, setZoom] = useState(1);
