@@ -942,7 +942,19 @@ function Index() {
               "06": FileText,
             };
             const Icon = moduleIcons[m.n];
-            const previewTopics = m.s.slice(0, 5);
+            const previewSelections: Record<string, string[]> = {
+              "01": ["001", "013", "015", "017", "019"],
+              "02": ["023", "030", "031", "036", "041"],
+              "03": ["044", "046", "054", "063", "070"],
+              "04": ["079", "081", "Atos e prazos processuais", "087", "093"],
+              "05": ["101", "098", "106", "107", "110"],
+              "06": ["116", "118", "Lei Maria da Penha", "121", "122"],
+            };
+            const previewTopics = previewSelections[m.n].map((selection) =>
+              /^\\d{3}$/.test(selection)
+                ? m.s.find((item) => item.startsWith(`${selection} —`))
+                : selection,
+            ).filter((item): item is string => item !== undefined);
 
             return (
               <AccordionItem
@@ -965,7 +977,7 @@ function Index() {
                     <p className="text-sm font-semibold text-navy sm:text-base">Alguns dos temas que você encontrará:</p>
                     <ul className="mt-3 space-y-2.5">
                       {previewTopics.map((item) => {
-                        const [number, ...title] = item.split(" — ");
+                        const [number, ...title] = item.includes(" — ") ? item.split(" — ") : ["", item];
                         return (
                           <li key={number} className="flex items-start gap-2.5 text-sm leading-relaxed sm:text-base">
                             <Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={2.5} />
