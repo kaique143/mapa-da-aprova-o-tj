@@ -565,17 +565,19 @@ function Index() {
 
       {/* 01 */}
       <Section tone="bg-linear-to-b from-background to-card" compact>
-        <div className="flex flex-col items-center text-center sm:block">
+        <div className="-my-1 flex flex-col items-center text-center sm:-my-6 sm:block">
           <div className="order-1 self-center sm:order-none"><Pill>Mapa da Aprovação TJ 2027</Pill></div>
-          <h1 className="order-2 mt-3 w-full text-balance text-[26px] font-extrabold leading-[1.15] text-navy sm:order-none sm:mt-5 sm:text-4xl sm:leading-tight">
+          <h1 className="order-2 mt-2 w-full text-balance text-[26px] font-extrabold leading-[1.12] text-navy sm:order-none sm:mt-3 sm:text-4xl sm:leading-tight">
             <span className="text-primary">+120 mapas mentais</span> para concursos de TJ.
           </h1>
-          <p className="order-3 mt-2 w-full text-balance text-base font-medium leading-snug text-navy sm:order-none sm:text-lg">
+          <p className="order-3 mt-1 w-full text-balance text-base font-medium leading-snug text-navy sm:order-none sm:text-lg">
             Revise as principais matérias e chegue mais preparado à prova.
           </p>
-          <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 em livro, tablet, celular e mapas mentais" loading="eager" fetchPriority="high" decoding="async" className="order-4 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-5 sm:w-full sm:max-w-3xl" width={1536} height={1024} />
+          <div className="order-4 mx-auto mt-2 aspect-[3/2] w-full max-w-[570px] sm:order-none sm:mt-3">
+            <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 em livro, tablet, celular e mapas mentais" loading="eager" fetchPriority="high" decoding="async" className="block h-full w-full object-contain" width={1536} height={1024} />
+          </div>
 
-          <div className="order-5 mt-4 w-full sm:order-none sm:mt-5">
+          <div className="order-5 mt-3 w-full sm:order-none">
             <Cta
               href="#apresentacao-entregaveis"
               onClick={(event) => {
