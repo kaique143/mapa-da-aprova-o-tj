@@ -573,7 +573,7 @@ function Index() {
           <p className="order-3 mt-2 w-full text-balance text-base font-medium leading-snug text-navy sm:order-none sm:text-lg">
             Revise as principais matérias e chegue mais preparado à prova.
           </p>
-          <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 em livro, tablet, celular e mapas mentais" fetchPriority="high" decoding="async" className="order-4 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-5 sm:w-full sm:max-w-3xl" width={1536} height={1024} />
+          <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 em livro, tablet, celular e mapas mentais" loading="eager" fetchPriority="high" decoding="async" className="order-4 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-5 sm:w-full sm:max-w-3xl" width={1536} height={1024} />
 
           <div className="order-5 mt-4 w-full sm:order-none sm:mt-5">
             <Cta href="#cards-oferta">QUERO MEU MAPA DA APROVAÇÃO →</Cta>
@@ -685,7 +685,8 @@ function Index() {
                     <img
                       src={m.img}
                       alt={m.t}
-                      loading="lazy"
+                      loading={Math.min(Math.abs(index - carouselMapIndex), maps.length - Math.abs(index - carouselMapIndex)) <= 1 ? "eager" : "lazy"}
+                      fetchPriority={Math.min(Math.abs(index - carouselMapIndex), maps.length - Math.abs(index - carouselMapIndex)) <= 1 ? "auto" : "low"}
                       decoding="async"
                       width={1819}
                       height={2573}
