@@ -29,7 +29,7 @@ import mobileStudy from "@/assets/uploads/44553.png";
 
 import notebookStudy from "@/assets/uploads/44554.png";
 
-import trainingBonusImage from "@/assets/uploads/38931.png";
+import trainingBonusImage from "@/assets/uploads/44864.webp";
 import simulationBonusImage from "@/assets/uploads/38933.png";
 import gabaritoBonusImage from "@/assets/uploads/44851.webp";
 import reviewPlanBonusImage from "@/assets/uploads/38936.png";
@@ -1194,14 +1194,14 @@ function Index() {
               <div className="px-4 pt-4 sm:px-5 sm:pt-5">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">BÔNUS {bonus.n}</span>
               </div>
-              <div className={bonus.n === "01" ? "aspect-[16/10] w-full overflow-hidden bg-background" : undefined}>
+              <div>
                 <img
                   src={bonus.image}
                   alt={bonus.title}
                   loading="lazy"
-                  className={`block aspect-[16/10] w-full bg-background object-contain ${bonus.n === "01" ? "mix-blend-multiply scale-[1.2]" : ""}`}
-                  width={1024}
-                  height={640}
+                  className={bonus.n === "01" ? "block h-auto w-full object-contain" : "block aspect-[16/10] w-full bg-background object-contain"}
+                  width={bonus.n === "01" ? 1100 : 1024}
+                  height={bonus.n === "01" ? 900 : 640}
                 />
               </div>
               <div className="p-4 pt-2 sm:p-5 sm:pt-2">
