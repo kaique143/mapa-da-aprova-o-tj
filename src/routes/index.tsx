@@ -1194,14 +1194,16 @@ function Index() {
               <div className="px-4 pt-4 sm:px-5 sm:pt-5">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">BÔNUS {bonus.n}</span>
               </div>
-              <img
-                src={bonus.image}
-                alt={bonus.title}
-                loading="lazy"
-                className={`block aspect-[16/10] w-full bg-background object-contain ${bonus.n === "01" ? "mix-blend-multiply" : ""}`}
-                width={1024}
-                height={640}
-              />
+              <div className={bonus.n === "01" ? "aspect-[16/10] w-full overflow-hidden bg-background" : undefined}>
+                <img
+                  src={bonus.image}
+                  alt={bonus.title}
+                  loading="lazy"
+                  className={`block aspect-[16/10] w-full bg-background object-contain ${bonus.n === "01" ? "mix-blend-multiply scale-[1.2]" : ""}`}
+                  width={1024}
+                  height={640}
+                />
+              </div>
               <div className="p-4 pt-2 sm:p-5 sm:pt-2">
                 <h3 className="text-lg font-bold leading-snug text-navy sm:text-xl">{bonus.title}</h3>
                 <p className="mt-2 text-sm font-bold leading-relaxed text-primary sm:text-base">{bonus.highlight}</p>
