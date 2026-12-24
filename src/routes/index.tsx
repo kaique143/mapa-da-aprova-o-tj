@@ -45,9 +45,9 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Cta({ children, href = "#cards-oferta" }: { children: ReactNode; href?: string }) {
+function Cta({ children, href = "#cards-oferta", onClick }: { children: ReactNode; href?: string; onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void }) {
   return (
-    <a href={href} className="mx-auto block w-full max-w-md rounded-xl bg-primary px-6 py-4 text-center text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02]">
+    <a href={href} onClick={onClick} className="mx-auto block w-full max-w-md rounded-xl bg-primary px-6 py-4 text-center text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02]">
       {children}
     </a>
   );
@@ -576,7 +576,15 @@ function Index() {
           <img src={heroProduct} alt="Materiais do Mapa da Aprovação TJ 2027 em livro, tablet, celular e mapas mentais" loading="eager" fetchPriority="high" decoding="async" className="order-4 mx-[-1rem] mt-3 block h-auto w-[calc(100%+2rem)] max-w-none object-contain sm:order-none sm:mx-auto sm:mt-5 sm:w-full sm:max-w-3xl" width={1536} height={1024} />
 
           <div className="order-5 mt-4 w-full sm:order-none sm:mt-5">
-            <Cta href="#cards-oferta">QUERO MEU MAPA DA APROVAÇÃO →</Cta>
+            <Cta
+              href="#apresentacao-entregaveis"
+              onClick={(event) => {
+                event.preventDefault();
+                document.getElementById("apresentacao-entregaveis")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+            >
+              QUERO MEU MAPA DA APROVAÇÃO →
+            </Cta>
           </div>
           <p className="order-6 mt-2 w-full text-xs text-muted-foreground sm:order-none">
             Material 100% digital · Acesso imediato · Garantia de 7 dias
@@ -1100,7 +1108,7 @@ function Index() {
 
       {/* 09 */}
       <Section>
-        <h2 className="mx-auto max-w-2xl text-balance text-center text-[26px] font-bold leading-tight text-navy sm:text-3xl">
+        <h2 id="apresentacao-entregaveis" className="mx-auto max-w-2xl text-balance text-center text-[26px] font-bold leading-tight text-navy sm:text-3xl">
           Menos tempo preparando resumos. <span className="text-primary">Mais tempo revisando para a prova.</span>
         </h2>
         <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
