@@ -1383,8 +1383,7 @@ function Index() {
 
             <article className="order-1 flex min-w-0 flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-4 shadow-(--shadow-card) sm:p-6">
               <div class="-mx-4 -mt-4 mb-5 bg-primary px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground sm:-mx-6 sm:-mt-6">★ MELHOR CUSTO-BENEFÍCIO</div>
-              <p className="text-center text-xs font-bold uppercase tracking-wider text-primary">PLANO PREMIUM</p>
-              <h3 className="mt-2 text-center text-2xl font-extrabold text-navy">Mapa Completo TJ</h3>
+              <h3 className="mt-2 text-center text-2xl font-extrabold text-navy">Pacote Completo</h3>
               <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-relaxed text-muted-foreground">Estude, revise, pratique e corrija seus erros com uma preparação organizada em um único acesso.</p>
               <img src={premiumPlanImage} alt="Pacote completo Mapa da Aprovação TJ 2027 com quatro bônus" loading="lazy" decoding="async" className="mx-auto mt-4 block h-auto w-full object-contain" />
               <div className="mt-4 rounded-xl border border-primary/20 bg-primary/5 p-4 text-center">
