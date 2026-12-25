@@ -1663,14 +1663,55 @@ function Index() {
       </section>
 
       {/* 16 */}
-      <footer className="border-t border-navy-foreground/10 bg-navy px-4 py-8 text-center text-[11px] text-navy-foreground/70 sm:px-5 sm:py-10">
-        <div className="mx-auto max-w-2xl space-y-3">
-          <p className="flex items-center justify-center gap-2 text-sm text-navy-foreground"><Mail className="size-4" />suporte.mapatj@gmail.com</p>
-          <p>O Mapa da Aprovação TJ 2027 é um material educacional independente, sem vínculo, patrocínio ou endosso dos Tribunais de Justiça, do Conselho Nacional de Justiça ou de bancas organizadoras de concursos públicos.</p>
-          <p>O material é complementar à preparação do candidato. Nenhum material de estudo garante aprovação ou nomeação em concursos públicos. Consulte sempre o edital oficial do concurso pretendido.</p>
-          <p>Este site não é afiliado ao Facebook™, Instagram™ ou Google™.</p>
-          <p>© 2026 · EDITORA INOVE DIGITAL LTDA · Todos os direitos reservados.</p>
-          <p>Termos de uso · Política de privacidade</p>
+      <footer className="border-t border-navy-foreground/10 bg-navy px-4 py-7 text-center text-navy-foreground/75 sm:px-5 sm:py-9">
+        <div className="mx-auto max-w-4xl">
+          <div className="space-y-1">
+            <h2 className="text-sm font-extrabold uppercase tracking-[0.14em] text-navy-foreground sm:text-base">Mapa da Aprovação TJ 2027</h2>
+            <p className="text-sm leading-relaxed">Material de revisão para concursos de Tribunais de Justiça.</p>
+          </div>
+
+          <ul className="mx-auto mt-5 grid max-w-2xl grid-cols-3 gap-2 border-y border-navy-foreground/10 py-4 sm:gap-6">
+            {[
+              { icon: Lock, label: "Compra segura" },
+              { icon: Zap, label: "Acesso imediato" },
+              { icon: ShieldCheck, label: "7 dias de garantia" },
+            ].map(({ icon: Icon, label }) => (
+              <li key={label} className="flex min-w-0 flex-col items-center justify-center gap-1.5 px-1 text-[11px] font-medium leading-tight text-navy-foreground sm:flex-row sm:gap-2 sm:text-sm">
+                <Icon aria-hidden="true" className="size-4 shrink-0 text-[#F4CE60]" />
+                <span>{label}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="grid gap-5 py-5 sm:grid-cols-2 sm:gap-8">
+            <div className="space-y-1">
+              <h3 className="text-sm font-bold text-navy-foreground">Precisa de ajuda?</h3>
+              <a href="mailto:suporte.mapatj@gmail.com" className="inline-flex min-h-11 max-w-full items-center justify-center gap-2 rounded-md px-2 text-sm text-navy-foreground underline decoration-[#F4CE60]/60 underline-offset-4 transition-colors hover:text-[#F4CE60]">
+                <Mail aria-hidden="true" className="size-4 shrink-0 text-[#F4CE60]" />
+                <span className="break-all">suporte.mapatj@gmail.com</span>
+              </a>
+            </div>
+
+            <div className="space-y-1">
+              <h3 className="text-sm font-bold text-navy-foreground">Informações institucionais</h3>
+              <div className="flex min-h-11 items-center justify-center gap-x-3 gap-y-1 text-sm">
+                <span>Termos de Uso</span>
+                <span aria-hidden="true" className="text-[#F4CE60]">·</span>
+                <span>Política de Privacidade</span>
+              </div>
+              <p className="text-xs leading-relaxed text-navy-foreground/60">Os links dos documentos precisam ser informados antes da publicação.</p>
+            </div>
+          </div>
+
+          <div className="space-y-3 border-t border-navy-foreground/10 pt-5">
+            <p className="mx-auto max-w-3xl text-xs leading-relaxed text-navy-foreground/70 sm:text-sm">
+              O Mapa da Aprovação TJ 2027 é um material educacional independente, sem vínculo, patrocínio ou endosso dos Tribunais de Justiça, do Conselho Nacional de Justiça ou das bancas organizadoras de concursos públicos. Nenhum material de estudo garante aprovação ou nomeação. Consulte sempre o edital oficial do concurso pretendido.
+            </p>
+            <p className="text-xs leading-relaxed text-navy-foreground/60">
+              Os dados empresariais do responsável pela oferta precisam ser informados antes da publicação definitiva.
+            </p>
+            <p className="text-xs text-navy-foreground/70">© 2026 Mapa da Aprovação TJ 2027. Todos os direitos reservados.</p>
+          </div>
         </div>
       </footer>
     </main>
