@@ -33,7 +33,7 @@ import map023 from "@/assets/uploads/44852.webp";
 import map046 from "@/assets/uploads/44857.webp";
 import map063 from "@/assets/uploads/44853.webp";
 import map085 from "@/assets/uploads/44855.webp";
-import penalCrimesMap from "@/assets/uploads/45646.png";
+import penalCrimesMap from "@/assets/uploads/44858.webp";
 
 import printedReview from "@/assets/uploads/44555.png";
 import mobileStudy from "@/assets/uploads/44553.png";
