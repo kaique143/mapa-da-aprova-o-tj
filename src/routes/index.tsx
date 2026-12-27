@@ -831,12 +831,18 @@ function Index() {
             const drag = mapsCarouselDragRef.current;
             if (!drag || drag.pointerId !== event.pointerId) return;
             suppressMapClickRef.current = drag.moved;
+            if (drag.moved) {
+              window.setTimeout(() => {
+                suppressMapClickRef.current = false;
+              }, 0);
+            }
             if (!drag.wasPaused) mapsCarouselTrackRef.current?.getAnimations()[0]?.play();
             mapsCarouselDragRef.current = null;
           }}
           onPointerCancel={(event) => {
             const drag = mapsCarouselDragRef.current;
             if (!drag || drag.pointerId !== event.pointerId) return;
+            suppressMapClickRef.current = false;
             if (!drag.wasPaused) mapsCarouselTrackRef.current?.getAnimations()[0]?.play();
             mapsCarouselDragRef.current = null;
           }}
@@ -873,11 +879,12 @@ function Index() {
                     <img
                       src={m.img}
                       alt={m.t}
-                      loading={Math.min(Math.abs(index - carouselMapIndex), maps.length - Math.abs(index - carouselMapIndex)) <= 1 ? "eager" : "lazy"}
-                      fetchPriority={Math.min(Math.abs(index - carouselMapIndex), maps.length - Math.abs(index - carouselMapIndex)) <= 1 ? "auto" : "low"}
+                      loading={copy === 0 && index === 0 ? "eager" : "lazy"}
+                      fetchPriority={copy === 0 && index === 0 ? "high" : "low"}
                       decoding="async"
                       width={1819}
                       height={2573}
+                      sizes="(max-width: 1023px) calc(100vw - 2rem), 340px"
                       className="block aspect-[210/297] h-auto w-full object-contain"
                     />
                   </Button>
@@ -901,7 +908,7 @@ function Index() {
           </Button>
         </div>
         <p className="mt-2 text-center text-xs font-medium text-muted-foreground">7 mapas mentais no carrossel</p>
-        <p className="mt-2 text-center text-xs text-muted-foreground">Toque em um mapa para ampliar e explorar o conteúdo.</p>
+        <p className="mt-2 text-center text-xs text-muted-foreground">Toque na imagem para ampliar.</p>
 
         {activeMapIndex !== null && (
           <div
