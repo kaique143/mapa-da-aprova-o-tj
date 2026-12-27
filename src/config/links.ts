@@ -8,9 +8,10 @@ export const UPGRADE_BASIC_PRICE = 27;
 export const UPGRADE_ORIGINAL_PRICE = 47;
 export const UPGRADE_SPECIAL_PRICE = 37.9;
 export const UPGRADE_SERVICE_FEE = 0.99;
-export const UPGRADE_CHECKOUT_URL = "https://pay.cakto.com.br/exydhra";
+export const UPGRADE_CHECKOUT_URL = "https://pay.cakto.com.br/exydhra?sck=pagina-de-vendas";
 export const UPGRADE_POPUP_SESSION_KEY = "tj2027-upgrade-dismissed-v3";
 export const TRACKING_CONSENT_STORAGE_KEY = "tj2027-tracking-consent-v1";
+const TRACKING_PARAMS_SESSION_KEY = "tj2027-checkout-tracking-params-v1";
 
 const FORWARDED_TRACKING_PARAMS = new Set([
   "utm_source",
@@ -23,6 +24,54 @@ const FORWARDED_TRACKING_PARAMS = new Set([
   "sck",
 ]);
 
+function getTrackingParams() {
+  if (typeof window === "undefined") return new URLSearchParams();
+
+  try {
+    if (window.localStorage.getItem(TRACKING_CONSENT_STORAGE_KEY) === "denied") {
+      window.sessionStorage.removeItem(TRACKING_PARAMS_SESSION_KEY);
+      return new URLSearchParams();
+    }
+  } catch {
+    return new URLSearchParams();
+  }
+
+  const values = new Map<string, string>();
+
+  try {
+    const storedParams = new URLSearchParams(
+      window.sessionStorage.getItem(TRACKING_PARAMS_SESSION_KEY) ?? "",
+    );
+    storedParams.forEach((value, key) => {
+      if (FORWARDED_TRACKING_PARAMS.has(key) && value.trim()) values.set(key, value);
+    });
+  } catch {
+    // A indisponibilidade do armazenamento não impede o uso dos parâmetros atuais.
+  }
+
+  const incomingParams = new URLSearchParams(window.location.search);
+  incomingParams.forEach((value, key) => {
+    if (FORWARDED_TRACKING_PARAMS.has(key) && value.trim()) values.set(key, value.trim());
+  });
+
+  const trackingParams = new URLSearchParams();
+  values.forEach((value, key) => trackingParams.set(key, value));
+
+  if (trackingParams.size > 0) {
+    try {
+      window.sessionStorage.setItem(TRACKING_PARAMS_SESSION_KEY, trackingParams.toString());
+    } catch {
+      // Os parâmetros atuais continuam disponíveis mesmo sem sessionStorage.
+    }
+  }
+
+  return trackingParams;
+}
+
+export function captureTrackingParams() {
+  getTrackingParams();
+}
+
 export function withTrackingParams(destination: string) {
   if (!destination || destination.trim() === "#" || typeof window === "undefined") {
     return destination;
@@ -30,12 +79,10 @@ export function withTrackingParams(destination: string) {
 
   try {
     const checkoutUrl = new URL(destination, window.location.href);
-    const currentParams = new URLSearchParams(window.location.search);
+    const trackingParams = getTrackingParams();
 
-    currentParams.forEach((value, key) => {
-      if (FORWARDED_TRACKING_PARAMS.has(key) && !checkoutUrl.searchParams.has(key)) {
-        checkoutUrl.searchParams.append(key, value);
-      }
+    trackingParams.forEach((value, key) => {
+      if (!checkoutUrl.searchParams.has(key)) checkoutUrl.searchParams.set(key, value);
     });
 
     return checkoutUrl.toString();
@@ -43,3 +90,5 @@ export function withTrackingParams(destination: string) {
     return destination;
   }
 }
+
+captureTrackingParams();

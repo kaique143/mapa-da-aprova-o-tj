@@ -10,6 +10,7 @@ import {
   UPGRADE_POPUP_ENABLED,
   UPGRADE_SPECIAL_PRICE,
   TRACKING_CONSENT_STORAGE_KEY,
+  captureTrackingParams,
   withTrackingParams,
 } from "@/config/links";
 import UpgradePopup from "@/components/UpgradePopup";
@@ -450,6 +451,7 @@ function Index() {
 
   useEffect(() => {
     const handlePageShow = () => {
+      captureTrackingParams();
       upgradeNavigationStartedRef.current = false;
       setUpgradePopupOpen(false);
     };
@@ -1563,7 +1565,18 @@ function Index() {
               </div>
 
               <div className="mt-auto pt-5">
-                <a href={withTrackingParams(CHECKOUT_PREMIUM)} className="block w-full whitespace-nowrap rounded-xl bg-primary px-3 py-4 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02] sm:px-5 sm:text-sm">QUERO O PACOTE COMPLETO →</a>
+                <a
+                  href={CHECKOUT_PREMIUM}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    if (hasCheckoutDestination(CHECKOUT_PREMIUM)) {
+                      window.location.assign(withTrackingParams(CHECKOUT_PREMIUM));
+                    }
+                  }}
+                  className="block w-full whitespace-nowrap rounded-xl bg-primary px-3 py-4 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02] sm:px-5 sm:text-sm"
+                >
+                  QUERO O PACOTE COMPLETO →
+                </a>
                 <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-muted-foreground"><Lock className="size-3.5 shrink-0 text-primary" />Compra segura <span aria-hidden="true">•</span><Zap className="size-3.5 shrink-0 text-primary" />Acesso imediato</p>
                 <p className="mt-2 text-center text-xs text-muted-foreground">Garantia incondicional de 7 dias.</p>
               </div>
