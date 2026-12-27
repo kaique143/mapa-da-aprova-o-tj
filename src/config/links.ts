@@ -1,2 +1,30 @@
 export const CHECKOUT_BASICO = "#";
 export const CHECKOUT_PREMIUM = "https://pay.cakto.com.br/gsfvfka_1555891?sck=pagina-de-vendas";
+
+export const UPGRADE_POPUP_ENABLED = true;
+export const UPGRADE_ORIGINAL_PRICE = 47;
+export const UPGRADE_SPECIAL_PRICE = 34.9;
+export const UPGRADE_SERVICE_FEE = 0.99;
+export const UPGRADE_CHECKOUT_URL = "";
+export const UPGRADE_POPUP_SESSION_KEY = "tj2027-upgrade-dismissed";
+
+export function withTrackingParams(destination: string) {
+  if (!destination || destination.trim() === "#" || typeof window === "undefined") {
+    return destination;
+  }
+
+  try {
+    const checkoutUrl = new URL(destination, window.location.href);
+    const currentParams = new URLSearchParams(window.location.search);
+
+    currentParams.forEach((value, key) => {
+      if (!checkoutUrl.searchParams.has(key)) {
+        checkoutUrl.searchParams.append(key, value);
+      }
+    });
+
+    return checkoutUrl.toString();
+  } catch {
+    return destination;
+  }
+}

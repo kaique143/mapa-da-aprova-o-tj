@@ -2,7 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, CircleCheck, ClipboardX, Clock, CreditCard, FileQuestion, FileText, Files, Gift, Infinity, Landmark, Lock, Mail, Minus, Pause, Play, Plus, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { CHECKOUT_BASICO, CHECKOUT_PREMIUM } from "@/config/links";
+import {
+  CHECKOUT_BASICO,
+  CHECKOUT_PREMIUM,
+  UPGRADE_CHECKOUT_URL,
+  UPGRADE_POPUP_ENABLED,
+  UPGRADE_POPUP_SESSION_KEY,
+  UPGRADE_SPECIAL_PRICE,
+  withTrackingParams,
+} from "@/config/links";
+import UpgradePopup from "@/components/UpgradePopup";
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -51,6 +60,16 @@ function Cta({ children, href = "#cards-oferta", onClick }: { children: ReactNod
       {children}
     </a>
   );
+}
+function hasCheckoutDestination(destination: string) {
+  if (!destination.trim() || destination.trim() === "#" || typeof window === "undefined") return false;
+
+  try {
+    const url = new URL(destination, window.location.origin);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
 }
 function Pill({ children, dark }: { children: ReactNode; dark?: boolean }) {
   return (
@@ -413,6 +432,80 @@ const disciplineGroups: Record<string, { name: string; start: number; count: num
 };
 
 function Index() {
+  const [upgradePopupOpen, setUpgradePopupOpen] = useState(false);
+  const upgradePopupHandledRef = useRef(false);
+  const upgradeNavigationStartedRef = useRef(false);
+  const upgradePopupAvailable = UPGRADE_POPUP_ENABLED && (import.meta.env.DEV || hasCheckoutDestination(UPGRADE_CHECKOUT_URL));
+
+  function hasHandledUpgradePopup() {
+    if (upgradePopupHandledRef.current) return true;
+
+    try {
+      const handled = window.sessionStorage.getItem(UPGRADE_POPUP_SESSION_KEY) === "1";
+      upgradePopupHandledRef.current = handled;
+      return handled;
+    } catch {
+      return false;
+    }
+  }
+
+  function markUpgradePopupHandled() {
+    upgradePopupHandledRef.current = true;
+    try {
+      window.sessionStorage.setItem(UPGRADE_POPUP_SESSION_KEY, "1");
+    } catch {
+      // The in-memory flag still prevents repeated displays on this page.
+    }
+  }
+
+  function trackUpgradeEvent(eventName: string, offer: string, price: number) {
+    window.dispatchEvent(new CustomEvent(eventName, {
+      detail: { offer, price, currency: "BRL", source: "pacote_basico" },
+    }));
+  }
+
+  function handleBasicPurchaseClick(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (upgradePopupAvailable && !hasHandledUpgradePopup()) {
+      event.preventDefault();
+      setUpgradePopupOpen(true);
+      trackUpgradeEvent("upgrade_popup_view", "pacote_completo", UPGRADE_SPECIAL_PRICE);
+      return;
+    }
+
+    if (hasCheckoutDestination(CHECKOUT_BASICO)) {
+      event.preventDefault();
+      window.location.assign(withTrackingParams(CHECKOUT_BASICO));
+    }
+  }
+
+  function handleUpgradePopupClose(open: boolean) {
+    if (!open && upgradePopupOpen) {
+      markUpgradePopupHandled();
+      trackUpgradeEvent("upgrade_popup_close", "pacote_completo", UPGRADE_SPECIAL_PRICE);
+    }
+    setUpgradePopupOpen(open);
+  }
+
+  function handleUpgradeAccept() {
+    if (upgradeNavigationStartedRef.current || !hasCheckoutDestination(UPGRADE_CHECKOUT_URL)) return;
+    upgradeNavigationStartedRef.current = true;
+    markUpgradePopupHandled();
+    trackUpgradeEvent("upgrade_popup_accept", "pacote_completo", UPGRADE_SPECIAL_PRICE);
+    window.location.assign(withTrackingParams(UPGRADE_CHECKOUT_URL));
+  }
+
+  function handleUpgradeDecline() {
+    if (upgradeNavigationStartedRef.current) return;
+    markUpgradePopupHandled();
+    trackUpgradeEvent("upgrade_popup_decline", "pacote_basico", 27);
+    setUpgradePopupOpen(false);
+
+    if (hasCheckoutDestination(CHECKOUT_BASICO)) {
+      upgradeNavigationStartedRef.current = true;
+      window.location.assign(withTrackingParams(CHECKOUT_BASICO));
+    }
+  }
+
   const [mapsCarouselPaused, setMapsCarouselPaused] = useState(false);
   const [carouselMapIndex, setCarouselMapIndex] = useState(0);
   const [activeMapIndex, setActiveMapIndex] = useState<number | null>(null);
@@ -572,6 +665,12 @@ function Index() {
   return (
     <main className="bg-background font-sans text-foreground">
       <LaunchBanner />
+      <UpgradePopup
+        open={upgradePopupOpen}
+        onOpenChange={handleUpgradePopupClose}
+        onAccept={handleUpgradeAccept}
+        onDecline={handleUpgradeDecline}
+      />
 
       {/* 01 */}
       <Section tone="bg-linear-to-b from-background to-card" compact>
@@ -1376,7 +1475,7 @@ function Index() {
               </div>
 
               <div className="mt-5">
-                <a href={CHECKOUT_BASICO} className="flex min-h-[52px] w-full items-center justify-center rounded-xl border border-primary bg-background px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-primary transition-colors hover:bg-primary/5">QUERO O PACOTE BÁSICO</a>
+                <a href={CHECKOUT_BASICO} onClick={handleBasicPurchaseClick} className="flex min-h-[52px] w-full items-center justify-center rounded-xl border border-primary bg-background px-4 py-3 text-center text-sm font-bold uppercase tracking-wide text-primary transition-colors hover:bg-primary/5">QUERO O PACOTE BÁSICO</a>
                 <p className="mt-3 text-center text-xs text-muted-foreground">Compra segura · Garantia de 7 dias</p>
               </div>
             </article>
