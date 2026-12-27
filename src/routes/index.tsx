@@ -10,6 +10,7 @@ import {
   UPGRADE_POPUP_ENABLED,
   UPGRADE_POPUP_SESSION_KEY,
   UPGRADE_SPECIAL_PRICE,
+  TRACKING_CONSENT_STORAGE_KEY,
   withTrackingParams,
 } from "@/config/links";
 import UpgradePopup from "@/components/UpgradePopup";
@@ -474,6 +475,15 @@ function Index() {
     window.dispatchEvent(new CustomEvent(eventName, {
       detail: { offer, price, currency: "BRL", source: "pacote_basico" },
     }));
+  }
+
+  function updateTrackingPreference(granted: boolean) {
+    try {
+      window.localStorage.setItem(TRACKING_CONSENT_STORAGE_KEY, granted ? "granted" : "denied");
+    } catch {
+      // A escolha vale durante esta visita, mesmo se o armazenamento estiver indisponível.
+    }
+    window.dispatchEvent(new CustomEvent("tj2027-tracking-consent-change", { detail: granted }));
   }
 
   function handleBasicPurchaseClick(event: React.MouseEvent<HTMLAnchorElement>) {
@@ -1825,6 +1835,27 @@ function Index() {
                   <p>{footerSupplier.address}</p>
                 </address>
               )}
+              <details className="mt-2">
+                <summary className="mx-auto flex min-h-10 w-fit cursor-pointer items-center rounded-md px-2 text-xs font-semibold text-navy-foreground/80 underline decoration-[#F4CE60]/60 underline-offset-4 transition-colors hover:text-[#F4CE60]">
+                  Preferências de privacidade
+                </summary>
+                <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => updateTrackingPreference(false)}
+                    className="min-h-9 rounded-md border border-navy-foreground/20 px-3 py-1 text-xs text-navy-foreground/80 transition-colors hover:bg-navy-foreground/10 hover:text-navy-foreground"
+                  >
+                    Recusar rastreamento
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => updateTrackingPreference(true)}
+                    className="min-h-9 rounded-md border border-navy-foreground/20 px-3 py-1 text-xs text-navy-foreground/80 transition-colors hover:bg-navy-foreground/10 hover:text-navy-foreground"
+                  >
+                    Aceitar rastreamento
+                  </button>
+                </div>
+              </details>
             </div>
           </div>
 

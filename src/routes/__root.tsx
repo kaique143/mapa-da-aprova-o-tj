@@ -154,6 +154,16 @@ function RootComponent() {
   }, []);
 
   useEffect(() => {
+    const handleConsentChange = (event: Event) => {
+      const granted = (event as CustomEvent<boolean>).detail;
+      if (typeof granted === "boolean") setTrackingConsent(granted);
+    };
+
+    window.addEventListener("tj2027-tracking-consent-change", handleConsentChange);
+    return () => window.removeEventListener("tj2027-tracking-consent-change", handleConsentChange);
+  }, []);
+
+  useEffect(() => {
     if (trackingConsent !== true) return;
 
     const trackingWindow = window as TrackingWindow;
@@ -213,25 +223,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-      {trackingConsent === null && (
-        <aside
-          role="region"
-          aria-label="Preferências de rastreamento"
-          className="fixed inset-x-3 bottom-3 z-[110] mx-auto max-w-xl rounded-xl border border-border bg-card p-4 text-card-foreground shadow-xl sm:inset-x-5 sm:bottom-5"
-        >
-          <p className="text-sm leading-relaxed">
-            Tecnologias de rastreamento ajudam a medir campanhas. Você pode aceitar ou continuar sem elas.
-          </p>
-          <div className="mt-3 flex flex-col-reverse gap-2 min-[420px]:flex-row min-[420px]:justify-end">
-            <Button type="button" variant="outline" onClick={() => saveTrackingPreference(false)}>
-              Recusar rastreamento
-            </Button>
-            <Button type="button" onClick={() => saveTrackingPreference(true)}>
-              Aceitar rastreamento
-            </Button>
-          </div>
-        </aside>
-      )}
     </QueryClientProvider>
   );
 }
