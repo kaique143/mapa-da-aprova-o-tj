@@ -20,6 +20,7 @@ import {
 
 const META_PIXEL_ID = "2330512934191639";
 const CAKTO_TRACKER_SRC = "https://api.cakto.com.br/api/product/checkout/tracker.js";
+const UTMIFY_TRACKER_SRC = "https://cdn.utmify.com.br/scripts/utms/latest.js";
 
 type MetaPixelFunction = ((...args: string[]) => void) & {
   callMethod?: (...args: string[]) => void;
@@ -34,6 +35,7 @@ type TrackingWindow = Window & {
   _fbq?: MetaPixelFunction;
   __tjMetaPixelInitialized?: boolean;
   __tjCaktoTrackerLoaded?: boolean;
+  __tjUtmifyTrackerLoaded?: boolean;
 };
 
 function NotFoundComponent() {
@@ -216,6 +218,24 @@ function RootComponent() {
       }
 
       trackingWindow.__tjCaktoTrackerLoaded = true;
+    }
+
+    if (!trackingWindow.__tjUtmifyTrackerLoaded) {
+      const utmifyScriptExists = Array.from(document.scripts).some(
+        (script) => script.src === UTMIFY_TRACKER_SRC,
+      );
+
+      if (!utmifyScriptExists) {
+        const utmifyScript = document.createElement("script");
+        utmifyScript.src = UTMIFY_TRACKER_SRC;
+        utmifyScript.setAttribute("data-utmify-prevent-xcod-sck", "");
+        utmifyScript.setAttribute("data-utmify-prevent-subids", "");
+        utmifyScript.async = true;
+        utmifyScript.defer = true;
+        document.head.appendChild(utmifyScript);
+      }
+
+      trackingWindow.__tjUtmifyTrackerLoaded = true;
     }
   }, [trackingConsent]);
 
