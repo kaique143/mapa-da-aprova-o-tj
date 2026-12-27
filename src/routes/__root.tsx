@@ -13,7 +13,10 @@ import { useEffect, useState, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Button } from "@/components/ui/button";
-import { TRACKING_CONSENT_STORAGE_KEY } from "@/config/links";
+import {
+  AUTO_TRACKING_MODE_ENABLED,
+  TRACKING_CONSENT_STORAGE_KEY,
+} from "@/config/links";
 
 const META_PIXEL_ID = "2330512934191639";
 const CAKTO_TRACKER_SRC = "https://api.cakto.com.br/api/product/checkout/tracker.js";
@@ -164,7 +167,13 @@ function RootComponent() {
   }, []);
 
   useEffect(() => {
-    if (trackingConsent !== true) return;
+    if (!AUTO_TRACKING_MODE_ENABLED || trackingConsent === false) return;
+
+    try {
+      if (window.localStorage.getItem(TRACKING_CONSENT_STORAGE_KEY) === "denied") return;
+    } catch {
+      // Sem preferência disponível, vale a ativação explícita do administrador.
+    }
 
     const trackingWindow = window as TrackingWindow;
 

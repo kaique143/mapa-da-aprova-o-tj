@@ -1,6 +1,8 @@
 export const CHECKOUT_BASICO = "https://pay.cakto.com.br/33k9pc6_1562381?sck=pagina-de-vendas";
 export const CHECKOUT_PREMIUM = "https://pay.cakto.com.br/gsfvfka_1555891?sck=pagina-de-vendas";
 
+export const AUTO_TRACKING_MODE_ENABLED = true;
+
 export const UPGRADE_POPUP_ENABLED = true;
 export const UPGRADE_BASIC_PRICE = 27;
 export const UPGRADE_ORIGINAL_PRICE = 47;
