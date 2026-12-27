@@ -8,7 +8,6 @@ import {
   UPGRADE_CHECKOUT_URL,
   UPGRADE_BASIC_PRICE,
   UPGRADE_POPUP_ENABLED,
-  UPGRADE_POPUP_SESSION_KEY,
   UPGRADE_SPECIAL_PRICE,
   TRACKING_CONSENT_STORAGE_KEY,
   withTrackingParams,
@@ -446,30 +445,8 @@ const footerDocuments = {
 
 function Index() {
   const [upgradePopupOpen, setUpgradePopupOpen] = useState(false);
-  const upgradePopupHandledRef = useRef(false);
   const upgradeNavigationStartedRef = useRef(false);
   const upgradePopupAvailable = UPGRADE_POPUP_ENABLED && (import.meta.env.DEV || hasCheckoutDestination(UPGRADE_CHECKOUT_URL));
-
-  function hasHandledUpgradePopup() {
-    if (upgradePopupHandledRef.current) return true;
-
-    try {
-      const handled = window.sessionStorage.getItem(UPGRADE_POPUP_SESSION_KEY) === "1";
-      upgradePopupHandledRef.current = handled;
-      return handled;
-    } catch {
-      return false;
-    }
-  }
-
-  function markUpgradePopupHandled() {
-    upgradePopupHandledRef.current = true;
-    try {
-      window.sessionStorage.setItem(UPGRADE_POPUP_SESSION_KEY, "1");
-    } catch {
-      // The in-memory flag still prevents repeated displays on this page.
-    }
-  }
 
   function trackUpgradeEvent(eventName: string, offer: string, price: number) {
     window.dispatchEvent(new CustomEvent(eventName, {
@@ -487,7 +464,7 @@ function Index() {
   }
 
   function handleBasicPurchaseClick(event: React.MouseEvent<HTMLAnchorElement>) {
-    if (upgradePopupAvailable && !hasHandledUpgradePopup()) {
+    if (upgradePopupAvailable) {
       event.preventDefault();
       setUpgradePopupOpen(true);
       trackUpgradeEvent("upgrade_popup_view", "pacote_completo", UPGRADE_SPECIAL_PRICE);
@@ -502,7 +479,6 @@ function Index() {
 
   function handleUpgradePopupClose(open: boolean) {
     if (!open && upgradePopupOpen) {
-      markUpgradePopupHandled();
       trackUpgradeEvent("upgrade_popup_close", "pacote_completo", UPGRADE_SPECIAL_PRICE);
     }
     setUpgradePopupOpen(open);
@@ -511,14 +487,12 @@ function Index() {
   function handleUpgradeAccept() {
     if (upgradeNavigationStartedRef.current || !hasCheckoutDestination(UPGRADE_CHECKOUT_URL)) return;
     upgradeNavigationStartedRef.current = true;
-    markUpgradePopupHandled();
     trackUpgradeEvent("upgrade_popup_accept", "pacote_completo", UPGRADE_SPECIAL_PRICE);
     window.location.assign(withTrackingParams(UPGRADE_CHECKOUT_URL));
   }
 
   function handleUpgradeDecline() {
     if (upgradeNavigationStartedRef.current) return;
-    markUpgradePopupHandled();
     trackUpgradeEvent("upgrade_popup_decline", "pacote_basico", UPGRADE_BASIC_PRICE);
     setUpgradePopupOpen(false);
 
