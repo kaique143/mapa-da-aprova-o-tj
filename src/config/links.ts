@@ -1,4 +1,4 @@
-export const CHECKOUT_BASICO = "#";
+export const CHECKOUT_BASICO = "https://pay.cakto.com.br/33k9pc6_1562381?sck=pagina-de-vendas";
 export const CHECKOUT_PREMIUM = "https://pay.cakto.com.br/gsfvfka_1555891?sck=pagina-de-vendas";
 
 export const UPGRADE_POPUP_ENABLED = true;
