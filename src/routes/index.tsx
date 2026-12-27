@@ -804,7 +804,8 @@ function Index() {
               wasPaused: mapsCarouselPaused || prefersReducedMotion || !hasAnimation || animation?.playState === "paused",
               moved: false,
             };
-            event.currentTarget.setPointerCapture(event.pointerId);
+            const captureTarget = (event.target as HTMLElement).closest("button") ?? event.currentTarget;
+            captureTarget.setPointerCapture(event.pointerId);
           }}
           onPointerMove={(event) => {
             const drag = mapsCarouselDragRef.current;
