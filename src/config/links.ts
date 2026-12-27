@@ -7,7 +7,7 @@ export const UPGRADE_ORIGINAL_PRICE = 47;
 export const UPGRADE_SPECIAL_PRICE = 37.9;
 export const UPGRADE_SERVICE_FEE = 0.99;
 export const UPGRADE_CHECKOUT_URL = "https://pay.cakto.com.br/exydhra";
-export const UPGRADE_POPUP_SESSION_KEY = "tj2027-upgrade-dismissed-v2";
+export const UPGRADE_POPUP_SESSION_KEY = "tj2027-upgrade-dismissed-v3";
 export const TRACKING_CONSENT_STORAGE_KEY = "tj2027-tracking-consent-v1";
 
 const FORWARDED_TRACKING_PARAMS = new Set([
