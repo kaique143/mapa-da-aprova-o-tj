@@ -27,10 +27,6 @@ export function withTrackingParams(destination: string) {
   }
 
   try {
-    if (window.localStorage.getItem(TRACKING_CONSENT_STORAGE_KEY) !== "granted") {
-      return destination;
-    }
-
     const checkoutUrl = new URL(destination, window.location.href);
     const currentParams = new URLSearchParams(window.location.search);
 
