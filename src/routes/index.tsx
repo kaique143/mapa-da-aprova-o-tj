@@ -6,6 +6,7 @@ import {
   CHECKOUT_BASICO,
   CHECKOUT_PREMIUM,
   UPGRADE_CHECKOUT_URL,
+  UPGRADE_BASIC_PRICE,
   UPGRADE_POPUP_ENABLED,
   UPGRADE_POPUP_SESSION_KEY,
   UPGRADE_SPECIAL_PRICE,
@@ -497,7 +498,7 @@ function Index() {
   function handleUpgradeDecline() {
     if (upgradeNavigationStartedRef.current) return;
     markUpgradePopupHandled();
-    trackUpgradeEvent("upgrade_popup_decline", "pacote_basico", 27);
+    trackUpgradeEvent("upgrade_popup_decline", "pacote_basico", UPGRADE_BASIC_PRICE);
     setUpgradePopupOpen(false);
 
     if (hasCheckoutDestination(CHECKOUT_BASICO)) {

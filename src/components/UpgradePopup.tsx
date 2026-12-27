@@ -9,6 +9,7 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   CHECKOUT_BASICO,
+  UPGRADE_BASIC_PRICE,
   UPGRADE_CHECKOUT_URL,
   UPGRADE_ORIGINAL_PRICE,
   UPGRADE_SERVICE_FEE,
@@ -48,8 +49,9 @@ export default function UpgradePopup({
   onDecline,
 }: UpgradePopupProps) {
   const specialCheckoutAvailable = hasValidCheckoutUrl(UPGRADE_CHECKOUT_URL);
-  const basicTotal = Math.round((27 + UPGRADE_SERVICE_FEE) * 100) / 100;
-  const extraToUpgrade = Math.round((UPGRADE_SPECIAL_PRICE - 27) * 100) / 100;
+  const basicCheckoutAvailable = hasValidCheckoutUrl(CHECKOUT_BASICO);
+  const basicTotal = Math.round((UPGRADE_BASIC_PRICE + UPGRADE_SERVICE_FEE) * 100) / 100;
+  const extraToUpgrade = Math.round((UPGRADE_SPECIAL_PRICE - UPGRADE_BASIC_PRICE) * 100) / 100;
   const savings = Math.round((UPGRADE_ORIGINAL_PRICE - UPGRADE_SPECIAL_PRICE) * 100) / 100;
   const specialTotal = Math.round((UPGRADE_SPECIAL_PRICE + UPGRADE_SERVICE_FEE) * 100) / 100;
 
@@ -139,11 +141,12 @@ export default function UpgradePopup({
             <Button
               type="button"
               variant="outline"
+              disabled={!basicCheckoutAvailable}
               onClick={onDecline}
-              className="min-h-12 w-full rounded-xl border-[#D8DCE0] bg-white px-3 py-3 text-sm font-semibold leading-snug text-[#0B192C] hover:bg-[#F3F4F1] sm:text-base"
+              className="min-h-12 w-full rounded-xl border-[#D8DCE0] bg-white px-3 py-3 text-sm font-semibold leading-snug text-[#0B192C] hover:bg-[#F3F4F1] disabled:cursor-not-allowed disabled:opacity-50 sm:text-base"
             >
               <span>
-                Continuar com o Básico por R$ 27,00
+                Continuar com o Básico por R$ {formatPrice(UPGRADE_BASIC_PRICE)}
                 <span className="mt-0.5 block text-[11px] font-normal text-[#526071]">
                   R$ {formatPrice(basicTotal)} à vista, com taxa de serviço.
                 </span>
