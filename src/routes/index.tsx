@@ -448,6 +448,16 @@ function Index() {
   const upgradeNavigationStartedRef = useRef(false);
   const upgradePopupAvailable = UPGRADE_POPUP_ENABLED && (import.meta.env.DEV || hasCheckoutDestination(UPGRADE_CHECKOUT_URL));
 
+  useEffect(() => {
+    const handlePageShow = () => {
+      upgradeNavigationStartedRef.current = false;
+      setUpgradePopupOpen(false);
+    };
+
+    window.addEventListener("pageshow", handlePageShow);
+    return () => window.removeEventListener("pageshow", handlePageShow);
+  }, []);
+
   function trackUpgradeEvent(eventName: string, offer: string, price: number) {
     window.dispatchEvent(new CustomEvent(eventName, {
       detail: { offer, price, currency: "BRL", source: "pacote_basico" },
@@ -464,6 +474,11 @@ function Index() {
   }
 
   function handleBasicPurchaseClick(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (upgradeNavigationStartedRef.current) {
+      event.preventDefault();
+      return;
+    }
+
     if (upgradePopupAvailable) {
       event.preventDefault();
       setUpgradePopupOpen(true);
@@ -473,6 +488,7 @@ function Index() {
 
     if (hasCheckoutDestination(CHECKOUT_BASICO)) {
       event.preventDefault();
+      upgradeNavigationStartedRef.current = true;
       window.location.assign(withTrackingParams(CHECKOUT_BASICO));
     }
   }
@@ -488,6 +504,7 @@ function Index() {
     if (upgradeNavigationStartedRef.current || !hasCheckoutDestination(UPGRADE_CHECKOUT_URL)) return;
     upgradeNavigationStartedRef.current = true;
     trackUpgradeEvent("upgrade_popup_accept", "pacote_completo", UPGRADE_SPECIAL_PRICE);
+    setUpgradePopupOpen(false);
     window.location.assign(withTrackingParams(UPGRADE_CHECKOUT_URL));
   }
 
