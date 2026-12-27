@@ -432,6 +432,17 @@ const disciplineGroups: Record<string, { name: string; start: number; count: num
   ],
 };
 
+const footerSupplier = {
+  fullName: "",
+  cpf: "",
+  address: "",
+};
+
+const footerDocuments = {
+  termsUrl: "",
+  privacyUrl: "",
+};
+
 function Index() {
   const [upgradePopupOpen, setUpgradePopupOpen] = useState(false);
   const upgradePopupHandledRef = useRef(false);
@@ -1795,11 +1806,25 @@ function Index() {
             <div className="space-y-1">
               <h3 className="text-sm font-bold text-navy-foreground">Informações institucionais</h3>
               <div className="flex min-h-11 items-center justify-center gap-x-3 gap-y-1 text-sm">
-                <span>Termos de Uso</span>
+                {footerDocuments.termsUrl ? (
+                  <a href={footerDocuments.termsUrl} className="underline decoration-[#F4CE60]/60 underline-offset-4 transition-colors hover:text-[#F4CE60]">Termos de Uso</a>
+                ) : (
+                  <span>Termos de Uso</span>
+                )}
                 <span aria-hidden="true" className="text-[#F4CE60]">·</span>
-                <span>Política de Privacidade</span>
+                {footerDocuments.privacyUrl ? (
+                  <a href={footerDocuments.privacyUrl} className="underline decoration-[#F4CE60]/60 underline-offset-4 transition-colors hover:text-[#F4CE60]">Política de Privacidade</a>
+                ) : (
+                  <span>Política de Privacidade</span>
+                )}
               </div>
-              <p className="text-xs leading-relaxed text-navy-foreground/60">Os links dos documentos precisam ser informados antes da publicação.</p>
+              {footerSupplier.fullName && footerSupplier.cpf && footerSupplier.address && (
+                <address aria-label="Identificação do responsável pela oferta" className="pt-1 text-xs not-italic leading-relaxed text-navy-foreground/80">
+                  <p className="font-semibold">{footerSupplier.fullName}</p>
+                  <p>CPF: {footerSupplier.cpf}</p>
+                  <p>{footerSupplier.address}</p>
+                </address>
+              )}
             </div>
           </div>
 
@@ -1807,9 +1832,7 @@ function Index() {
             <p className="mx-auto max-w-3xl text-xs leading-relaxed text-navy-foreground/70 sm:text-sm">
               O Mapa da Aprovação TJ 2027 é um material educacional independente, sem vínculo, patrocínio ou endosso dos Tribunais de Justiça, do Conselho Nacional de Justiça ou das bancas organizadoras de concursos públicos. Nenhum material de estudo garante aprovação ou nomeação. Consulte sempre o edital oficial do concurso pretendido.
             </p>
-            <p className="text-xs leading-relaxed text-navy-foreground/60">
-              Os dados empresariais do responsável pela oferta precisam ser informados antes da publicação definitiva.
-            </p>
+
             <p className="text-xs text-navy-foreground/70">© 2026 Mapa da Aprovação TJ 2027. Todos os direitos reservados.</p>
           </div>
         </div>
