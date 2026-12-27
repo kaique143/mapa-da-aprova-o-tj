@@ -8,10 +8,30 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Button } from "@/components/ui/button";
+import { TRACKING_CONSENT_STORAGE_KEY } from "@/config/links";
+
+const META_PIXEL_ID = "2330512934191639";
+const CAKTO_TRACKER_SRC = "https://api.cakto.com.br/api/product/checkout/tracker.js";
+
+type MetaPixelFunction = ((...args: string[]) => void) & {
+  callMethod?: (...args: string[]) => void;
+  queue: string[][];
+  push?: (...args: string[]) => void;
+  loaded?: boolean;
+  version?: string;
+};
+
+type TrackingWindow = Window & {
+  fbq?: MetaPixelFunction;
+  _fbq?: MetaPixelFunction;
+  __tjMetaPixelInitialized?: boolean;
+  __tjCaktoTrackerLoaded?: boolean;
+};
 
 function NotFoundComponent() {
   return (
@@ -122,11 +142,96 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const [trackingConsent, setTrackingConsent] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    try {
+      const savedConsent = window.localStorage.getItem(TRACKING_CONSENT_STORAGE_KEY);
+      setTrackingConsent(savedConsent === "granted" ? true : savedConsent === "denied" ? false : null);
+    } catch {
+      setTrackingConsent(null);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (trackingConsent !== true) return;
+
+    const trackingWindow = window as TrackingWindow;
+
+    if (!trackingWindow.fbq) {
+      const fbq = ((...args: string[]) => {
+        if (fbq.callMethod) fbq.callMethod(...args);
+        else fbq.queue.push(args);
+      }) as MetaPixelFunction;
+      fbq.queue = [];
+      fbq.loaded = true;
+      fbq.version = "2.0";
+      fbq.push = fbq;
+      trackingWindow.fbq = fbq;
+      trackingWindow._fbq = fbq;
+    }
+
+    if (!Array.from(document.scripts).some((script) => script.src === "https://connect.facebook.net/en_US/fbevents.js")) {
+      const pixelScript = document.createElement("script");
+      pixelScript.async = true;
+      pixelScript.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(pixelScript);
+    }
+
+    if (!trackingWindow.__tjMetaPixelInitialized && trackingWindow.fbq) {
+      trackingWindow.fbq("init", META_PIXEL_ID);
+      trackingWindow.fbq("track", "PageView");
+      trackingWindow.__tjMetaPixelInitialized = true;
+    }
+
+    if (!trackingWindow.__tjCaktoTrackerLoaded) {
+      const caktoScriptExists = Array.from(document.scripts).some(
+        (script) => script.src === CAKTO_TRACKER_SRC,
+      );
+
+      if (!caktoScriptExists) {
+        const caktoScript = document.createElement("script");
+        caktoScript.async = true;
+        caktoScript.src = CAKTO_TRACKER_SRC;
+        document.head.appendChild(caktoScript);
+      }
+
+      trackingWindow.__tjCaktoTrackerLoaded = true;
+    }
+  }, [trackingConsent]);
+
+  function saveTrackingPreference(granted: boolean) {
+    try {
+      window.localStorage.setItem(TRACKING_CONSENT_STORAGE_KEY, granted ? "granted" : "denied");
+    } catch {
+      // The preference remains active for this page view if storage is unavailable.
+    }
+    setTrackingConsent(granted);
+  }
 
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
+      {trackingConsent === null && (
+        <aside
+          role="region"
+          aria-label="Preferências de rastreamento"
+          className="fixed inset-x-3 bottom-3 z-[110] mx-auto max-w-xl rounded-xl border border-border bg-card p-4 text-card-foreground shadow-xl sm:inset-x-5 sm:bottom-5"
+        >
+          <p className="text-sm leading-relaxed">
+            Tecnologias de rastreamento ajudam a medir campanhas. Você pode aceitar ou continuar sem elas.
+          </p>
+          <div className="mt-3 flex flex-col-reverse gap-2 min-[420px]:flex-row min-[420px]:justify-end">
+            <Button type="button" variant="outline" onClick={() => saveTrackingPreference(false)}>
+              Recusar rastreamento
+            </Button>
+            <Button type="button" onClick={() => saveTrackingPreference(true)}>
+              Aceitar rastreamento
+            </Button>
+          </div>
+        </aside>
+      )}
     </QueryClientProvider>
   );
 }
