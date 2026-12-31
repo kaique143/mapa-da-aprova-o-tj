@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, CircleCheck, ClipboardX, Clock, CreditCard, FileQuestion, FileText, Files, Gift, Infinity, Landmark, Lock, Mail, Minus, Pause, Play, Plus, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Brain, Calculator, Check, ChevronDown, CircleCheck, ClipboardX, Clock, CreditCard, FileQuestion, FileText, Files, Gift, Infinity, Landmark, Layers, Lock, Mail, Minus, Pause, Play, Plus, RefreshCw, Scale, SearchCheck, ShieldCheck, Target, TriangleAlert, X, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
@@ -1445,17 +1445,20 @@ function Index() {
       {/* 11 */}
       <section id="oferta" className="scroll-mt-4 bg-background px-4 py-8 sm:px-5 sm:py-12">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-4 lg:hidden">
-            <div className="mb-3 text-center">
+          <div className="mb-3 lg:hidden">
+            <div className="mb-2.5 text-center">
               <h2 className="text-lg font-bold leading-tight text-navy">Escolha seu pacote</h2>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Selecione uma opção para conferir os benefícios.</p>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Toque no pacote para conferir o que está incluso.</p>
             </div>
-            <div className="grid grid-cols-2 gap-2" role="group" aria-label="Selecione seu pacote">
+            <div className="grid grid-cols-2 items-stretch gap-2" role="group" aria-label="Selecione seu pacote">
               {([
                 { id: "complete", name: "Pacote Completo", price: "R$ 47,00", detail: "Mapas + 4 bônus" },
                 { id: "basic", name: "Pacote Básico", price: "R$ 27,00", detail: "+120 mapas mentais" },
               ] as const).map((offer) => {
                 const isSelected = selectedOffer === offer.id;
+                const isComplete = offer.id === "complete";
+                const OfferIcon = isComplete ? Layers : BookOpen;
+
                 return (
                   <Button
                     key={offer.id}
@@ -1463,34 +1466,65 @@ function Index() {
                     variant="outline"
                     aria-pressed={isSelected}
                     onClick={() => setSelectedOffer(offer.id)}
-                    className={`relative flex min-h-[100px] min-w-0 flex-col items-stretch justify-center gap-1.5 whitespace-normal rounded-xl border px-2 py-3 text-center transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-                      isSelected
-                        ? "border-primary bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:bg-primary/90 hover:text-primary-foreground"
-                        : "border-border bg-card text-navy shadow-sm hover:bg-muted"
+                    className={`flex h-[150px] min-w-0 flex-col items-center justify-between overflow-hidden rounded-xl border-2 px-2 pb-2 pt-0 text-center whitespace-normal transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                      isComplete
+                        ? isSelected
+                          ? "border-[#C9A552] bg-[#0C1D2E] text-white shadow-[0_4px_12px_rgba(12,29,46,0.14)] hover:bg-[#0C1D2E] hover:text-white"
+                          : "border-border bg-white text-[#0C1D2E] shadow-sm hover:bg-muted"
+                        : isSelected
+                          ? "border-[#217548] bg-[#EBF2E9] text-[#0C1D2E] shadow-sm hover:bg-[#EBF2E9]"
+                          : "border-border bg-white text-[#0C1D2E] shadow-sm hover:bg-muted"
                     }`}
                   >
-                    <span className="flex min-w-0 items-center justify-center gap-1.5">
-                      <span className={`flex size-[18px] shrink-0 items-center justify-center rounded-full border transition-colors ${
-                        isSelected ? "border-primary-foreground/80 bg-primary-foreground/15" : "border-muted-foreground/50 bg-background"
-                      }`} aria-hidden="true">
-                        {isSelected && <Check className="size-3" strokeWidth={3} />}
-                      </span>
-                      <span className="min-w-0 text-xs font-bold leading-tight">{offer.name}</span>
-                    </span>
-                    <span className="block text-lg font-extrabold leading-tight">{offer.price}</span>
-                    <span className={`block text-[11px] font-medium leading-tight ${isSelected ? "text-primary-foreground/90" : "text-muted-foreground"}`}>
-                      {offer.detail}
-                    </span>
                     <span
                       aria-hidden="true"
-                      className={`pointer-events-none absolute -bottom-[9px] left-1/2 z-10 size-0 -translate-x-1/2 border-x-[9px] border-t-[9px] border-x-transparent transition-all duration-200 ${
-                        isSelected ? "translate-y-0 border-t-primary opacity-100" : "translate-y-1 border-t-transparent opacity-0"
+                      className={`-mx-2 flex h-5 w-[calc(100%+1rem)] shrink-0 items-center justify-center text-[9px] font-extrabold tracking-[0.12em] ${
+                        isComplete ? "bg-[#E6C575] text-[#0C1D2E]" : "invisible"
                       }`}
-                    />
+                    >
+                      ★ RECOMENDADO
+                    </span>
+
+                    <span className="flex min-w-0 items-center justify-center gap-1">
+                      <OfferIcon
+                        aria-hidden="true"
+                        className={`size-4 shrink-0 ${isComplete ? "text-[#C9A552]" : "text-[#217548]"}`}
+                        strokeWidth={2}
+                      />
+                      <span className={`min-w-0 text-[11px] font-bold leading-tight ${isComplete && isSelected ? "text-white" : "text-[#0C1D2E]"}`}>
+                        {offer.name}
+                      </span>
+                    </span>
+
+                    <span className={`block text-[20px] font-extrabold leading-tight tracking-tight ${isComplete && isSelected ? "text-white" : "text-[#0C1D2E]"}`}>
+                      {offer.price}
+                    </span>
+
+                    <span className={`block text-[10px] font-semibold leading-tight ${
+                      isComplete
+                        ? isSelected ? "text-[#E6C575]" : "text-[#8A6D35]"
+                        : "text-muted-foreground"
+                    }`}>
+                      {offer.detail}
+                    </span>
+
+                    <span className={`flex min-h-7 max-w-full items-center justify-center gap-1.5 rounded-full px-2 text-[10px] font-bold leading-none transition-colors duration-200 ${
+                      isSelected
+                        ? isComplete ? "bg-[#174537] text-white" : "bg-[#217548] text-white"
+                        : "bg-muted text-muted-foreground"
+                    }`}>
+                      <span className={`flex size-4 shrink-0 items-center justify-center rounded-full border ${
+                        isSelected ? "border-white/80 bg-white/10" : "border-muted-foreground/50 bg-white"
+                      }`} aria-hidden="true">
+                        {isSelected && <Check className="size-2.5" strokeWidth={3} />}
+                      </span>
+                      <span>{isSelected ? "Selecionado" : "Selecionar"}</span>
+                    </span>
                   </Button>
                 );
               })}
             </div>
+            <ChevronDown aria-hidden="true" className="mx-auto mt-1.5 size-4 text-[#217548] transition-colors duration-200" />
           </div>
           <div className="mt-5 grid min-w-0 items-start gap-5 lg:mt-8 lg:grid-cols-2 lg:gap-6">
             <article className={`order-2 ${selectedOffer === "basic" ? "flex" : "hidden"} min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 lg:flex`}>
