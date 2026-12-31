@@ -1445,27 +1445,52 @@ function Index() {
       {/* 11 */}
       <section id="oferta" className="scroll-mt-4 bg-background px-4 py-8 sm:px-5 sm:py-12">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-4 grid grid-cols-2 gap-2 lg:hidden" role="group" aria-label="Selecione seu pacote">
-            <Button
-              type="button"
-              variant="outline"
-              aria-pressed={selectedOffer === "complete"}
-              onClick={() => setSelectedOffer("complete")}
-              className={`min-h-16 min-w-0 flex-col gap-1 rounded-xl px-2 py-2 text-center transition-colors ${selectedOffer === "complete" ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "border-border bg-card text-foreground hover:bg-muted"}`}
-            >
-              <span className="block text-xs font-bold leading-tight sm:text-sm">Pacote Completo</span>
-              <span className="block whitespace-nowrap text-sm font-extrabold leading-tight sm:text-base">R$ 47,00</span>
-            </Button>
-            <Button
-              type="button"
-              variant="outline"
-              aria-pressed={selectedOffer === "basic"}
-              onClick={() => setSelectedOffer("basic")}
-              className={`min-h-16 min-w-0 flex-col gap-1 rounded-xl px-2 py-2 text-center transition-colors ${selectedOffer === "basic" ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "border-border bg-card text-foreground hover:bg-muted"}`}
-            >
-              <span className="block text-xs font-bold leading-tight sm:text-sm">Pacote Básico</span>
-              <span className="block whitespace-nowrap text-sm font-extrabold leading-tight sm:text-base">R$ 27,00</span>
-            </Button>
+          <div className="mb-4 lg:hidden">
+            <div className="mb-3 text-center">
+              <h2 className="text-lg font-bold leading-tight text-navy">Escolha seu pacote</h2>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Selecione uma opção para conferir os benefícios.</p>
+            </div>
+            <div className="grid grid-cols-2 gap-2" role="group" aria-label="Selecione seu pacote">
+              {([
+                { id: "complete", name: "Pacote Completo", price: "R$ 47,00", detail: "Mapas + 4 bônus" },
+                { id: "basic", name: "Pacote Básico", price: "R$ 27,00", detail: "+120 mapas mentais" },
+              ] as const).map((offer) => {
+                const isSelected = selectedOffer === offer.id;
+                return (
+                  <Button
+                    key={offer.id}
+                    type="button"
+                    variant="outline"
+                    aria-pressed={isSelected}
+                    onClick={() => setSelectedOffer(offer.id)}
+                    className={`relative flex min-h-[100px] min-w-0 flex-col items-stretch justify-center gap-1.5 whitespace-normal rounded-xl border px-2 py-3 text-center transition-all duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                      isSelected
+                        ? "border-primary bg-primary text-primary-foreground shadow-md shadow-primary/20 hover:bg-primary/90 hover:text-primary-foreground"
+                        : "border-border bg-card text-navy shadow-sm hover:bg-muted"
+                    }`}
+                  >
+                    <span className="flex min-w-0 items-center justify-center gap-1.5">
+                      <span className={`flex size-[18px] shrink-0 items-center justify-center rounded-full border transition-colors ${
+                        isSelected ? "border-primary-foreground/80 bg-primary-foreground/15" : "border-muted-foreground/50 bg-background"
+                      }`} aria-hidden="true">
+                        {isSelected && <Check className="size-3" strokeWidth={3} />}
+                      </span>
+                      <span className="min-w-0 text-xs font-bold leading-tight">{offer.name}</span>
+                    </span>
+                    <span className="block text-lg font-extrabold leading-tight">{offer.price}</span>
+                    <span className={`block text-[11px] font-medium leading-tight ${isSelected ? "text-primary-foreground/90" : "text-muted-foreground"}`}>
+                      {offer.detail}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute -bottom-[9px] left-1/2 z-10 size-0 -translate-x-1/2 border-x-[9px] border-t-[9px] border-x-transparent transition-all duration-200 ${
+                        isSelected ? "translate-y-0 border-t-primary opacity-100" : "translate-y-1 border-t-transparent opacity-0"
+                      }`}
+                    />
+                  </Button>
+                );
+              })}
+            </div>
           </div>
           <div className="mt-5 grid min-w-0 items-start gap-5 lg:mt-8 lg:grid-cols-2 lg:gap-6">
             <article className={`order-2 ${selectedOffer === "basic" ? "flex" : "hidden"} min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 lg:flex`}>
