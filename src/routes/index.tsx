@@ -528,6 +528,7 @@ function Index() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [openModule, setOpenModule] = useState("");
   const [showAllMaps, setShowAllMaps] = useState(false);
+  const [selectedOffer, setSelectedOffer] = useState<"complete" | "basic">("complete");
   const mapsCarouselViewportRef = useRef<HTMLDivElement>(null);
   const mapsCarouselTrackRef = useRef<HTMLDivElement>(null);
   const mapsCarouselDragRef = useRef<{
@@ -1444,8 +1445,30 @@ function Index() {
       {/* 11 */}
       <section id="oferta" className="scroll-mt-4 bg-background px-4 py-8 sm:px-5 sm:py-12">
         <div className="mx-auto max-w-5xl">
+          <div className="mb-4 grid grid-cols-2 gap-2 lg:hidden" role="group" aria-label="Selecione seu pacote">
+            <Button
+              type="button"
+              variant="outline"
+              aria-pressed={selectedOffer === "complete"}
+              onClick={() => setSelectedOffer("complete")}
+              className={`min-h-16 min-w-0 flex-col gap-1 rounded-xl px-2 py-2 text-center transition-colors ${selectedOffer === "complete" ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "border-border bg-card text-foreground hover:bg-muted"}`}
+            >
+              <span className="block text-xs font-bold leading-tight sm:text-sm">Pacote Completo</span>
+              <span className="block whitespace-nowrap text-sm font-extrabold leading-tight sm:text-base">R$ 47,00</span>
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              aria-pressed={selectedOffer === "basic"}
+              onClick={() => setSelectedOffer("basic")}
+              className={`min-h-16 min-w-0 flex-col gap-1 rounded-xl px-2 py-2 text-center transition-colors ${selectedOffer === "basic" ? "border-primary bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "border-border bg-card text-foreground hover:bg-muted"}`}
+            >
+              <span className="block text-xs font-bold leading-tight sm:text-sm">Pacote Básico</span>
+              <span className="block whitespace-nowrap text-sm font-extrabold leading-tight sm:text-base">R$ 27,00</span>
+            </Button>
+          </div>
           <div className="mt-5 grid min-w-0 items-start gap-5 lg:mt-8 lg:grid-cols-2 lg:gap-6">
-            <article className="order-2 flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+            <article className={`order-2 ${selectedOffer === "basic" ? "flex" : "hidden"} min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 lg:flex`}>
               <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">PACOTE BÁSICO</p>
               <h3 className="mt-2 text-center text-2xl font-extrabold text-navy">Pacote Básico</h3>
               <p className="mt-1 text-center text-sm leading-relaxed text-muted-foreground">Para quem busca apenas o material de revisão.</p>
@@ -1494,7 +1517,7 @@ function Index() {
               </div>
             </article>
 
-            <article className="order-1 flex min-w-0 flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-4 shadow-(--shadow-card) sm:p-6">
+            <article className={`order-1 ${selectedOffer === "complete" ? "flex" : "hidden"} min-w-0 flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-4 shadow-(--shadow-card) sm:p-6 lg:flex`}>
               <div class="-mx-4 -mt-4 mb-5 bg-primary px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground sm:-mx-6 sm:-mt-6">★ MELHOR CUSTO-BENEFÍCIO</div>
               <h3 className="mt-2 text-center text-2xl font-extrabold text-navy">Pacote Completo</h3>
               <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-relaxed text-muted-foreground">Estude, revise, pratique e corrija seus erros com uma preparação organizada em um único acesso.</p>
