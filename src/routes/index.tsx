@@ -1181,10 +1181,11 @@ function Index() {
                     </ul>
                     <button
                       type="button"
-                      onClick={() => setShowAllMaps(true)}
+                      aria-expanded={showAllMaps}
+                      onClick={() => setShowAllMaps((showing) => !showing)}
                       className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-border bg-background px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
                     >
-                      Ver todos os {m.c} mapas mentais ↓
+                      {showAllMaps ? "Recolher lista ↑" : `Ver todos os ${m.c} mapas mentais ↓`}
                     </button>
                     <div
                       className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${showAllMaps ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
@@ -1222,13 +1223,7 @@ function Index() {
                             );
                           })}
                         </div>
-                        <button
-                          type="button"
-                          onClick={() => setShowAllMaps(false)}
-                          className="mt-4 inline-flex min-h-11 items-center rounded-lg px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary/5"
-                        >
-                          Recolher lista
-                        </button>
+
                       </div>
                     </div>
                   </div>
