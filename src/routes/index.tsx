@@ -56,7 +56,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Cta({ children, href = "#cards-oferta", onClick }: { children: ReactNode; href?: string; onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void }) {
+function Cta({ children, href = "#oferta", onClick }: { children: ReactNode; href?: string; onClick?: (event: React.MouseEvent<HTMLAnchorElement>) => void }) {
   return (
     <a href={href} onClick={onClick} className="mx-auto block w-full max-w-md rounded-xl bg-primary px-6 py-4 text-center text-sm font-bold uppercase tracking-wide text-primary-foreground shadow-(--shadow-cta) transition-transform hover:scale-[1.02]">
       {children}
@@ -445,6 +445,7 @@ const footerDocuments = {
 };
 
 function Index() {
+  const [selectedOffer, setSelectedOffer] = useState<"complete" | "basic">("complete");
   const [upgradePopupOpen, setUpgradePopupOpen] = useState(false);
   const upgradeNavigationStartedRef = useRef(false);
   const upgradePopupAvailable = UPGRADE_POPUP_ENABLED && (import.meta.env.DEV || hasCheckoutDestination(UPGRADE_CHECKOUT_URL));
@@ -1442,14 +1443,59 @@ function Index() {
       </Section>
 
       {/* 11 */}
-      <section id="oferta" className="bg-background px-4 py-12 sm:px-5 sm:py-16">
+      <section id="oferta" className="scroll-mt-4 bg-background px-4 py-8 sm:px-5 sm:py-12">
         <div className="mx-auto max-w-5xl">
-          <div className="text-center"><span className="inline-block rounded-full bg-destructive px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-destructive-foreground">⚡ Oferta especial de lançamento</span></div>
-          <div className="mt-4"><H2>Escolha como você quer se preparar para o TJ.</H2></div>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-muted-foreground">Pagamento único, acesso imediato e garantia de 7 dias.</p>
+          <p className="text-center text-[10px] font-extrabold uppercase tracking-[0.14em] text-primary sm:text-xs">
+            DÊ O PRÓXIMO PASSO RUMO À SUA APROVAÇÃO
+          </p>
+          <h2 className="mt-2 text-balance text-center text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+            Escolha o pacote ideal para sua preparação
+          </h2>
+          <p className="mx-auto mt-2 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground sm:text-base">
+            Tenha em mãos o material certo para revisar as principais matérias e chegar mais preparado à prova do TJ.
+          </p>
 
-          <div id="cards-oferta" className="mt-8 grid min-w-0 items-start gap-5 lg:grid-cols-2 lg:gap-6">
-            <article className="order-2 flex min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+          <div className="mt-5 lg:hidden">
+            <div role="group" aria-label="Selecione um pacote" className="grid grid-cols-2 gap-2">
+              <Button
+                type="button"
+                variant="ghost"
+                aria-pressed={selectedOffer === "complete"}
+                onClick={() => setSelectedOffer("complete")}
+                className={`h-auto min-h-[112px] w-full min-w-0 flex-col justify-center gap-1 rounded-xl border px-2 py-2.5 text-center whitespace-normal transition-all duration-200 ${selectedOffer === "complete" ? "border-accent bg-navy text-navy-foreground shadow-md ring-2 ring-accent/60 hover:bg-navy" : "border-accent/50 bg-card text-foreground hover:bg-accent/10"}`}
+              >
+                <span className={`flex min-h-5 items-center justify-center gap-1 text-[9px] font-extrabold tracking-wide ${selectedOffer === "complete" ? "text-accent" : "text-primary"}`}>
+                  {selectedOffer === "complete" && <CircleCheck aria-hidden="true" className="size-3 shrink-0" />}
+                  RECOMENDADO
+                </span>
+                <span className="block w-full break-words text-[13px] font-bold leading-tight min-[360px]:text-sm">Pacote Completo</span>
+                <span className="whitespace-nowrap text-sm font-extrabold leading-tight tabular-nums">R$ 47,00</span>
+                <span className="block w-full text-[10px] leading-tight">Mapas + 4 bônus</span>
+              </Button>
+
+              <Button
+                type="button"
+                variant="ghost"
+                aria-pressed={selectedOffer === "basic"}
+                onClick={() => setSelectedOffer("basic")}
+                className={`h-auto min-h-[112px] w-full min-w-0 flex-col justify-center gap-1 rounded-xl border px-2 py-2.5 text-center whitespace-normal transition-all duration-200 ${selectedOffer === "basic" ? "border-primary bg-primary text-primary-foreground shadow-md ring-2 ring-primary/30 hover:bg-primary" : "border-border bg-card text-foreground hover:bg-secondary"}`}
+              >
+                <span className="flex min-h-5 items-center justify-center gap-1 text-[9px] font-extrabold tracking-wide">
+                  {selectedOffer === "basic" && <CircleCheck aria-hidden="true" className="size-3 shrink-0" />}
+                  ESSENCIAL
+                </span>
+                <span className="block w-full break-words text-[13px] font-bold leading-tight min-[360px]:text-sm">Pacote Básico</span>
+                <span className="whitespace-nowrap text-sm font-extrabold leading-tight tabular-nums">R$ 27,00</span>
+                <span className="block w-full text-[10px] leading-tight">Mapas mentais</span>
+              </Button>
+            </div>
+            <p className="mt-2 text-center text-xs text-muted-foreground">
+              Selecione um pacote para conferir tudo o que está incluso.
+            </p>
+          </div>
+
+          <div id="cards-oferta" className="mt-5 grid min-w-0 items-start gap-5 lg:mt-8 lg:grid-cols-2 lg:gap-6">
+            <article className={`${selectedOffer === "basic" ? "flex" : "hidden"} order-2 min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm transition-opacity duration-200 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200 sm:p-5 lg:flex`}>
               <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">PACOTE BÁSICO</p>
               <h3 className="mt-2 text-center text-2xl font-extrabold text-navy">Pacote Básico</h3>
               <p className="mt-1 text-center text-sm leading-relaxed text-muted-foreground">Para quem busca apenas o material de revisão.</p>
@@ -1498,7 +1544,7 @@ function Index() {
               </div>
             </article>
 
-            <article className="order-1 flex min-w-0 flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-4 shadow-(--shadow-card) sm:p-6">
+            <article className={`${selectedOffer === "complete" ? "flex" : "hidden"} order-1 min-w-0 flex-col overflow-hidden rounded-2xl border-4 border-primary bg-card p-4 shadow-(--shadow-card) transition-opacity duration-200 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-200 sm:p-6 lg:flex`}>
               <div class="-mx-4 -mt-4 mb-5 bg-primary px-4 py-2 text-center text-xs font-bold uppercase tracking-wide text-primary-foreground sm:-mx-6 sm:-mt-6">★ MELHOR CUSTO-BENEFÍCIO</div>
               <h3 className="mt-2 text-center text-2xl font-extrabold text-navy">Pacote Completo</h3>
               <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-relaxed text-muted-foreground">Estude, revise, pratique e corrija seus erros com uma preparação organizada em um único acesso.</p>
@@ -1560,11 +1606,6 @@ function Index() {
                     <p className="mt-1 text-[10px] leading-tight text-muted-foreground sm:text-xs">{label}</p>
                   </div>
                 ))}
-              </div>
-
-              <div className="mt-4 rounded-xl border border-accent/60 bg-accent/10 p-3.5 text-center">
-                <p className="text-sm font-extrabold text-navy">Por apenas <span className="text-primary">R$ 20 a mais</span></p>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Além dos mapas mentais, você recebe os 4 bônus exclusivos para praticar, identificar seus erros e organizar sua revisão.</p>
               </div>
 
               <div className="mt-auto pt-5">
@@ -1709,7 +1750,7 @@ function Index() {
           </div>
 
           <div className="mt-6">
-            <Cta href="#cards-oferta">
+            <Cta href="#oferta">
               <span className="flex min-h-[52px] items-center justify-center gap-2">
                 QUERO COMEÇAR MINHA PREPARAÇÃO
                 <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
@@ -1762,7 +1803,7 @@ function Index() {
             O esforço é seu. A revisão não precisa ser tão complicada.
           </p>
           <a
-            href="#cards-oferta"
+            href="#oferta"
             className="mx-auto mt-6 flex min-h-14 w-full max-w-[420px] items-center justify-center gap-2 rounded-xl bg-[#217647] px-5 py-4 text-center text-sm font-bold tracking-wide text-white transition-colors hover:bg-[#1b633b] sm:text-base"
           >
             QUERO COMEÇAR MINHA REVISÃO
