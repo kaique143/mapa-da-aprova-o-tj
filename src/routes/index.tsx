@@ -703,10 +703,10 @@ function Index() {
 
           <div className="order-5 mt-3 w-full sm:order-none">
             <Cta
-              href="#apresentacao-entregaveis"
+              href="#mapas-mentais"
               onClick={(event) => {
                 event.preventDefault();
-                document.getElementById("apresentacao-entregaveis")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                document.getElementById("mapas-mentais")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
             >
               QUERO MEU MAPA DA APROVAÇÃO →
