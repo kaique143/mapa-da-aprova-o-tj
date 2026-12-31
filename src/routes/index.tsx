@@ -1070,7 +1070,7 @@ function Index() {
           </p>
         </div>
         <div className="mt-5">
-          <Cta href="#cards-oferta">QUERO MEU MAPA DA APROVAÇÃO →</Cta>
+          <Cta href="#oferta">QUERO MEU MAPA DA APROVAÇÃO →</Cta>
         </div>
       </Section>
 
@@ -1104,7 +1104,7 @@ function Index() {
           <p className="mx-auto mt-5 max-w-2xl text-center text-base leading-relaxed text-navy sm:text-lg">
             Mesmo quando sobra pouco tempo, você pode dar <strong className="text-primary">mais um passo em direção à sua vaga.</strong>
           </p>
-          <div className="mt-5"><Cta href="#cards-oferta">QUERO COMEÇAR MINHA PREPARAÇÃO →</Cta></div>
+          <div className="mt-5"><Cta href="#oferta">QUERO COMEÇAR MINHA PREPARAÇÃO →</Cta></div>
         </div>
       </section>
 
@@ -1331,7 +1331,7 @@ function Index() {
             </li>
           </ul>
           <div className="mt-6">
-            <Cta href="#cards-oferta">QUERO MEU MATERIAL DE REVISÃO</Cta>
+            <Cta href="#oferta">QUERO MEU MATERIAL DE REVISÃO</Cta>
           </div>
         </article>
       </Section>
