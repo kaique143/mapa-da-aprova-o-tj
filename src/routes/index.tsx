@@ -1526,7 +1526,7 @@ function Index() {
             </div>
             <ChevronDown aria-hidden="true" className="mx-auto mt-1.5 size-4 text-[#217548] transition-colors duration-200" />
           </div>
-          <div className="mt-5 grid min-w-0 items-start gap-5 lg:mt-8 lg:grid-cols-2 lg:gap-6">
+          <div className="mt-2 grid min-w-0 items-start gap-5 lg:mt-8 lg:grid-cols-2 lg:gap-6">
             <article className={`order-2 ${selectedOffer === "basic" ? "flex" : "hidden"} min-w-0 flex-col rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5 lg:flex`}>
               <p className="text-center text-xs font-bold uppercase tracking-wider text-muted-foreground">PACOTE BÁSICO</p>
               <h3 className="mt-2 text-center text-2xl font-extrabold text-navy">Pacote Básico</h3>
